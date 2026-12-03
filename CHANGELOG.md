@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.1
 
 - Fixed: opening a folder in the file chooser (double-click or Enter) could open a garbled location and show an
   empty folder: the folder's address was read after the list holding it had been cleared.
