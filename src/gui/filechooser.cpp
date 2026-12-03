@@ -143,7 +143,7 @@ void update_buttons(Chooser *c)
     c->settingWidgets = false;
 }
 
-void open_location(Chooser *c, const std::string &uri)
+void open_location(Chooser *c, std::string uri)
 {
     c->view->setLocation(uri);
     // The chooser's own view mode and hidden files, not saved for the folder.
@@ -157,7 +157,8 @@ void open_location(Chooser *c, const std::string &uri)
     update_buttons(c);
 }
 
-void navigate(Chooser *c, const std::string &uri, bool addHistory = true)
+// By value: the uri is often an item's own, and opening the folder frees the items.
+void navigate(Chooser *c, std::string uri, bool addHistory = true)
 {
     if (uri.empty() || archive::is_archive_uri(uri)) return;
     if (addHistory) {

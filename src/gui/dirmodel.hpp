@@ -23,7 +23,7 @@ public:
     DirLister &operator=(const DirLister &) = delete;
 
     GListModel *model() const { return G_LIST_MODEL(store_); }
-    void open(const std::string &uri);
+    void open(std::string uri);   // by value: clear() frees the items a caller's uri may belong to
     void reload();
     void stop();
     const std::string &uri() const { return uri_; }

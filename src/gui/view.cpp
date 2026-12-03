@@ -486,7 +486,7 @@ void View::applyToItemView()
     iv_->setSelectionMode(selectionMode_);
 }
 
-void View::setLocation(const std::string &uri)
+void View::setLocation(std::string uri)
 {
     uri_ = uri;
     alive_ = std::make_shared<int>(0);
@@ -703,6 +703,23 @@ BelugaItem *View::itemAt(int pos) const
 {
     if (!sel_ || pos < 0 || pos >= (int)g_list_model_get_n_items(G_LIST_MODEL(sel_))) return nullptr;
     return item_at(G_LIST_MODEL(sel_), pos);
+}
+
+bool View::setExpanded(const std::string &uri, bool expanded)
+{
+    if (!sel_) return false;
+    guint n = g_list_model_get_n_items(G_LIST_MODEL(sel_));
+    for (guint i = 0; i < n; ++i) {
+        gpointer obj = g_list_model_get_item(G_LIST_MODEL(sel_), i);
+        bool row = obj && GTK_IS_TREE_LIST_ROW(obj);
+        BelugaItem *it = row ? BELUGA_ITEM(gtk_tree_list_row_get_item(GTK_TREE_LIST_ROW(obj))) : nullptr;
+        bool match = it && item_data(it).uri == uri;
+        if (match) gtk_tree_list_row_set_expanded(GTK_TREE_LIST_ROW(obj), expanded);
+        if (it) g_object_unref(it);
+        if (obj) g_object_unref(obj);
+        if (match) return true;
+    }
+    return false;
 }
 
 std::vector<BelugaItem *> View::selectedItems() const

@@ -27,7 +27,8 @@ public:
     GtkWidget *overlay() const { return overlay_; }
     ItemView *itemView() const { return iv_; }
 
-    void setLocation(const std::string &uri);
+    // By value: callers pass an item's own uri, and opening a folder frees the items.
+    void setLocation(std::string uri);
     const std::string &location() const { return uri_; }
     Ref<GFile> locationFile() const;
     void reload();
@@ -80,6 +81,8 @@ public:
     // Items and selection.
     GListModel *visibleModel() const { return G_LIST_MODEL(sel_); }
     BelugaItem *itemAt(int pos) const;
+    // Details tree: expands or collapses the folder's row; false when it isn't a tree row.
+    bool setExpanded(const std::string &uri, bool expanded);
     std::vector<BelugaItem *> selectedItems() const;
     std::vector<Ref<GFile>> selectedFiles() const;
     int selectionCount() const;

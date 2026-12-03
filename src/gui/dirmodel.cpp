@@ -91,7 +91,7 @@ BelugaItem *DirLister::find(const std::string &uri) const
     return it == byUri_.end() ? nullptr : it->second;
 }
 
-void DirLister::open(const std::string &uri)
+void DirLister::open(std::string uri)
 {
     stop();
     clear();

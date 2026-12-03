@@ -129,6 +129,7 @@ private:
         BelugaItem *item = nullptr;
         gpointer rowObj = nullptr;
         gulong handler = 0;
+        gulong rowHandler = 0;            // rowObj's notify::expanded, turns the tree arrow
         int pos = -1;
         bool used = false;
     };
@@ -163,6 +164,7 @@ private:
     void buildCell(Cell *c);
     void bindCell(Cell *c, int pos, gpointer obj, BelugaItem *item);
     void unbindCell(Cell *c);
+    void setRow(Cell *c, gpointer obj);
     void updateCellState(Cell *c);
     void rebuildHeader();
     void updateHeaderLabels();

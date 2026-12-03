@@ -1015,6 +1015,43 @@ void gui_tests(GtkApplication *app)
         bool images = cv->findItem(uri("picture.png")) && !cv->findItem(uri("a.txt"));
         file_chooser_set_filter(ch, 0);
         wait_ms(200);
+        // Opening a folder by its item: the item is freed when the folder changes (the uri must be copied).
+        bool intoFolder = false;
+        if (BelugaItem *fi = cv->findItem(uri("Folder 1")); fi && cv->onActivate) {
+            cv->onActivate({fi}, GdkModifierType(0));
+            wait_ms(300);
+            intoFolder = cv->location() == uri("Folder 1") && cv->findItem(uri("Folder 1/c.txt")) != nullptr;
+            file_chooser_navigate(ch, uri(""));
+            wait_ms(300);
+        }
+        check(intoFolder, "file chooser opens a folder by its item (" + cv->location() + ")");
+        // Details tree: the arrow turns when a folder opens and back when it closes.
+        {
+            auto arrows = [](GtkWidget *root, const char *name) {
+                int n = 0;
+                std::function<void(GtkWidget *)> walk = [&](GtkWidget *x) {
+                    if (GTK_IS_IMAGE(x) && gtk_widget_get_child_visible(x) && gtk_image_get_storage_type(GTK_IMAGE(x)) == GTK_IMAGE_ICON_NAME
+                        && !g_strcmp0(gtk_image_get_icon_name(GTK_IMAGE(x)), name))
+                        n++;
+                    for (GtkWidget *ch = gtk_widget_get_first_child(x); ch; ch = gtk_widget_get_next_sibling(ch)) walk(ch);
+                };
+                walk(root);
+                return n;
+            };
+            ViewProps dp = cv->props();
+            dp.viewMode = ModeDetails;
+            cv->applyProps(dp, false);
+            wait_ms(400);
+            int before = arrows(cv->widget(), "pan-down-symbolic");
+            bool opened = cv->setExpanded(uri("Folder 1"), true);
+            wait_ms(300);
+            int open = arrows(cv->widget(), "pan-down-symbolic");
+            cv->setExpanded(uri("Folder 1"), false);
+            wait_ms(300);
+            int closed = arrows(cv->widget(), "pan-down-symbolic");
+            check(opened && open == before + 1 && closed == before,
+                  printf_str("tree arrows turn when a folder opens and closes (%d, %d, %d)", before, open, closed));
+        }
         cv->selectUris({uri("a.txt"), uri("file2.txt")});
         wait_ms(200);
         file_chooser_accept(ch);

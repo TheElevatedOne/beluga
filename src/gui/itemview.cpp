@@ -812,6 +812,30 @@ void ItemView::buildCell(Cell *c)
     gtk_widget_set_child_visible(c->root, FALSE);
 }
 
+// The tree arrow follows the row: expanding doesn't rebind the cell, so it listens to the row itself.
+static void update_expander(GtkWidget *img, GtkTreeListRow *row)
+{
+    if (row && gtk_tree_list_row_is_expandable(row))
+        gtk_image_set_from_icon_name(GTK_IMAGE(img), gtk_tree_list_row_get_expanded(row) ? "pan-down-symbolic" : "pan-end-symbolic");
+    else
+        gtk_image_clear(GTK_IMAGE(img));
+}
+
+void ItemView::setRow(Cell *c, gpointer obj)
+{
+    if (c->rowObj == obj) return;
+    if (c->rowObj) {
+        if (c->rowHandler) g_signal_handler_disconnect(c->rowObj, c->rowHandler);
+        g_object_unref(c->rowObj);
+    }
+    c->rowHandler = 0;
+    c->rowObj = obj ? g_object_ref(obj) : nullptr;
+    if (obj && GTK_IS_TREE_LIST_ROW(obj) && c->expander)
+        c->rowHandler = g_signal_connect(obj, "notify::expanded", G_CALLBACK(+[](GtkTreeListRow *row, GParamSpec *, gpointer img) {
+            update_expander(GTK_WIDGET(img), row);
+        }), c->expander);
+}
+
 void ItemView::unbindCell(Cell *c)
 {
     if (c->item) {
@@ -820,9 +844,8 @@ void ItemView::unbindCell(Cell *c)
         if (it != bound_.end() && it->second == c) bound_.erase(it);
         g_object_unref(c->item);
     }
-    if (c->rowObj) g_object_unref(c->rowObj);
+    setRow(c, nullptr);
     c->item = nullptr;
-    c->rowObj = nullptr;
     c->handler = 0;
     c->pos = -1;
 }
@@ -832,12 +855,11 @@ void ItemView::bindCell(Cell *c, int pos, gpointer obj, BelugaItem *item)
     if (c->item != item) {
         unbindCell(c);
         c->item = BELUGA_ITEM(g_object_ref(item));
-        c->rowObj = obj ? g_object_ref(obj) : nullptr;
+        setRow(c, obj);
         c->handler = g_signal_connect(item, "changed", G_CALLBACK(onItemSignal), this);
         bound_[item] = c;
     } else if (obj != c->rowObj) {
-        if (c->rowObj) g_object_unref(c->rowObj);
-        c->rowObj = obj ? g_object_ref(obj) : nullptr;
+        setRow(c, obj);
     }
     c->pos = pos;
     ItemData &d = item_data(item);
@@ -873,10 +895,7 @@ void ItemView::bindCell(Cell *c, int pos, gpointer obj, BelugaItem *item)
         gtk_widget_set_size_request(c->indent, 16 * depth + 4, -1);
         bool expandable = obj && GTK_IS_TREE_LIST_ROW(obj) && gtk_tree_list_row_is_expandable(GTK_TREE_LIST_ROW(obj));
         gtk_widget_set_visible(c->expander, tree_);
-        if (expandable)
-            gtk_image_set_from_icon_name(GTK_IMAGE(c->expander), gtk_tree_list_row_get_expanded(GTK_TREE_LIST_ROW(obj)) ? "pan-down-symbolic" : "pan-end-symbolic");
-        else
-            gtk_image_clear(GTK_IMAGE(c->expander));
+        update_expander(c->expander, expandable ? GTK_TREE_LIST_ROW(obj) : nullptr);
         if (!columns_.empty()) {
             GtkWidget *nameBox = gtk_widget_get_first_child(c->root);
             gtk_widget_set_size_request(nameBox, columns_[0].width, -1);

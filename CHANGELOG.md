@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: opening a folder in the file chooser (double-click or Enter) could open a garbled location and show an
+  empty folder: the folder's address was read after the list holding it had been cleared.
+- Fixed: the arrows of the Details tree didn't turn when a folder was opened or closed.
+
 ## 1.4.0
 
 - Added: `--log[=1|2|3]` writes a log to the terminal for bug reports: 1 errors, 2 also actions (folders opened,
