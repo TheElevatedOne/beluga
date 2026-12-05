@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.2
 
 - Switching tabs showed the location bar, title and panels of the tab just left.
 

@@ -44,6 +44,11 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.4.2" date="2026-12-05">
+      <description>
+        <p>Switching tabs shows the location bar, title and panels of the tab switched to.</p>
+      </description>
+    </release>
     <release version="1.4.1" date="2026-12-03">
       <description>
         <p>Opening a folder in the file chooser no longer leads to a garbled, empty location. The Details tree's
