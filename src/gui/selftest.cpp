@@ -675,6 +675,32 @@ void gui_tests(GtkApplication *app)
             }
             check(editor != nullptr, "Configure Toolbars window");
         }
+        // Switching tabs: the tool bar shows the location bar of the tab switched to, not of the one left. In a hidden
+        // window of its own: moving the bars between tabs makes GTK's Broadway server abort now and then
+        // (decode_nodes: assertion failed), and nothing here needs drawing.
+        {
+            MainWindow *tw = App::instance().newWindow({file_uri(F("Folder 1").get())}, false);
+            gtk_widget_set_visible(GTK_WIDGET(tw->window()), FALSE);
+            wait_ms(300);
+            auto bar = [tw] { return tw->activeContainer()->locationBar()->widget(); };
+            g_action_group_activate_action(G_ACTION_GROUP(tw->window()), "new-tab", nullptr);
+            wait_ms(200);
+            tw->activeContainer()->navigate(file_uri(F("Folder 2").get()));
+            wait_ms(300);
+            GtkWidget *second = bar();
+            g_action_group_activate_action(G_ACTION_GROUP(tw->window()), "next-tab", nullptr);   // wraps to the first
+            wait_ms(200);
+            GtkWidget *first = bar();
+            bool firstShown = first != second && gtk_widget_is_ancestor(first, tw->toolbarWidget())
+                              && !gtk_widget_is_ancestor(second, tw->toolbarWidget());
+            g_action_group_activate_action(G_ACTION_GROUP(tw->window()), "next-tab", nullptr);
+            wait_ms(200);
+            bool secondShown = gtk_widget_is_ancestor(second, tw->toolbarWidget()) && !gtk_widget_is_ancestor(first, tw->toolbarWidget())
+                               && tw->activeContainer()->uri() == file_uri(F("Folder 2").get());
+            gtk_window_close(tw->window());
+            wait_ms(300);
+            check(firstShown && secondShown, "switching tabs shows the location bar of the tab switched to");
+        }
         // Add Network Location: a pasted address fills the fields; the fields make the address again.
         {
             NetLocation got;

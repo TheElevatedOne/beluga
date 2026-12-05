@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Switching tabs showed the location bar, title and panels of the tab just left.
+
 ## 1.4.1
 
 - Fixed: opening a folder in the file chooser (double-click or Enter) could open a garbled location and show an

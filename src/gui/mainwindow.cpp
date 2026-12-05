@@ -111,7 +111,12 @@ MainWindow::MainWindow(GtkApplication *app)
             }
             return;
         }
-        w->onTabSwitched((int)index);
+    }), this);
+    // After the notebook's own handler: during "switch-page" the current page is still the old one, so the location
+    // bar, title and panels would show the tab that was just left.
+    g_signal_connect_after(notebook_, "switch-page", CB([](GtkNotebook *, GtkWidget *child, guint index, gpointer p) {
+        auto *w = static_cast<MainWindow *>(p);
+        if (child != w->plusPage_) w->onTabSwitched((int)index);
     }), this);
     g_signal_connect(notebook_, "page-reordered", CB([](GtkNotebook *nb, GtkWidget *child, guint index, gpointer p) {
         auto *w = static_cast<MainWindow *>(p);

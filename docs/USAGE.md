@@ -176,7 +176,7 @@ written outside the target folder.
 
 ## Testing
 
-`beluga --selftest` runs 82 checks of the file operation engine (copy, move, conflicts, trash and restore, undo,
+`beluga --selftest` runs 89 checks of the file operation engine (copy, move, conflicts, trash and restore, undo,
 rename, search, sorting, places, folder views) and of the window (all four views, filter, navigation, split view,
 tabs, search, trash, menu actions and dialogs, preferences). It uses a temporary folder and a throwaway profile, so
 your settings, places and trash are not touched. Add `--screenshots DIR` to save PNGs of each view.
