@@ -531,6 +531,24 @@ void gui_tests(GtkApplication *app)
         settings().detailsDiskUsage = false;
     }
 
+    // Icons view: empty space between items and between rows, so a full folder still has background to right-click.
+    {
+        w->activeContainer()->navigate(file_uri(F("many").get()));
+        wait_ms(700);
+        ItemView *iv = w->activeView()->itemView();
+        iv->scrollToTop();
+        shoot(w->widget(), "03b-icons-spacing");   // also lays the view out
+        wait_ms(100);
+        GdkRectangle a{}, b{}, below{};
+        int next = iv->step(0, 0, 1);   // the first item of the second row
+        bool ok = iv->itemRect(0, a) && iv->itemRect(1, b) && next > 0 && iv->itemRect(next, below) && b.y == a.y;
+        int gapX = ok ? b.x - (a.x + a.width) : -1, gapY = ok ? below.y - (a.y + a.height) : -1;
+        bool between = ok && gapX >= 6 && gapY >= 4 && iv->itemAt(a.x + a.width + gapX / 2.0, a.y + a.height / 2.0) == -1
+                       && iv->itemAt(a.x + a.width / 2.0, a.y + a.height + gapY / 2.0) == -1
+                       && iv->itemAt(a.x + a.width / 2.0, a.y + a.height / 2.0) == 0;
+        check(between, printf_str("icons view leaves background between items (%d px) and rows (%d px)", gapX, gapY));
+    }
+
     w->activeContainer()->navigate(file_uri(F("").get()));
     wait_ms(600);
     v = w->activeView();

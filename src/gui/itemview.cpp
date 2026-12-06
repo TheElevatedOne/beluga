@@ -452,9 +452,13 @@ void ItemView::computeLayout(int width, int height)
         int lines = settings().iconsMaxLines <= 0 ? 6 : settings().iconsMaxLines;
         double pad = settings().iconsCompactSpacing ? 4 : 8;
         itemH_ = std::ceil(pad + iconSize_ + 4 + lines * lineH_ + extras * lineH_ + pad);
+        // Empty space around every item, so there is always background to right-click (the view's own menu) or to
+        // start a rubber band from, even in a full folder.
+        double minGap = settings().iconsCompactSpacing ? 6 : 12;
+        double gapY = settings().iconsCompactSpacing ? 4 : 8;
         double avail = std::max(1.0, width - 2 * margin_);
-        cols_ = std::max(1, (int)(avail / itemW_));
-        gapX_ = cols_ > 1 || avail > itemW_ ? (avail - cols_ * itemW_) / cols_ : 0;
+        cols_ = std::max(1, (int)(avail / (itemW_ + minGap)));
+        gapX_ = cols_ > 1 || avail > itemW_ ? std::max(0.0, (avail - cols_ * itemW_) / cols_) : 0;
         double y = margin_;
         for (size_t si = 0; si < sections_.size(); ++si) {
             const Section &s = sections_[si];
@@ -464,7 +468,7 @@ void ItemView::computeLayout(int width, int height)
             }
             for (int i = s.start; i < s.end; i += cols_) {
                 lines_.push_back({y, itemH_, i, std::min(cols_, s.end - i), (int)si, false});
-                y += itemH_;
+                y += itemH_ + (i + cols_ < s.end ? gapY : 0);
             }
             if (groups) y += kGroupGap;
         }
