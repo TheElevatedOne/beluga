@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.3
 
 - Icons view: items keep at least 12 px between them (6 px with compact spacing) and 8 px (4 px) between rows,
   so a full folder still has empty space to right-click for the folder menu or to start a selection rectangle.
