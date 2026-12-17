@@ -441,6 +441,7 @@ void ItemView::computeSections()
 
 void ItemView::computeLayout(int width, int height)
 {
+    if (disposed_) return;
     lineH_ = lineHeight();
     if (sectionsDirty_) computeSections();
     lines_.clear();
@@ -1217,6 +1218,7 @@ void ItemView::snapshot(GtkSnapshot *s)
 
 void ItemView::scrollTo(int pos)
 {
+    if (disposed_) return;
     if (layoutDirty_) {
         int w = gtk_widget_get_width(w_), h = gtk_widget_get_height(w_);
         if (w <= 0 || h <= 0) return;

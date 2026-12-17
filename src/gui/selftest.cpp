@@ -540,8 +540,17 @@ void gui_tests(GtkApplication *app)
         shoot(w->widget(), "03b-icons-spacing");   // also lays the view out
         wait_ms(100);
         GdkRectangle a{}, b{}, below{};
-        int next = iv->step(0, 0, 1);   // the first item of the second row
-        bool ok = iv->itemRect(0, a) && iv->itemRect(1, b) && next > 0 && iv->itemRect(next, below) && b.y == a.y;
+        // The folder loads and lays out asynchronously: retry for a few seconds instead of trusting one fixed wait.
+        bool ok = false;
+        for (int tries = 0; tries < 50; ++tries) {
+            if (tries) {
+                wait_ms(100);
+                iv = w->activeView()->itemView();
+            }
+            int next = iv->step(0, 0, 1);   // the first item of the second row
+            ok = iv->itemRect(0, a) && iv->itemRect(1, b) && next > 0 && iv->itemRect(next, below) && b.y == a.y;
+            if (ok) break;
+        }
         int gapX = ok ? b.x - (a.x + a.width) : -1, gapY = ok ? below.y - (a.y + a.height) : -1;
         bool between = ok && gapX >= 6 && gapY >= 4 && iv->itemAt(a.x + a.width + gapX / 2.0, a.y + a.height / 2.0) == -1
                        && iv->itemAt(a.x + a.width / 2.0, a.y + a.height + gapY / 2.0) == -1
