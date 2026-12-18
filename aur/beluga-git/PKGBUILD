@@ -13,6 +13,9 @@ makedepends=('git' 'cmake' 'pkgconf' 'gettext')
 optdepends=('udisks2: drives and partitions in the Places panel'
             'tumbler: previews of videos and documents'
             'gvfs: network locations such as sftp:// and smb://'
+            'gvfs-mtp: phones and players (MTP) under Devices'
+            'gvfs-gphoto2: cameras and phones in photo mode (PTP) under Devices'
+            'gvfs-afc: iPhones and iPads under Devices'
             'xdg-desktop-portal: Beluga as the file chooser of other programs'
             'polkit: View › Act as Administrator (with a polkit agent)')
 provides=('beluga')

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.4
 
 - Devices: phones, cameras and players (MTP, PTP, iOS) and audio CDs show under Devices and open like a USB drive.
   The path starts with the device's name and the editable location shows a folder, not an `mtp://` address.
