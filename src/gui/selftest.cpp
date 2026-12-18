@@ -712,8 +712,13 @@ void gui_tests(GtkApplication *app)
             gtk_widget_set_visible(GTK_WIDGET(tw->window()), FALSE);
             wait_ms(300);
             auto bar = [tw] { return tw->activeContainer()->locationBar()->widget(); };
+            // New Tab shows the folder of the current tab only when that is asked for; else the start location.
+            settings().newTabShowsCurrentFolder = true;
+            check(tw->newTabUri() == file_uri(F("Folder 1").get()), "New Tab can show the current folder");
+            settings().newTabShowsCurrentFolder = false;
             g_action_group_activate_action(G_ACTION_GROUP(tw->window()), "new-tab", nullptr);
             wait_ms(200);
+            check(tw->activeContainer()->uri() == settings().homeUrl, "New Tab shows the start location (Home)");
             tw->activeContainer()->navigate(file_uri(F("Folder 2").get()));
             wait_ms(300);
             GtkWidget *second = bar();

@@ -198,7 +198,7 @@ written outside the target folder.
 
 ## Testing
 
-`beluga --selftest` runs 120 checks of the file operation engine (copy, move, conflicts, trash and restore, undo,
+`beluga --selftest` runs 122 checks of the file operation engine (copy, move, conflicts, trash and restore, undo,
 rename, search, sorting, places, folder views), of the window (all four views, filter, navigation, split view,
 tabs, search, trash, menu actions and dialogs, preferences) and of devices (a USB stick plugged in, an encrypted
 volume, a phone). It uses a temporary folder, a throwaway profile and stand-in devices on a private D-Bus daemon

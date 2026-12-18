@@ -80,7 +80,7 @@ const std::vector<ActionDef> &action_defs()
         {"nothing", nullptr, nullptr, [](MainWindow *, GVariant *) {}},
         // File
         {"new-window", nullptr, nullptr, [](MainWindow *, GVariant *) { App::instance().newWindow({settings().homeUrl}, false); }},
-        {"new-tab", nullptr, nullptr, [](MainWindow *w, GVariant *) { w->openTab(AC(w) ? AC(w)->uri() : settings().homeUrl, {}, true); }},
+        {"new-tab", nullptr, nullptr, [](MainWindow *w, GVariant *) { w->openTab(w->newTabUri(), {}, true); }},
         {"close-tab", nullptr, nullptr, [](MainWindow *w, GVariant *) { w->closeTab(w->tabIndex(w->activeTab())); }},
         {"undo-close-tab", nullptr, nullptr, [](MainWindow *w, GVariant *) { reopen_closed(w, (int)w->closedTabs_.size() - 1); }},
         {"reopen-closed-tab", "i", nullptr, [](MainWindow *w, GVariant *p) { reopen_closed(w, g_variant_get_int32(p)); }},
@@ -774,6 +774,12 @@ void MainWindow::copySelection(bool cut)
     auto files = selectedFiles();
     if (files.empty()) return;
     App::instance().setClipboard(files, cut);
+}
+
+std::string MainWindow::newTabUri() const
+{
+    ViewContainer *c = activeContainer();
+    return settings().newTabShowsCurrentFolder && c ? c->uri() : settings().homeUrl;
 }
 
 // Text or a picture on the clipboard becomes a new file, as in Dolphin.

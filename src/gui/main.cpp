@@ -174,7 +174,19 @@ static bool take_log_options(int &argc, char **argv)
     return given;
 }
 
+static int beluga_main(int argc, char **argv);
+
+// Ends the process without running the destructors of global objects. Background threads (the search
+// index, disk usage, folder sizes) may still be using them: destroying them under a running thread crashed
+// Beluga while it was quitting.
 int main(int argc, char **argv)
+{
+    int status = beluga_main(argc, argv);
+    fflush(nullptr);
+    _exit(status);
+}
+
+static int beluga_main(int argc, char **argv)
 {
     g_log_set_writer_func(log_writer, nullptr, nullptr);
     setlocale(LC_ALL, "");

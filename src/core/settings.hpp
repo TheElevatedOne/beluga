@@ -37,6 +37,7 @@ struct Settings {
     bool alwaysShowTabBar = true;
     bool showCloseButtonOnTabs = true;
     bool openNewTabAfterLastTab = true;
+    bool newTabShowsCurrentFolder = false;   // New Tab: the start location (Home), or the folder of the current tab
     int tabStyle = 1;                    // 0 width follows the name, 1 one fixed width, shrinking when they don't fit
     int closeSplitViewChoice = 1;        // 0 active, 1 inactive, 2 right
     bool useTabForSwitchingSplitView = false;

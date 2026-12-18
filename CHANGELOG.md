@@ -10,6 +10,10 @@
   the list no longer stays empty.
 - Devices: Safely Remove unmounts every volume of the drive, then ejects and powers it off. A device can be hidden
   from its context menu. With **Show full path inside location bar** off, the path of a drive starts with its name.
+- New Tab opens the start location (Home) instead of a copy of the current folder. **Configure Beluga › Interface ›
+  Folders & Tabs › New Tab** switches back to the current folder. Duplicate Tab still copies a tab.
+- Fixed a crash while quitting: the process ended under a background thread that was still indexing or measuring
+  folders.
 - Paste: text or a picture on the clipboard is pasted as a new file, after asking for its name.
 - The self-test brings its own devices (a private D-Bus daemon with a stand-in for UDisks2 and a stand-in phone).
 

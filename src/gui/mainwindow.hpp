@@ -93,6 +93,8 @@ public:
     void newLink();
     void trashOrDelete(bool del);
     void paste(GFile *destDir);
+    // What New Tab shows: the start location, or the current folder when the user set that.
+    std::string newTabUri() const;
     void pasteData(GFile *destDir);              // asks for the name of the new file
     void pasteDataAs(GFile *file, bool image);
     void copySelection(bool cut);

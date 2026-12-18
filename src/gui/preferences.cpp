@@ -546,6 +546,7 @@ void restore_defaults(const std::string &page)
         s.showCloseButtonOnTabs = d.showCloseButtonOnTabs;
         s.tabStyle = d.tabStyle;
         s.openNewTabAfterLastTab = d.openNewTabAfterLastTab;
+        s.newTabShowsCurrentFolder = d.newTabShowsCurrentFolder;
         s.closeSplitViewChoice = d.closeSplitViewChoice;
         s.splitView = d.splitView;
         s.terminalCommand = d.terminalCommand;
@@ -829,6 +830,10 @@ GtkWidget *build(GtkWindow *parent, const std::string &startPage, int startTab)
         label(f, _("Open new tabs:"));
         radios(f, {_("After current tab"), _("At end of tab bar")},
                [&s] { return s.openNewTabAfterLastTab ? 1 : 0; }, [&s](int i) { s.openNewTabAfterLastTab = i == 1; });
+        // What a new tab shows. Made of labels that exist, so every language has it.
+        label(f, (std::string(_("New Tab")) + ":").c_str());
+        radios(f, {_("Home"), _("Current folder")},
+               [&s] { return s.newTabShowsCurrentFolder ? 1 : 0; }, [&s](int i) { s.newTabShowsCurrentFolder = i == 1; });
         gap(f);
         label(f, _("Split view:"));
         put(f, inline_row({text_label(_("When closing a split view"), &w),
