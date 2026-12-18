@@ -51,14 +51,14 @@ msgstr "غول"
 msgid "%s Volume"
 msgstr "%s دىسكا بۆلىكى"
 
+msgid "The device is gone."
+msgstr "ئۈسكۈنە ئەمدى مەۋجۇت ئەمەس."
+
 msgid "This device cannot be mounted."
 msgstr "بۇ ئۈسكۈنىنى ئېگەرلىگىلى بولمايدۇ."
 
 msgid "This device cannot be unmounted."
 msgstr "بۇ ئۈسكۈنىنى ئېگەرسىزلىگىلى بولمايدۇ."
-
-msgid "The device is gone."
-msgstr "ئۈسكۈنە ئەمدى مەۋجۇت ئەمەس."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -746,6 +746,9 @@ msgstr "ياپ"
 
 msgid "_Cancel"
 msgstr "ۋاز كەچ(_C)"
+
+msgid "Unlock"
+msgstr "قۇلۇپ ئاچ"
 
 msgid "The name cannot contain “/”."
 msgstr "ئاتتا «/» بولسا بولمايدۇ."
@@ -1578,6 +1581,9 @@ msgstr "بۇ ھۆججەت تىپى ئۈچۈن ئەپ باغلىنىشىنى ئې
 msgid "%s free of %s"
 msgstr "%2$s دىن %1$s بوش"
 
+msgid "Unmount"
+msgstr "ئېگەرسىزلە(U)"
+
 msgid "Safely Remove"
 msgstr "بىخەتەر چىقىرىۋەت(S)"
 
@@ -1600,17 +1606,14 @@ msgstr "ئۈسكۈنىنى ئېگەرلىگىلى بولمىدى: %s"
 msgid "Mount"
 msgstr "ئېگەرلە"
 
-msgid "Unmount"
-msgstr "ئېگەرسىزلە(U)"
-
-msgid "Edit…"
-msgstr "تەھرىر…"
-
 msgid "Show"
 msgstr "كۆرسەت"
 
 msgid "Hide"
 msgstr "يوشۇر"
+
+msgid "Edit…"
+msgstr "تەھرىر…"
 
 msgid "Hide Section"
 msgstr "بۆلەكنى يوشۇر"

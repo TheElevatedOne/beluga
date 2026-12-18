@@ -53,14 +53,14 @@ msgstr "Корен"
 msgid "%s Volume"
 msgstr "Волумен %s"
 
+msgid "The device is gone."
+msgstr "Уређај више не постоји."
+
 msgid "This device cannot be mounted."
 msgstr "Овај уређај не може да се монтира."
 
 msgid "This device cannot be unmounted."
 msgstr "Овај уређај не може да се демонтира."
-
-msgid "The device is gone."
-msgstr "Уређај више не постоји."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -760,6 +760,9 @@ msgstr "Затвори"
 
 msgid "_Cancel"
 msgstr "_Откажи"
+
+msgid "Unlock"
+msgstr "Откључај"
 
 msgid "The name cannot contain “/”."
 msgstr "Име не смије да садржи „/“."
@@ -1604,6 +1607,9 @@ msgstr "Запамти придружени програм за овај тип 
 msgid "%s free of %s"
 msgstr "%s слободно од %s"
 
+msgid "Unmount"
+msgstr "Демонтирај"
+
 msgid "Safely Remove"
 msgstr "Безбједно уклони"
 
@@ -1626,17 +1632,14 @@ msgstr "Уређај није могао да се монтира: %s"
 msgid "Mount"
 msgstr "Монтирај"
 
-msgid "Unmount"
-msgstr "Демонтирај"
-
-msgid "Edit…"
-msgstr "Уреди…"
-
 msgid "Show"
 msgstr "Прикажи"
 
 msgid "Hide"
 msgstr "Сакриј"
+
+msgid "Edit…"
+msgstr "Уреди…"
 
 msgid "Hide Section"
 msgstr "Сакриј одјељак"

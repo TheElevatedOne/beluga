@@ -55,14 +55,14 @@ msgstr "Корінь"
 msgid "%s Volume"
 msgstr "Том %s"
 
+msgid "The device is gone."
+msgstr "Пристрій більше недоступний."
+
 msgid "This device cannot be mounted."
 msgstr "Цей пристрій не можна змонтувати."
 
 msgid "This device cannot be unmounted."
 msgstr "Цей пристрій не можна демонтувати."
-
-msgid "The device is gone."
-msgstr "Пристрій більше недоступний."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -762,6 +762,9 @@ msgstr "Закрити"
 
 msgid "_Cancel"
 msgstr "_Скасувати"
+
+msgid "Unlock"
+msgstr "Розблокувати"
 
 msgid "The name cannot contain “/”."
 msgstr "Назва не може містити «/»."
@@ -1606,6 +1609,9 @@ msgstr "Запам'ятати прив'язку програми до цього
 msgid "%s free of %s"
 msgstr "Вільно %s з %s"
 
+msgid "Unmount"
+msgstr "Демонтувати"
+
 msgid "Safely Remove"
 msgstr "Безпечно вилучити"
 
@@ -1628,17 +1634,14 @@ msgstr "Не вдалося змонтувати пристрій: %s"
 msgid "Mount"
 msgstr "Змонтувати"
 
-msgid "Unmount"
-msgstr "Демонтувати"
-
-msgid "Edit…"
-msgstr "Змінити…"
-
 msgid "Show"
 msgstr "Показати"
 
 msgid "Hide"
 msgstr "Приховати"
+
+msgid "Edit…"
+msgstr "Змінити…"
 
 msgid "Hide Section"
 msgstr "Приховати розділ"

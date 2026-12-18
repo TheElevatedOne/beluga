@@ -64,14 +64,14 @@ msgstr "Корень"
 msgid "%s Volume"
 msgstr "Том %s"
 
+msgid "The device is gone."
+msgstr "Устройство больше недоступно."
+
 msgid "This device cannot be mounted."
 msgstr "Это устройство нельзя подключить."
 
 msgid "This device cannot be unmounted."
 msgstr "Это устройство нельзя отключить."
-
-msgid "The device is gone."
-msgstr "Устройство больше недоступно."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -771,6 +771,9 @@ msgstr "Закрыть панель"
 
 msgid "_Cancel"
 msgstr "_Отмена"
+
+msgid "Unlock"
+msgstr "Разблокировать"
 
 msgid "The name cannot contain “/”."
 msgstr "Имя не может содержать «/»."
@@ -1615,6 +1618,9 @@ msgstr "Запомнить связь приложения с этим типо�
 msgid "%s free of %s"
 msgstr "Свободно %s из %s"
 
+msgid "Unmount"
+msgstr "Размонтировать"
+
 msgid "Safely Remove"
 msgstr "Безопасно извлечь"
 
@@ -1637,17 +1643,14 @@ msgstr "Не удалось подключить устройство: %s"
 msgid "Mount"
 msgstr "Подключить"
 
-msgid "Unmount"
-msgstr "Размонтировать"
-
-msgid "Edit…"
-msgstr "Изменить…"
-
 msgid "Show"
 msgstr "Показать"
 
 msgid "Hide"
 msgstr "Скрыть"
+
+msgid "Edit…"
+msgstr "Изменить…"
 
 msgid "Hide Section"
 msgstr "Скрыть раздел"

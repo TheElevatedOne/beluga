@@ -132,6 +132,7 @@ struct Settings {
     bool infoPanel = false;
     int placesIconSize = 22;
     std::vector<std::string> hiddenPlaceSections;
+    std::vector<std::string> hiddenDevices;        // Device::key of the devices hidden in the Places panel
     std::vector<std::string> placeSectionOrder = {"places", "remote", "recent", "search", "devices"};
     bool showHiddenPlaces = false;
     bool foldersHiddenShown = true;

@@ -56,14 +56,14 @@ msgstr "Kök"
 msgid "%s Volume"
 msgstr "%s Birimi"
 
+msgid "The device is gone."
+msgstr "Aygıt artık yok."
+
 msgid "This device cannot be mounted."
 msgstr "Bu aygıt bağlanamaz."
 
 msgid "This device cannot be unmounted."
 msgstr "Bu aygıtın bağlantısı kesilemez."
-
-msgid "The device is gone."
-msgstr "Aygıt artık yok."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -755,6 +755,9 @@ msgstr "Kapat"
 
 msgid "_Cancel"
 msgstr "_İptal"
+
+msgid "Unlock"
+msgstr "Kilidi Kaldır"
 
 msgid "The name cannot contain “/”."
 msgstr "Ad “/” içeremez."
@@ -1591,6 +1594,9 @@ msgstr "Bu dosya türü için uygulama ilişkilendirmesini anımsa"
 msgid "%s free of %s"
 msgstr "%s / %s boş"
 
+msgid "Unmount"
+msgstr "Bağlantıyı Kes"
+
 msgid "Safely Remove"
 msgstr "Güvenli Kaldır"
 
@@ -1613,17 +1619,14 @@ msgstr "Aygıt bağlanamadı: %s"
 msgid "Mount"
 msgstr "Bağla"
 
-msgid "Unmount"
-msgstr "Bağlantıyı Kes"
-
-msgid "Edit…"
-msgstr "Düzenle…"
-
 msgid "Show"
 msgstr "Göster"
 
 msgid "Hide"
 msgstr "Gizle"
+
+msgid "Edit…"
+msgstr "Düzenle…"
 
 msgid "Hide Section"
 msgstr "Bölümü Gizle"

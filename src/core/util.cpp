@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "util.hpp"
+
+#include "devices.hpp"
 #include "log.hpp"
 
 #include "archive.hpp"
@@ -233,7 +235,8 @@ std::string display_location(GFile *f)
     if (!f) return {};
     if (g_file_has_uri_scheme(f, archive::kScheme)) return archive::display_path(file_uri(f));
     // Remote files have a path too (gvfs's FUSE folder, /run/user/…/gvfs/ftp:host=…); show their address.
-    if (g_file_is_native(f)) {
+    // Phones and cameras are devices like a USB drive: the folder gvfs mounts them at, not an mtp:// address.
+    if (g_file_is_native(f) || is_device_scheme(f)) {
         char *p = g_file_get_path(f);
         if (p) return take(p);
     }
@@ -439,6 +442,10 @@ GIcon *icon_from_string(const std::string &icon)
         GIcon *i = g_file_icon_new(f);
         g_object_unref(f);
         return i;
+    }
+    // GIO's text form of an icon with its own fallbacks (". GThemedIcon phone-apple-iphone phone").
+    if (icon[0] == '.' || icon.find(' ') != std::string::npos) {
+        if (GIcon *i = g_icon_new_for_string(icon.c_str(), nullptr)) return i;
     }
     return g_themed_icon_new_with_default_fallbacks(icon.c_str());
 }

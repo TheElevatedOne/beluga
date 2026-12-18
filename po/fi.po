@@ -66,14 +66,14 @@ msgstr "Juuri"
 msgid "%s Volume"
 msgstr "Taltio %s"
 
+msgid "The device is gone."
+msgstr "Laite on poistunut."
+
 msgid "This device cannot be mounted."
 msgstr "Laitetta ei voi liittää."
 
 msgid "This device cannot be unmounted."
 msgstr "Laitetta ei voi irrottaa."
-
-msgid "The device is gone."
-msgstr "Laite on poistunut."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -765,6 +765,9 @@ msgstr "Sulje"
 
 msgid "_Cancel"
 msgstr "_Peru"
+
+msgid "Unlock"
+msgstr "Avaa lukitus"
 
 msgid "The name cannot contain “/”."
 msgstr "Nimessä ei voi olla merkkiä ”/”."
@@ -1601,6 +1604,9 @@ msgstr "Muista tämän tiedostotyypin sovellusliitos"
 msgid "%s free of %s"
 msgstr "%s vapaana / %s"
 
+msgid "Unmount"
+msgstr "Irrota"
+
 msgid "Safely Remove"
 msgstr "Poista turvallisesti"
 
@@ -1623,17 +1629,14 @@ msgstr "Laitetta ei voitu liittää: %s"
 msgid "Mount"
 msgstr "Liitä"
 
-msgid "Unmount"
-msgstr "Irrota"
-
-msgid "Edit…"
-msgstr "Muokkaa…"
-
 msgid "Show"
 msgstr "Näytä"
 
 msgid "Hide"
 msgstr "Piilota"
+
+msgid "Edit…"
+msgstr "Muokkaa…"
 
 msgid "Hide Section"
 msgstr "Piilota osio"

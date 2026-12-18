@@ -57,14 +57,14 @@ msgstr "Sakne"
 msgid "%s Volume"
 msgstr "Sējums %s"
 
+msgid "The device is gone."
+msgstr "Ierīces vairs nav."
+
 msgid "This device cannot be mounted."
 msgstr "Šo ierīci nevar montēt."
 
 msgid "This device cannot be unmounted."
 msgstr "Šo ierīci nevar atmontēt."
-
-msgid "The device is gone."
-msgstr "Ierīces vairs nav."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -760,6 +760,9 @@ msgstr "Aizvērt"
 
 msgid "_Cancel"
 msgstr "_Atcelt"
+
+msgid "Unlock"
+msgstr "Atslēgt"
 
 msgid "The name cannot contain “/”."
 msgstr "Nosaukumā nedrīkst būt “/”."
@@ -1600,6 +1603,9 @@ msgstr "Atcerēties lietotnes sasaisti šim datņu tipam"
 msgid "%s free of %s"
 msgstr "%s brīvi no %s"
 
+msgid "Unmount"
+msgstr "Atmontēt"
+
 msgid "Safely Remove"
 msgstr "Droši noņemt"
 
@@ -1622,17 +1628,14 @@ msgstr "Neizdevās montēt ierīci: %s"
 msgid "Mount"
 msgstr "Piemontēt"
 
-msgid "Unmount"
-msgstr "Atmontēt"
-
-msgid "Edit…"
-msgstr "Rediģēt…"
-
 msgid "Show"
 msgstr "Rādīt"
 
 msgid "Hide"
 msgstr "Slēpt"
+
+msgid "Edit…"
+msgstr "Rediģēt…"
 
 msgid "Hide Section"
 msgstr "Slēpt sadaļu"

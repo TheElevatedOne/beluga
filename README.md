@@ -20,7 +20,9 @@ panels, tabs, split view and shortcuts, without Qt, KDE Frameworks or libadwaita
 - **Search without Baloo**: an index of your home folder answers name searches in about 10 ms.
 - **Disk Usage**: a dust-like tree of what takes the space, and an optional Details column.
 - **Archives as folders** (zip, tar, 7z, rar, ISO) through libarchive, read only.
-- **Folder icons**, **devices** (UDisks2), **custom context menu actions**, **Act as Administrator** (polkit).
+- **Devices**: USB drives, encrypted (LUKS) volumes, phones and cameras (MTP, PTP, iOS through gvfs) and network
+  mounts, with mount, unlock, unmount and Safely Remove.
+- **Folder icons**, **custom context menu actions**, **Act as Administrator** (polkit).
 - **File chooser** for other programs through xdg-desktop-portal.
 - **Vim mode** (off by default).
 - **63 languages**, all complete.
@@ -41,8 +43,9 @@ Other distributions: download `beluga-<version>-linux-x86_64.tar.gz` from the
 [releases](https://github.com/TheElevatedOne/beluga/releases) and copy its `bin/` and `share/` folders into `/usr`
 or `~/.local`, or build it.
 
-Needs GTK 4.16, GLib 2.84 and libarchive 3.6 or newer. Optional at run time: UDisks2 (devices), Tumbler
-(video/PDF previews), gvfs (`sftp://` and other network locations), polkit with an agent (**Act as Administrator**).
+Needs GTK 4.16, GLib 2.84 and libarchive 3.6 or newer. Optional at run time: UDisks2 (drives), Tumbler
+(video/PDF previews), gvfs (`sftp://` and other network locations; `gvfs-mtp`, `gvfs-gphoto2` and `gvfs-afc` for
+phones and cameras), polkit with an agent (**Act as Administrator**).
 
 ### Building
 
@@ -87,7 +90,7 @@ folder with the file selected, and `beluga --detach` the current folder without 
 ## Known limitations
 
 - Archives are read only, and files in password-protected archives can't be opened.
-- Network locations need gvfs.
+- Network locations, phones and cameras need gvfs. Phones show no free-space bar.
 - Content search skips binary files, so it doesn't find text inside PDFs or office documents.
 - The Information panel shows no photo details (camera, exposure, location).
 

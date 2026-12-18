@@ -53,14 +53,14 @@ msgstr "Fréamh"
 msgid "%s Volume"
 msgstr "Imleabhar %s"
 
+msgid "The device is gone."
+msgstr "Níl an gléas ann a thuilleadh."
+
 msgid "This device cannot be mounted."
 msgstr "Ní féidir an gléas seo a fheistiú."
 
 msgid "This device cannot be unmounted."
 msgstr "Ní féidir an gléas seo a dhífheistiú."
-
-msgid "The device is gone."
-msgstr "Níl an gléas ann a thuilleadh."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -764,6 +764,9 @@ msgstr "Dún"
 
 msgid "_Cancel"
 msgstr "_Cealaigh"
+
+msgid "Unlock"
+msgstr "Díghlasáil"
 
 msgid "The name cannot contain “/”."
 msgstr "Ní féidir “/” a bheith san ainm."
@@ -1612,6 +1615,9 @@ msgstr "Cuimhnigh ar an bhfeidhmchlár don chineál comhaid seo"
 msgid "%s free of %s"
 msgstr "%s saor as %s"
 
+msgid "Unmount"
+msgstr "Dífheistigh"
+
 msgid "Safely Remove"
 msgstr "Bain go Sábháilte"
 
@@ -1634,17 +1640,14 @@ msgstr "Níorbh fhéidir an gléas a fheistiú: %s"
 msgid "Mount"
 msgstr "Feistigh"
 
-msgid "Unmount"
-msgstr "Dífheistigh"
-
-msgid "Edit…"
-msgstr "Cuir in eagar…"
-
 msgid "Show"
 msgstr "Taispeáin"
 
 msgid "Hide"
 msgstr "Folaigh"
+
+msgid "Edit…"
+msgstr "Cuir in eagar…"
 
 msgid "Hide Section"
 msgstr "Folaigh an Roinn"

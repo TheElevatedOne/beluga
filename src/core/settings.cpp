@@ -187,6 +187,7 @@ void transfer(IO &io, ST &st)
     io.b(PN, "Information", st.infoPanel);
     io.i(PN, "PlacesIconSize", st.placesIconSize);
     io.l(PN, "HiddenPlaceSections", st.hiddenPlaceSections);
+    io.l(PN, "HiddenDevices", st.hiddenDevices);
     io.l(PN, "SectionOrder", st.placeSectionOrder);
     io.b(PN, "ShowHiddenPlaces", st.showHiddenPlaces);
     io.b(PN, "FoldersHiddenShown", st.foldersHiddenShown);

@@ -52,14 +52,14 @@ msgstr "루트"
 msgid "%s Volume"
 msgstr "%s 볼륨"
 
+msgid "The device is gone."
+msgstr "장치가 사라졌습니다."
+
 msgid "This device cannot be mounted."
 msgstr "이 장치를 마운트할 수 없습니다."
 
 msgid "This device cannot be unmounted."
 msgstr "이 장치를 마운트 해제할 수 없습니다."
-
-msgid "The device is gone."
-msgstr "장치가 사라졌습니다."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -747,6 +747,9 @@ msgstr "닫기"
 
 msgid "_Cancel"
 msgstr "취소(_C)"
+
+msgid "Unlock"
+msgstr "잠금 해제"
 
 msgid "The name cannot contain “/”."
 msgstr "이름에 “/”를 포함할 수 없습니다."
@@ -1579,6 +1582,9 @@ msgstr "이 파일 형식에 대한 프로그램 연결 기억"
 msgid "%s free of %s"
 msgstr "%2$s 중 %1$s 사용 가능"
 
+msgid "Unmount"
+msgstr "마운트 해제(U)"
+
 msgid "Safely Remove"
 msgstr "안전하게 제거(S)"
 
@@ -1601,17 +1607,14 @@ msgstr "장치를 마운트할 수 없습니다: %s"
 msgid "Mount"
 msgstr "마운트"
 
-msgid "Unmount"
-msgstr "마운트 해제(U)"
-
-msgid "Edit…"
-msgstr "편집…"
-
 msgid "Show"
 msgstr "보이기"
 
 msgid "Hide"
 msgstr "숨기기"
+
+msgid "Edit…"
+msgstr "편집…"
 
 msgid "Hide Section"
 msgstr "부분 숨기기"

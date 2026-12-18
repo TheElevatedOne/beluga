@@ -50,14 +50,14 @@ msgstr "အရင်း"
 msgid "%s Volume"
 msgstr "%s ဗော်လျူမ်"
 
+msgid "The device is gone."
+msgstr "စက်ပစ္စည်း မရှိတော့ပါ။"
+
 msgid "This device cannot be mounted."
 msgstr "ဤစက်ပစ္စည်းကို တပ်ဆင်၍မရပါ။"
 
 msgid "This device cannot be unmounted."
 msgstr "ဤစက်ပစ္စည်းကို ဖြုတ်၍မရပါ။"
-
-msgid "The device is gone."
-msgstr "စက်ပစ္စည်း မရှိတော့ပါ။"
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -745,6 +745,9 @@ msgstr "ပိတ်မည်"
 
 msgid "_Cancel"
 msgstr "ပယ်ဖျက်ရန် (_C)"
+
+msgid "Unlock"
+msgstr "သော့ဖွင့်ရန်"
 
 msgid "The name cannot contain “/”."
 msgstr "အမည်တွင် “/” မပါရပါ။"
@@ -1577,6 +1580,9 @@ msgstr "ဤဖိုင်အမျိုးအစားအတွက် အပ�
 msgid "%s free of %s"
 msgstr "%2$s ထဲမှ %1$s လွတ်သည်"
 
+msgid "Unmount"
+msgstr "Uဖြုတ်ရန်"
+
 msgid "Safely Remove"
 msgstr "Sအထိအခိုက်မရှိစွာဖယ်ရှားမည်"
 
@@ -1599,17 +1605,14 @@ msgstr "စက်ပစ္စည်းကို တပ်ဆင်၍မရပ�
 msgid "Mount"
 msgstr "တပ်ဆင်"
 
-msgid "Unmount"
-msgstr "Uဖြုတ်ရန်"
-
-msgid "Edit…"
-msgstr "တည်းဖြတ်…"
-
 msgid "Show"
 msgstr "ပြရန်"
 
 msgid "Hide"
 msgstr "Hဖွက်မည်"
+
+msgid "Edit…"
+msgstr "တည်းဖြတ်…"
 
 msgid "Hide Section"
 msgstr "အပိုင်းဖွက်ရန်"

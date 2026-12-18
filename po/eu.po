@@ -55,14 +55,14 @@ msgstr "Erroa"
 msgid "%s Volume"
 msgstr "%s bolumena"
 
+msgid "The device is gone."
+msgstr "Gailua ez dago jada."
+
 msgid "This device cannot be mounted."
 msgstr "Gailu hau ezin da muntatu."
 
 msgid "This device cannot be unmounted."
 msgstr "Gailu hau ezin da desmuntatu."
-
-msgid "The device is gone."
-msgstr "Gailua ez dago jada."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -754,6 +754,9 @@ msgstr "Itxi"
 
 msgid "_Cancel"
 msgstr "_Utzi"
+
+msgid "Unlock"
+msgstr "Desblokeatu"
 
 msgid "The name cannot contain “/”."
 msgstr "Izenak ezin du «/» eduki."
@@ -1590,6 +1593,9 @@ msgstr "Gogoratu fitxategi-mota honen aplikazio-esleipena"
 msgid "%s free of %s"
 msgstr "%s libre (%s guztira)"
 
+msgid "Unmount"
+msgstr "Desmuntatu"
+
 msgid "Safely Remove"
 msgstr "Seguratasunez kendu"
 
@@ -1612,17 +1618,14 @@ msgstr "Ezin izan da gailua muntatu: %s"
 msgid "Mount"
 msgstr "Muntatu"
 
-msgid "Unmount"
-msgstr "Desmuntatu"
-
-msgid "Edit…"
-msgstr "Editatu…"
-
 msgid "Show"
 msgstr "Erakutsi"
 
 msgid "Hide"
 msgstr "Ezkutatu"
+
+msgid "Edit…"
+msgstr "Editatu…"
 
 msgid "Hide Section"
 msgstr "Ezkutatu Atala"

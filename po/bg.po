@@ -50,14 +50,14 @@ msgstr "Корен"
 msgid "%s Volume"
 msgstr "Том %s"
 
+msgid "The device is gone."
+msgstr "Устройството вече го няма."
+
 msgid "This device cannot be mounted."
 msgstr "Устройството не може да бъде монтирано."
 
 msgid "This device cannot be unmounted."
 msgstr "Устройството не може да бъде демонтирано."
-
-msgid "The device is gone."
-msgstr "Устройството вече го няма."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -749,6 +749,9 @@ msgstr "Затваряне"
 
 msgid "_Cancel"
 msgstr "_Отказ"
+
+msgid "Unlock"
+msgstr "Отключване"
 
 msgid "The name cannot contain “/”."
 msgstr "Името не може да съдържа „/“."
@@ -1585,6 +1588,9 @@ msgstr "Запомняне на връзката с приложението з�
 msgid "%s free of %s"
 msgstr "%s свободни от %s"
 
+msgid "Unmount"
+msgstr "Демонтиране"
+
 msgid "Safely Remove"
 msgstr "Безопасно премахване"
 
@@ -1607,17 +1613,14 @@ msgstr "Устройството не може да бъде монтирано:
 msgid "Mount"
 msgstr "Монтиране"
 
-msgid "Unmount"
-msgstr "Демонтиране"
-
-msgid "Edit…"
-msgstr "Редактиране…"
-
 msgid "Show"
 msgstr "Показване"
 
 msgid "Hide"
 msgstr "Скриване"
+
+msgid "Edit…"
+msgstr "Редактиране…"
 
 msgid "Hide Section"
 msgstr "Скриване на секция"

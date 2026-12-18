@@ -53,14 +53,14 @@ msgstr "Root"
 msgid "%s Volume"
 msgstr "Volume %s"
 
+msgid "The device is gone."
+msgstr "Het apparaat is er niet meer."
+
 msgid "This device cannot be mounted."
 msgstr "Dit apparaat kan niet worden aangekoppeld."
 
 msgid "This device cannot be unmounted."
 msgstr "Dit apparaat kan niet worden afgekoppeld."
-
-msgid "The device is gone."
-msgstr "Het apparaat is er niet meer."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -752,6 +752,9 @@ msgstr "Sluiten"
 
 msgid "_Cancel"
 msgstr "_Annuleren"
+
+msgid "Unlock"
+msgstr "Ontgrendelen"
 
 msgid "The name cannot contain “/”."
 msgstr "De naam mag geen ‘/’ bevatten."
@@ -1588,6 +1591,9 @@ msgstr "Toepassingskoppeling voor dit bestandstype onthouden"
 msgid "%s free of %s"
 msgstr "%s vrij van %s"
 
+msgid "Unmount"
+msgstr "Afkoppelen"
+
 msgid "Safely Remove"
 msgstr "Veilig verwijderen"
 
@@ -1610,17 +1616,14 @@ msgstr "Het apparaat kan niet worden aangekoppeld: %s"
 msgid "Mount"
 msgstr "Aankoppelen"
 
-msgid "Unmount"
-msgstr "Afkoppelen"
-
-msgid "Edit…"
-msgstr "Bewerken…"
-
 msgid "Show"
 msgstr "Tonen"
 
 msgid "Hide"
 msgstr "Verbergen"
+
+msgid "Edit…"
+msgstr "Bewerken…"
 
 msgid "Hide Section"
 msgstr "Sectie verbergen"

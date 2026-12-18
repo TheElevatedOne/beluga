@@ -32,8 +32,6 @@ RowData *row_data(GtkListBoxRow *row)
     return row ? static_cast<RowData *>(g_object_get_data(G_OBJECT(row), "beluga-row")) : nullptr;
 }
 
-std::string uri_for_path(const std::string &p) { return take(g_filename_to_uri(p.c_str(), nullptr, nullptr)); }
-
 } // namespace
 
 PlacesPanel::PlacesPanel()
@@ -198,8 +196,9 @@ void PlacesPanel::rebuild()
 
     auto addDevices = [&](auto &makeRow) {
         for (auto &dev : DeviceManager::instance().devices()) {
-            auto *d = new RowData{"device:" + dev.id, dev.mountPath.empty() ? std::string() : uri_for_path(dev.mountPath),
-                                  section_title(PlaceSection::Devices), -1, dev.id};
+            bool hidden = std::find(s.hiddenDevices.begin(), s.hiddenDevices.end(), dev.key) != s.hiddenDevices.end();
+            if (hidden && !s.showHiddenPlaces) continue;
+            auto *d = new RowData{"device:" + dev.id, dev.uri, section_title(PlaceSection::Devices), -1, dev.id};
             GtkWidget *bar = nullptr;
             if (!dev.mountPath.empty()) {
                 guint64 total = 0, free = 0;
@@ -212,10 +211,11 @@ void PlacesPanel::rebuild()
                 }
             }
             GtkWidget *eject = nullptr;
-            if (dev.removable && (!dev.mountPath.empty() || dev.canEject || dev.canPowerOff)) {
+            bool mounted = !dev.uri.empty();
+            if ((dev.removable && (mounted || dev.canEject || dev.canPowerOff)) || (dev.network && mounted && dev.canUnmount)) {
                 eject = gtk_button_new_from_icon_name("media-eject");
                 gtk_widget_add_css_class(eject, "flat");
-                gtk_widget_set_tooltip_text(eject, _("Safely Remove"));
+                gtk_widget_set_tooltip_text(eject, dev.network ? _("Unmount") : _("Safely Remove"));
                 gtk_widget_set_valign(eject, GTK_ALIGN_CENTER);
                 g_object_set_data_full(G_OBJECT(eject), "beluga-id", g_strdup(dev.id.c_str()), g_free);
                 g_signal_connect(eject, "clicked", CB([](GtkButton *b, gpointer p) {
@@ -224,7 +224,7 @@ void PlacesPanel::rebuild()
                     pp->runRowAction("eject");
                 }), this);
             }
-            makeRow(d, dev.label, dev.icon, false, bar, eject);
+            makeRow(d, dev.label, dev.icon, hidden, bar, eject);
         }
         };
     const auto &places = Places::instance().list();
@@ -379,22 +379,36 @@ void PlacesPanel::setCurrentUri(const std::string &uri)
     rebuilding_ = false;
 }
 
+// Mounts a device, asking for the passphrase of an encrypted one, and opens it when asked to.
+void PlacesPanel::mountDevice(const std::string &id, bool open, bool newTab)
+{
+    const Device *dev = DeviceManager::instance().find(id);
+    if (!dev) return;
+    auto done = [this, alive = std::weak_ptr<void>(life_), open, newTab](bool ok, const std::string &result) {
+        if (alive.expired()) return;
+        if (!ok) {
+            if (onError) onError(printf_str(_("Could not mount the device: %s"), result.c_str()));
+            return;
+        }
+        if (!open || result.empty()) return;
+        if (newTab && onOpenInNewTab) onOpenInNewTab(result);
+        else if (onNavigate) onNavigate(result);
+    };
+    if (dev->locked) {
+        ask_passphrase(root_, _("Unlock"), dev->label + "\n" + _("Password:"),
+                       [id, done](const std::string &passphrase) { DeviceManager::instance().unlock(id, passphrase, done); });
+        return;
+    }
+    GtkRoot *win = gtk_widget_get_root(root_);
+    DeviceManager::instance().mount(id, gtk_mount_operation_new(win && GTK_IS_WINDOW(win) ? GTK_WINDOW(win) : nullptr), done);
+}
+
 void PlacesPanel::activateRow(GtkListBoxRow *row, bool newTab)
 {
     RowData *d = row_data(row);
     if (!d) return;
     if (!d->deviceId.empty() && d->uri.empty()) {
-        std::string id = d->deviceId;
-        DeviceManager::instance().mount(id, [this, alive = std::weak_ptr<void>(life_), newTab](bool ok, const std::string &result) {
-            if (alive.expired()) return;
-            if (!ok) {
-                if (onError) onError(printf_str(_("Could not mount the device: %s"), result.c_str()));
-                return;
-            }
-            std::string u = uri_for_path(result);
-            if (newTab && onOpenInNewTab) onOpenInNewTab(u);
-            else if (onNavigate) onNavigate(u);
-        });
+        mountDevice(d->deviceId, true, newTab);
         return;
     }
     if (newTab && onOpenInNewTab) onOpenInNewTab(d->uri);
@@ -437,9 +451,11 @@ void PlacesPanel::showMenu(GtkListBoxRow *row, double x, double y)
         if (is_trash_uri(d->uri)) g_menu_append(section(), _("Empty Trash"), "places.empty-trash");
         if (dev) {
             GMenu *ds = section();
-            if (dev->mountPath.empty()) g_menu_append(ds, _("Mount"), "places.mount");
-            else if (dev->mountPath != "/") g_menu_append(ds, _("Unmount"), "places.unmount");
+            if (dev->uri.empty()) g_menu_append(ds, dev->locked ? _("Unlock") : _("Mount"), "places.mount");
+            else if (dev->mountPath != "/" && dev->canUnmount) g_menu_append(ds, _("Unmount"), "places.unmount");
             if (dev->removable || dev->canEject || dev->canPowerOff) g_menu_append(ds, _("Safely Remove"), "places.eject");
+            bool hidden = std::find(settings().hiddenDevices.begin(), settings().hiddenDevices.end(), dev->key) != settings().hiddenDevices.end();
+            g_menu_append(section(), hidden ? _("Show") : _("Hide"), "places.hide");
         }
         if (d->placeIndex >= 0) {
             GMenu *ps = section();
@@ -476,6 +492,34 @@ void PlacesPanel::runMenuAction(int placeIndex, const std::string &action)
         runRowAction(action);
         return;
     }
+}
+
+std::vector<std::string> PlacesPanel::deviceLabels() const
+{
+    std::vector<std::string> out;
+    for (GtkWidget *c = gtk_widget_get_first_child(list_); c; c = gtk_widget_get_next_sibling(c)) {
+        RowData *d = GTK_IS_LIST_BOX_ROW(c) ? row_data(GTK_LIST_BOX_ROW(c)) : nullptr;
+        const Device *dev = d && !d->deviceId.empty() ? DeviceManager::instance().find(d->deviceId) : nullptr;
+        if (dev) out.push_back(dev->label);
+    }
+    return out;
+}
+
+bool PlacesPanel::runDeviceAction(const std::string &label, const std::string &action)
+{
+    for (GtkWidget *c = gtk_widget_get_first_child(list_); c; c = gtk_widget_get_next_sibling(c)) {
+        RowData *d = GTK_IS_LIST_BOX_ROW(c) ? row_data(GTK_LIST_BOX_ROW(c)) : nullptr;
+        const Device *dev = d && !d->deviceId.empty() ? DeviceManager::instance().find(d->deviceId) : nullptr;
+        if (!dev || dev->label != label) continue;
+        if (action == "open") {
+            activateRow(GTK_LIST_BOX_ROW(c), false);
+            return true;
+        }
+        menuKey_ = d->key;
+        runRowAction(action);
+        return true;
+    }
+    return false;
 }
 
 void PlacesPanel::runRowAction(const std::string &action)
@@ -529,22 +573,29 @@ void PlacesPanel::runRowAction(const std::string &action)
         Places::instance().remove(index);
     } else if (action == "hide" && index >= 0) {
         Places::instance().setHidden(index, !Places::instance().list()[index].hidden);
+    } else if (action == "hide" && !id.empty()) {
+        if (const Device *dev = DeviceManager::instance().find(id)) {
+            auto it = std::find(s.hiddenDevices.begin(), s.hiddenDevices.end(), dev->key);
+            if (it == s.hiddenDevices.end()) s.hiddenDevices.push_back(dev->key);
+            else s.hiddenDevices.erase(it);
+            s.save();
+            notify_settings_changed();
+        }
     } else if (action == "hide-section") {
         for (PlaceSection sec : {PlaceSection::Places, PlaceSection::Remote, PlaceSection::Recent, PlaceSection::Search, PlaceSection::Devices})
             if (sectionTitle == section_title(sec)) s.hiddenPlaceSections.push_back(section_id(sec));
         s.save();
         notify_settings_changed();
     } else if (action == "mount") {
-        DeviceManager::instance().mount(id, [this, alive = std::weak_ptr<void>(life_)](bool ok, const std::string &r) {
-            if (!alive.expired() && !ok && onError) onError(printf_str(_("Could not mount the device: %s"), r.c_str()));
-        });
+        mountDevice(id, false, false);
     } else if (action == "unmount" || action == "eject") {
         bool eject = action == "eject";
         auto done = [this, alive = std::weak_ptr<void>(life_), eject](bool ok, const std::string &r) {
             if (!alive.expired() && !ok && onError) onError(printf_str(eject ? _("Could not safely remove the device: %s") : _("Could not unmount the device: %s"), r.c_str()));
         };
         // Leave the device first if a view shows it.
-        if (!uri.empty() && starts_with(current_, uri) && onNavigate) onNavigate(settings().homeUrl);
+        const Device *inside = DeviceManager::instance().forUri(current_);
+        if (!uri.empty() && inside && inside->id == id && onNavigate) onNavigate(settings().homeUrl);
         if (eject) DeviceManager::instance().eject(id, done);
         else DeviceManager::instance().unmount(id, done);
     }

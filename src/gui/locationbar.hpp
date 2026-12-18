@@ -38,6 +38,13 @@ public:
     struct Crumb {
         std::string label, uri, icon;
     };
+    // Self-test: the labels of the path buttons.
+    std::vector<std::string> crumbLabels() const
+    {
+        std::vector<std::string> out;
+        for (auto &c : crumbs()) out.push_back(c.label);
+        return out;
+    }
 
 private:
     void rebuild();

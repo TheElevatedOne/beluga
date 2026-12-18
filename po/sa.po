@@ -52,14 +52,14 @@ msgstr "मूलम्"
 msgid "%s Volume"
 msgstr "%s खण्डः"
 
+msgid "The device is gone."
+msgstr "उपकरणम् इदानीं नास्ति।"
+
 msgid "This device cannot be mounted."
 msgstr "इदम् उपकरणं संचयितुं न शक्यते।"
 
 msgid "This device cannot be unmounted."
 msgstr "इदम् उपकरणम् असंचयितुं न शक्यते।"
-
-msgid "The device is gone."
-msgstr "उपकरणम् इदानीं नास्ति।"
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -751,6 +751,9 @@ msgstr "पिधानं करोतु"
 
 msgid "_Cancel"
 msgstr "निरसयतु (_C)"
+
+msgid "Unlock"
+msgstr "उद्घाटयतु"
 
 msgid "The name cannot contain “/”."
 msgstr "नाम्नि “/” न भवितुम् अर्हति।"
@@ -1587,6 +1590,9 @@ msgstr "अस्य सञ्चिकाप्रकारस्य कृत�
 msgid "%s free of %s"
 msgstr "%2$s मध्ये %1$s रिक्तम्"
 
+msgid "Unmount"
+msgstr "असंचादयति"
+
 msgid "Safely Remove"
 msgstr "सुरक्षितरूपेण निष्कासयन्तु"
 
@@ -1609,17 +1615,14 @@ msgstr "उपकरणं संचयितुं न शक्तम्: %s"
 msgid "Mount"
 msgstr "संचयतु"
 
-msgid "Unmount"
-msgstr "असंचादयति"
-
-msgid "Edit…"
-msgstr "सम्पादयतु…"
-
 msgid "Show"
 msgstr "दर्शयतु"
 
 msgid "Hide"
 msgstr "गोपयतु"
+
+msgid "Edit…"
+msgstr "सम्पादयतु…"
 
 msgid "Hide Section"
 msgstr "खण्डं गोपयन्तु"

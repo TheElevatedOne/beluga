@@ -56,14 +56,14 @@ msgstr "Root"
 msgid "%s Volume"
 msgstr "Volume %s"
 
+msgid "The device is gone."
+msgstr "Perangkat sudah tidak ada."
+
 msgid "This device cannot be mounted."
 msgstr "Perangkat ini tidak dapat dikaitkan."
 
 msgid "This device cannot be unmounted."
 msgstr "Perangkat ini tidak dapat dilepas kaitnya."
-
-msgid "The device is gone."
-msgstr "Perangkat sudah tidak ada."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -755,6 +755,9 @@ msgstr "Tutup"
 
 msgid "_Cancel"
 msgstr "_Batal"
+
+msgid "Unlock"
+msgstr "Buka kunci"
 
 msgid "The name cannot contain “/”."
 msgstr "Nama tidak boleh mengandung “/”."
@@ -1591,6 +1594,9 @@ msgstr "Ingat asosiasi aplikasi untuk tipe berkas ini"
 msgid "%s free of %s"
 msgstr "%s bebas dari %s"
 
+msgid "Unmount"
+msgstr "Lepaskan"
+
 msgid "Safely Remove"
 msgstr "Lepas Dengan Aman"
 
@@ -1613,17 +1619,14 @@ msgstr "Tidak dapat mengaitkan perangkat: %s"
 msgid "Mount"
 msgstr "Kaitkan"
 
-msgid "Unmount"
-msgstr "Lepaskan"
-
-msgid "Edit…"
-msgstr "Sunting…"
-
 msgid "Show"
 msgstr "Tampilkan"
 
 msgid "Hide"
 msgstr "Sembunyikan"
+
+msgid "Edit…"
+msgstr "Sunting…"
 
 msgid "Hide Section"
 msgstr "Sembunyikan Bagian"

@@ -55,14 +55,14 @@ msgstr "रूट"
 msgid "%s Volume"
 msgstr "%s वॉल्यूम"
 
+msgid "The device is gone."
+msgstr "डिवाइस अब मौजूद नहीं है।"
+
 msgid "This device cannot be mounted."
 msgstr "यह डिवाइस माउंट नहीं किया जा सकता।"
 
 msgid "This device cannot be unmounted."
 msgstr "यह डिवाइस अनमाउंट नहीं किया जा सकता।"
-
-msgid "The device is gone."
-msgstr "डिवाइस अब मौजूद नहीं है।"
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -754,6 +754,9 @@ msgstr "बंद करें"
 
 msgid "_Cancel"
 msgstr "रद्द करें (_C)"
+
+msgid "Unlock"
+msgstr "ताला खोलें"
 
 msgid "The name cannot contain “/”."
 msgstr "नाम में “/” नहीं हो सकता।"
@@ -1590,6 +1593,9 @@ msgstr "इस फ़ाइल प्रकार के लिए अनुप�
 msgid "%s free of %s"
 msgstr "%2$s में से %1$s खाली"
 
+msgid "Unmount"
+msgstr "अनारोहित करें"
+
 msgid "Safely Remove"
 msgstr "सुरक्षित रूप से निकालें"
 
@@ -1612,17 +1618,14 @@ msgstr "डिवाइस माउंट नहीं किया जा स�
 msgid "Mount"
 msgstr "आरोहित करें (M)"
 
-msgid "Unmount"
-msgstr "अनारोहित करें"
-
-msgid "Edit…"
-msgstr "संपादित करें…"
-
 msgid "Show"
 msgstr "दिखाएं"
 
 msgid "Hide"
 msgstr "छिपाएँ"
+
+msgid "Edit…"
+msgstr "संपादित करें…"
 
 msgid "Hide Section"
 msgstr "अनुभाग छिपाएँ"

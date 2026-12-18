@@ -41,6 +41,7 @@ public:
     void setClipboard(const std::vector<Ref<GFile>> &files, bool cut);
     void readClipboard(std::function<void(std::vector<Ref<GFile>> files, bool cut)> cb);
     bool canPaste() const { return canPaste_; }
+    bool clipboardHasFiles() const { return clipHasFiles_; }   // else text or a picture, which Paste saves as a file
     const std::set<std::string> &cutUris() const { return cutUris_; }
     void clearClipboardAfterMove();
 
@@ -62,6 +63,7 @@ private:
     std::vector<Ref<GFile>> clipFiles_;
     bool clipCut_ = false;
     bool canPaste_ = false;
+    bool clipHasFiles_ = false;
     GtkJobUi jobUi_;
     guint busOwner_ = 0;
     std::vector<GtkShortcutTrigger *> triggers_;

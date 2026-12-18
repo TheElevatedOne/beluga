@@ -51,14 +51,14 @@ msgstr "Kök"
 msgid "%s Volume"
 msgstr "%s həcmi"
 
+msgid "The device is gone."
+msgstr "Cihaz artıq mövcud deyil."
+
 msgid "This device cannot be mounted."
 msgstr "Bu cihaz qoşula bilməz."
 
 msgid "This device cannot be unmounted."
 msgstr "Bu cihaz ayrıla bilməz."
-
-msgid "The device is gone."
-msgstr "Cihaz artıq mövcud deyil."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -750,6 +750,9 @@ msgstr "Bağlamaq"
 
 msgid "_Cancel"
 msgstr "_İmtina"
+
+msgid "Unlock"
+msgstr "Kilidi aç"
 
 msgid "The name cannot contain “/”."
 msgstr "Ad “/” ehtiva edə bilməz."
@@ -1586,6 +1589,9 @@ msgstr "Bu fayl növü üçün tətbiq əlaqəsini yadda saxla"
 msgid "%s free of %s"
 msgstr "%s / %s boşdur"
 
+msgid "Unmount"
+msgstr "Ayırmaq"
+
 msgid "Safely Remove"
 msgstr "Təhlükəsiz ayırmaq"
 
@@ -1608,17 +1614,14 @@ msgstr "Cihaz qoşula bilmədi: %s"
 msgid "Mount"
 msgstr "Qoş"
 
-msgid "Unmount"
-msgstr "Ayırmaq"
-
-msgid "Edit…"
-msgstr "Dəyişin…"
-
 msgid "Show"
 msgstr "Göstər"
 
 msgid "Hide"
 msgstr "Gizlədin"
+
+msgid "Edit…"
+msgstr "Dəyişin…"
 
 msgid "Hide Section"
 msgstr "Bölməni gizlədin"

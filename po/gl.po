@@ -59,14 +59,14 @@ msgstr "Raíz"
 msgid "%s Volume"
 msgstr "Volume %s"
 
+msgid "The device is gone."
+msgstr "O dispositivo xa non está."
+
 msgid "This device cannot be mounted."
 msgstr "Este dispositivo non se pode montar."
 
 msgid "This device cannot be unmounted."
 msgstr "Este dispositivo non se pode desmontar."
-
-msgid "The device is gone."
-msgstr "O dispositivo xa non está."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -758,6 +758,9 @@ msgstr "Pechar"
 
 msgid "_Cancel"
 msgstr "_Cancelar"
+
+msgid "Unlock"
+msgstr "Desbloquear"
 
 msgid "The name cannot contain “/”."
 msgstr "O nome non pode conter «/»."
@@ -1594,6 +1597,9 @@ msgstr "Lembrar a asociación de aplicación para este tipo de ficheiro"
 msgid "%s free of %s"
 msgstr "%s libres de %s"
 
+msgid "Unmount"
+msgstr "Desmontar"
+
 msgid "Safely Remove"
 msgstr "Retirar con seguridade"
 
@@ -1616,17 +1622,14 @@ msgstr "Non foi posíbel montar o dispositivo: %s"
 msgid "Mount"
 msgstr "Montar"
 
-msgid "Unmount"
-msgstr "Desmontar"
-
-msgid "Edit…"
-msgstr "Editar…"
-
 msgid "Show"
 msgstr "Mostrar"
 
 msgid "Hide"
 msgstr "Agochar"
+
+msgid "Edit…"
+msgstr "Editar…"
 
 msgid "Hide Section"
 msgstr "Agochar a sección"

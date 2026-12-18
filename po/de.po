@@ -63,14 +63,14 @@ msgstr "Wurzel"
 msgid "%s Volume"
 msgstr "%s-Datenträger"
 
+msgid "The device is gone."
+msgstr "Das Gerät ist nicht mehr vorhanden."
+
 msgid "This device cannot be mounted."
 msgstr "Dieses Gerät kann nicht eingehängt werden."
 
 msgid "This device cannot be unmounted."
 msgstr "Dieses Gerät kann nicht ausgehängt werden."
-
-msgid "The device is gone."
-msgstr "Das Gerät ist nicht mehr vorhanden."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -762,6 +762,9 @@ msgstr "Schließen"
 
 msgid "_Cancel"
 msgstr "_Abbrechen"
+
+msgid "Unlock"
+msgstr "Entsperren"
 
 msgid "The name cannot contain “/”."
 msgstr "Der Name darf kein „/“ enthalten."
@@ -1598,6 +1601,9 @@ msgstr "Anwendungszuordnung für diesen Dateityp merken"
 msgid "%s free of %s"
 msgstr "%s von %s frei"
 
+msgid "Unmount"
+msgstr "Aushängen"
+
 msgid "Safely Remove"
 msgstr "Sicher entfernen"
 
@@ -1620,17 +1626,14 @@ msgstr "Das Gerät kann nicht eingehängt werden: %s"
 msgid "Mount"
 msgstr "Einhängen"
 
-msgid "Unmount"
-msgstr "Aushängen"
-
-msgid "Edit…"
-msgstr "Bearbeiten …"
-
 msgid "Show"
 msgstr "Anzeigen"
 
 msgid "Hide"
 msgstr "Ausblenden"
+
+msgid "Edit…"
+msgstr "Bearbeiten …"
 
 msgid "Hide Section"
 msgstr "Abschnitt ausblenden"

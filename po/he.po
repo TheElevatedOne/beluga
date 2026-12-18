@@ -57,14 +57,14 @@ msgstr "שורש"
 msgid "%s Volume"
 msgstr "כרך %s"
 
+msgid "The device is gone."
+msgstr "ההתקן כבר לא קיים."
+
 msgid "This device cannot be mounted."
 msgstr "לא ניתן לעגן את ההתקן הזה."
 
 msgid "This device cannot be unmounted."
 msgstr "לא ניתן לנתק את ההתקן הזה."
-
-msgid "The device is gone."
-msgstr "ההתקן כבר לא קיים."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -764,6 +764,9 @@ msgstr "סגירה"
 
 msgid "_Cancel"
 msgstr "_ביטול"
+
+msgid "Unlock"
+msgstr "שחרור"
 
 msgid "The name cannot contain “/”."
 msgstr "השם לא יכול להכיל „/”."
@@ -1608,6 +1611,9 @@ msgstr "לזכור את שיוך היישום לסוג קובץ זה"
 msgid "%s free of %s"
 msgstr "%s פנויים מתוך %s"
 
+msgid "Unmount"
+msgstr "ניתוק"
+
 msgid "Safely Remove"
 msgstr "שליפה בטוחה"
 
@@ -1630,17 +1636,14 @@ msgstr "לא ניתן לעגן את ההתקן: %s"
 msgid "Mount"
 msgstr "עיגון"
 
-msgid "Unmount"
-msgstr "ניתוק"
-
-msgid "Edit…"
-msgstr "עריכה…"
-
 msgid "Show"
 msgstr "הצגה"
 
 msgid "Hide"
 msgstr "הסתרה"
+
+msgid "Edit…"
+msgstr "עריכה…"
 
 msgid "Hide Section"
 msgstr "הסתרת אזור"

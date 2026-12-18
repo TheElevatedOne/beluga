@@ -63,14 +63,14 @@ msgstr "根目錄"
 msgid "%s Volume"
 msgstr "%s 卷"
 
+msgid "The device is gone."
+msgstr "裝置已不存在。"
+
 msgid "This device cannot be mounted."
 msgstr "無法掛載此裝置。"
 
 msgid "This device cannot be unmounted."
 msgstr "無法解除安裝此裝置。"
-
-msgid "The device is gone."
-msgstr "裝置已不存在。"
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -758,6 +758,9 @@ msgstr "關閉"
 
 msgid "_Cancel"
 msgstr "取消(_C)"
+
+msgid "Unlock"
+msgstr "解除鎖定"
 
 msgid "The name cannot contain “/”."
 msgstr "名稱不能包含“/”。"
@@ -1590,6 +1593,9 @@ msgstr "記住此類檔案的應用程式關聯"
 msgid "%s free of %s"
 msgstr "%s 可用，共 %s"
 
+msgid "Unmount"
+msgstr "卸載(U)"
+
 msgid "Safely Remove"
 msgstr "安全地移除(S)"
 
@@ -1612,17 +1618,14 @@ msgstr "無法掛載裝置：%s"
 msgid "Mount"
 msgstr "掛載"
 
-msgid "Unmount"
-msgstr "卸載(U)"
-
-msgid "Edit…"
-msgstr "編輯…"
-
 msgid "Show"
 msgstr "顯示"
 
 msgid "Hide"
 msgstr "隱藏"
+
+msgid "Edit…"
+msgstr "編輯…"
 
 msgid "Hide Section"
 msgstr "隱藏區段"

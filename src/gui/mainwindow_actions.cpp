@@ -776,9 +776,76 @@ void MainWindow::copySelection(bool cut)
     App::instance().setClipboard(files, cut);
 }
 
+// Text or a picture on the clipboard becomes a new file, as in Dolphin.
+void MainWindow::pasteData(GFile *destDir)
+{
+    GdkContentFormats *f = gdk_clipboard_get_formats(gdk_display_get_clipboard(gdk_display_get_default()));
+    bool image = gdk_content_formats_contain_gtype(f, GDK_TYPE_TEXTURE);
+    if (!image && !gdk_content_formats_contain_gtype(f, G_TYPE_STRING)) return;
+    Ref<GFile> dir = Ref<GFile>::share(destDir);
+    std::string initial = unique_name(dir.get(), std::string(_("New File")) + (image ? ".png" : ".txt"));
+    int stem = (int)g_utf8_strlen(split_extension(initial).first.c_str(), -1);
+    ask_name(win_, _("New File"), printf_str(_("Create new file in:\n%s"), display_location(dir.get()).c_str()), initial,
+             stem, _("_Paste"), [this, alive = lifeToken(), dir, image](const std::string &name) {
+        if (alive.expired()) return;
+        Ref<GFile> file(g_file_get_child(dir.get(), trim(name).c_str()));
+        pasteDataAs(file.get(), image);
+    });
+}
+
+void MainWindow::pasteDataAs(GFile *file, bool image)
+{
+    struct Data {
+        MainWindow *self;
+        std::weak_ptr<void> alive;
+        Ref<GFile> file;
+        void write(GBytes *bytes)
+        {
+            if (alive.expired()) return;
+            GError *err = nullptr;
+            // Never over an existing file: create fails then.
+            GFileOutputStream *out = bytes ? g_file_create(file.get(), G_FILE_CREATE_NONE, nullptr, &err) : nullptr;
+            bool ok = out && g_output_stream_write_all(G_OUTPUT_STREAM(out), g_bytes_get_data(bytes, nullptr), g_bytes_get_size(bytes), nullptr,
+                                                       nullptr, &err)
+                      && g_output_stream_close(G_OUTPUT_STREAM(out), nullptr, &err);
+            if (out) g_object_unref(out);
+            if (!ok) {
+                show_error(self->win_, _("Could not create the file."), err ? err->message : "");
+                g_clear_error(&err);
+                return;
+            }
+            if (View *v = self->activeView()) v->selectUris({file_uri(file.get())});
+        }
+    };
+    auto *data = new Data{this, lifeToken(), Ref<GFile>::share(file)};
+    GdkClipboard *clip = gdk_display_get_clipboard(gdk_display_get_default());
+    if (image) {
+        gdk_clipboard_read_texture_async(clip, nullptr, [](GObject *src, GAsyncResult *res, gpointer p) {
+            std::unique_ptr<Data> d(static_cast<Data *>(p));
+            GdkTexture *t = gdk_clipboard_read_texture_finish(GDK_CLIPBOARD(src), res, nullptr);
+            GBytes *bytes = t ? gdk_texture_save_to_png_bytes(t) : nullptr;
+            d->write(bytes);
+            if (bytes) g_bytes_unref(bytes);
+            if (t) g_object_unref(t);
+        }, data);
+    } else {
+        gdk_clipboard_read_text_async(clip, nullptr, [](GObject *src, GAsyncResult *res, gpointer p) {
+            std::unique_ptr<Data> d(static_cast<Data *>(p));
+            char *text = gdk_clipboard_read_text_finish(GDK_CLIPBOARD(src), res, nullptr);
+            GBytes *bytes = text ? g_bytes_new_take(text, strlen(text)) : nullptr;
+            d->write(bytes);
+            if (bytes) g_bytes_unref(bytes);
+        }, data);
+    }
+}
+
 void MainWindow::paste(GFile *destDir)
 {
     if (!destDir) return;
+    if (!App::instance().clipboardHasFiles()) {
+        pasteData(destDir);
+        return;
+    }
     Ref<GFile> dest = Ref<GFile>::share(destDir);
     App::instance().readClipboard([this, alive = lifeToken(), dest](std::vector<Ref<GFile>> files, bool cut) {
         if (files.empty() || alive.expired()) return;

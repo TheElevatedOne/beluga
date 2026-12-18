@@ -59,14 +59,14 @@ msgstr "الجذر"
 msgid "%s Volume"
 msgstr "وحدة تخزين %s"
 
+msgid "The device is gone."
+msgstr "لم يعد الجهاز موجودًا."
+
 msgid "This device cannot be mounted."
 msgstr "لا يمكن وصل هذا الجهاز."
 
 msgid "This device cannot be unmounted."
 msgstr "لا يمكن فصل هذا الجهاز."
-
-msgid "The device is gone."
-msgstr "لم يعد الجهاز موجودًا."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -774,6 +774,9 @@ msgstr "أغلق"
 
 msgid "_Cancel"
 msgstr "_ألغِ"
+
+msgid "Unlock"
+msgstr "افتح"
 
 msgid "The name cannot contain “/”."
 msgstr "لا يمكن أن يحتوي الاسم على ”/“."
@@ -1626,6 +1629,9 @@ msgstr "تذكّر ربط التطبيق بهذا النوع من الملفات
 msgid "%s free of %s"
 msgstr "%s متاح من %s"
 
+msgid "Unmount"
+msgstr "أزل الوصل"
+
 msgid "Safely Remove"
 msgstr "أزِل بأمان…"
 
@@ -1648,17 +1654,14 @@ msgstr "تعذّر وصل الجهاز: %s"
 msgid "Mount"
 msgstr "صِل"
 
-msgid "Unmount"
-msgstr "أزل الوصل"
-
-msgid "Edit…"
-msgstr "حرّر…"
-
 msgid "Show"
 msgstr "اعرض"
 
 msgid "Hide"
 msgstr "أخفِ"
+
+msgid "Edit…"
+msgstr "حرّر…"
 
 msgid "Hide Section"
 msgstr "أخفِ القسم"

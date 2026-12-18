@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "locationbar.hpp"
 
+#include "devices.hpp"
+
 #include <sys/stat.h>
 
 #include "archive.hpp"
@@ -248,6 +250,18 @@ std::vector<LocationBar::Crumb> LocationBar::fileCrumbs(const std::string &uri) 
                 break;
             }
     }
+    // A device (USB drive, phone, network mount) starts the path with its name, unless a place inside it fits better.
+    const Device *dev = DeviceManager::instance().forUri(uri);
+    if (dev && (dev->mountPath == "/" || (settings().showFullPath && !dev->mountPath.empty()))) dev = nullptr;
+    if (dev && (root.uri.empty() || dev->uri.size() > root.uri.size())) {
+        Ref<GFile> df(g_file_new_for_uri(dev->uri.c_str()));
+        for (size_t i = 0; i < chain.size(); ++i)
+            if (g_file_equal(chain[i].get(), df.get())) {
+                start = i;
+                root = {dev->label, file_uri(chain[i].get()), dev->icon};
+                break;
+            }
+    }
     if (root.uri.empty()) {
         start = 0;
         std::string rootPath = display_location(chain[0].get());
@@ -355,7 +369,11 @@ void LocationBar::rebuild()
         gtk_widget_set_focusable(b, FALSE);
         if (i + 1 == list.size()) gtk_widget_add_css_class(b, "current");
         GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
-        if (!c.icon.empty()) gtk_box_append(GTK_BOX(box), gtk_image_new_from_icon_name(c.icon.c_str()));
+        if (!c.icon.empty()) {
+            GIcon *gi = icon_from_string(c.icon);   // a name, or GIO's text form (devices)
+            gtk_box_append(GTK_BOX(box), gtk_image_new_from_gicon(gi));
+            g_object_unref(gi);
+        }
         GtkWidget *l = gtk_label_new(c.label.c_str());
         gtk_label_set_ellipsize(GTK_LABEL(l), PANGO_ELLIPSIZE_MIDDLE);
         gtk_label_set_max_width_chars(GTK_LABEL(l), 40);

@@ -52,14 +52,14 @@ msgstr "Rrënjë"
 msgid "%s Volume"
 msgstr "Vëllim %s"
 
+msgid "The device is gone."
+msgstr "Pajisja s’ekziston më."
+
 msgid "This device cannot be mounted."
 msgstr "Kjo pajisje s’mund të montohet."
 
 msgid "This device cannot be unmounted."
 msgstr "Kjo pajisje s’mund të çmontohet."
-
-msgid "The device is gone."
-msgstr "Pajisja s’ekziston më."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -751,6 +751,9 @@ msgstr "Mbylle"
 
 msgid "_Cancel"
 msgstr "_Anuloje"
+
+msgid "Unlock"
+msgstr "Zhblloko"
 
 msgid "The name cannot contain “/”."
 msgstr "Emri s’mund të përmbajë “/”."
@@ -1587,6 +1590,9 @@ msgstr "Mbaj mend shoqërimin me aplikacion për këtë lloj kartele"
 msgid "%s free of %s"
 msgstr "%s të lira nga %s"
 
+msgid "Unmount"
+msgstr "Çmontoje"
+
 msgid "Safely Remove"
 msgstr "Hiqe Pa Rrezik"
 
@@ -1609,17 +1615,14 @@ msgstr "S’u montua dot pajisja: %s"
 msgid "Mount"
 msgstr "Montoje"
 
-msgid "Unmount"
-msgstr "Çmontoje"
-
-msgid "Edit…"
-msgstr "Përpunoni…"
-
 msgid "Show"
 msgstr "Shfaq"
 
 msgid "Hide"
 msgstr "Fshihe"
+
+msgid "Edit…"
+msgstr "Përpunoni…"
 
 msgid "Hide Section"
 msgstr "Fshihe Ndarjen"

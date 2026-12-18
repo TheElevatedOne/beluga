@@ -56,14 +56,14 @@ msgstr "Šaknis"
 msgid "%s Volume"
 msgstr "Tomas %s"
 
+msgid "The device is gone."
+msgstr "Įrenginio nebėra."
+
 msgid "This device cannot be mounted."
 msgstr "Šio įrenginio prijungti negalima."
 
 msgid "This device cannot be unmounted."
 msgstr "Šio įrenginio atjungti negalima."
-
-msgid "The device is gone."
-msgstr "Įrenginio nebėra."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -763,6 +763,9 @@ msgstr "Užverti"
 
 msgid "_Cancel"
 msgstr "_Atsisakyti"
+
+msgid "Unlock"
+msgstr "Atrakinti"
 
 msgid "The name cannot contain “/”."
 msgstr "Pavadinime negali būti „/“."
@@ -1607,6 +1610,9 @@ msgstr "Įsiminti šio tipo failų programos susiejimą"
 msgid "%s free of %s"
 msgstr "Laisva %s iš %s"
 
+msgid "Unmount"
+msgstr "Atjungti"
+
 msgid "Safely Remove"
 msgstr "Saugiai pašalinti"
 
@@ -1629,17 +1635,14 @@ msgstr "Nepavyko prijungti įrenginio: %s"
 msgid "Mount"
 msgstr "Prijungti"
 
-msgid "Unmount"
-msgstr "Atjungti"
-
-msgid "Edit…"
-msgstr "Taisyti…"
-
 msgid "Show"
 msgstr "Rodyti"
 
 msgid "Hide"
 msgstr "Slėpti"
+
+msgid "Edit…"
+msgstr "Taisyti…"
 
 msgid "Hide Section"
 msgstr "Slėpti skyrių"

@@ -50,14 +50,14 @@ msgstr "ຮາກ"
 msgid "%s Volume"
 msgstr "ໂວລຸ່ມ %s"
 
+msgid "The device is gone."
+msgstr "ອຸປະກອນບໍ່ມີຢູ່ອີກແລ້ວ."
+
 msgid "This device cannot be mounted."
 msgstr "ບໍ່ສາມາດເມົ້າອຸປະກອນນີ້ໄດ້."
 
 msgid "This device cannot be unmounted."
 msgstr "ບໍ່ສາມາດຖອດເມົ້າອຸປະກອນນີ້ໄດ້."
-
-msgid "The device is gone."
-msgstr "ອຸປະກອນບໍ່ມີຢູ່ອີກແລ້ວ."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -745,6 +745,9 @@ msgstr "ປິດ"
 
 msgid "_Cancel"
 msgstr "ຍົກເລີກ (_C)"
+
+msgid "Unlock"
+msgstr "ປົດລັອກ"
 
 msgid "The name cannot contain “/”."
 msgstr "ຊື່ບໍ່ສາມາດມີ “/” ໄດ້."
@@ -1577,6 +1580,9 @@ msgstr "ຈື່ແອັບພລິເຄຊັນສຳລັບປະເພ
 msgid "%s free of %s"
 msgstr "ຫວ່າງ %s ຈາກ %s"
 
+msgid "Unmount"
+msgstr "ຖອດເມົ້າ"
+
 msgid "Safely Remove"
 msgstr "ຖອດອອກຢ່າງປອດໄພ"
 
@@ -1599,17 +1605,14 @@ msgstr "ບໍ່ສາມາດເມົ້າອຸປະກອນໄດ້: %
 msgid "Mount"
 msgstr "ເມົ້າ"
 
-msgid "Unmount"
-msgstr "ຖອດເມົ້າ"
-
-msgid "Edit…"
-msgstr "ແກ້ໄຂ…"
-
 msgid "Show"
 msgstr "ສະແດງ"
 
 msgid "Hide"
 msgstr "ເຊື່ອງ"
+
+msgid "Edit…"
+msgstr "ແກ້ໄຂ…"
 
 msgid "Hide Section"
 msgstr "ເຊື່ອງພາກສ່ວນ"

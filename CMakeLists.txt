@@ -121,6 +121,7 @@ add_executable(beluga
   src/gui/openwith.cpp
   src/gui/preferences.cpp
   src/gui/selftest.cpp
+  src/gui/selftest_devices.cpp
 )
 target_include_directories(beluga PRIVATE src/gui)
 target_compile_options(beluga PRIVATE ${BELUGA_WARN})

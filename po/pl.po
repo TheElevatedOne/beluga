@@ -56,14 +56,14 @@ msgstr "Główny"
 msgid "%s Volume"
 msgstr "Wolumin %s"
 
+msgid "The device is gone."
+msgstr "Urządzenia już nie ma."
+
 msgid "This device cannot be mounted."
 msgstr "Tego urządzenia nie można zamontować."
 
 msgid "This device cannot be unmounted."
 msgstr "Tego urządzenia nie można odmontować."
-
-msgid "The device is gone."
-msgstr "Urządzenia już nie ma."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -759,6 +759,9 @@ msgstr "Zamknij"
 
 msgid "_Cancel"
 msgstr "_Anuluj"
+
+msgid "Unlock"
+msgstr "Odblokuj"
 
 msgid "The name cannot contain “/”."
 msgstr "Nazwa nie może zawierać „/”."
@@ -1599,6 +1602,9 @@ msgstr "Zapamiętaj powiązanie aplikacji z tym typem pliku"
 msgid "%s free of %s"
 msgstr "%s wolne z %s"
 
+msgid "Unmount"
+msgstr "Odepnij"
+
 msgid "Safely Remove"
 msgstr "Wysuń bezpiecznie"
 
@@ -1621,17 +1627,14 @@ msgstr "Nie można zamontować urządzenia: %s"
 msgid "Mount"
 msgstr "Podepnij"
 
-msgid "Unmount"
-msgstr "Odepnij"
-
-msgid "Edit…"
-msgstr "Edytuj…"
-
 msgid "Show"
 msgstr "Wyświetlanie"
 
 msgid "Hide"
 msgstr "Ukryj"
+
+msgid "Edit…"
+msgstr "Edytuj…"
 
 msgid "Hide Section"
 msgstr "Ukryj grupę"

@@ -320,8 +320,10 @@ void App::clipboardChanged()
 {
     GdkClipboard *cb = gdk_display_get_clipboard(gdk_display_get_default());
     GdkContentFormats *f = gdk_clipboard_get_formats(cb);
-    canPaste_ = gdk_content_formats_contain_gtype(f, GDK_TYPE_FILE_LIST) || gdk_content_formats_contain_mime_type(f, "text/uri-list")
-             || gdk_content_formats_contain_mime_type(f, "x-special/gnome-copied-files");
+    clipHasFiles_ = gdk_content_formats_contain_gtype(f, GDK_TYPE_FILE_LIST) || gdk_content_formats_contain_mime_type(f, "text/uri-list")
+                 || gdk_content_formats_contain_mime_type(f, "x-special/gnome-copied-files");
+    // Text and pictures can be pasted too: they become a new file.
+    canPaste_ = clipHasFiles_ || gdk_content_formats_contain_gtype(f, GDK_TYPE_TEXTURE) || gdk_content_formats_contain_gtype(f, G_TYPE_STRING);
     if (!gdk_clipboard_is_local(cb)) {
         clipFiles_.clear();
         clipCut_ = false;

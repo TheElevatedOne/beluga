@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "folderspanel.hpp"
 
+#include "devices.hpp"
+
 #include "dirmodel.hpp"
 #include "gtkutil.hpp"
 #include "settings.hpp"
@@ -106,7 +108,10 @@ FoldersPanel::FoldersPanel()
         const ItemData &d = item_data(it);
         gtk_image_set_from_gicon(GTK_IMAGE(g_object_get_data(G_OBJECT(exp), "beluga-img")), d.icon.get());
         std::string name = d.name;
-        if (gtk_tree_list_row_get_depth(row) == 0) name = display_location(d.file.get());
+        if (gtk_tree_list_row_get_depth(row) == 0) {
+            const Device *dev = DeviceManager::instance().rootOf(d.uri);
+            name = dev && dev->mountPath.empty() ? dev->label : display_location(d.file.get());
+        }
         gtk_label_set_text(GTK_LABEL(g_object_get_data(G_OBJECT(exp), "beluga-label")), name.c_str());
         g_object_set_data_full(G_OBJECT(exp), "beluga-uri", g_strdup(d.uri.c_str()), g_free);
     }), this);

@@ -55,14 +55,14 @@ msgstr "Arrel"
 msgid "%s Volume"
 msgstr "Volum %s"
 
+msgid "The device is gone."
+msgstr "El dispositiu ja no hi és."
+
 msgid "This device cannot be mounted."
 msgstr "Este dispositiu no es pot muntar."
 
 msgid "This device cannot be unmounted."
 msgstr "Este dispositiu no es pot desmuntar."
-
-msgid "The device is gone."
-msgstr "El dispositiu ja no hi és."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -754,6 +754,9 @@ msgstr "Tanca"
 
 msgid "_Cancel"
 msgstr "_Cancel·la"
+
+msgid "Unlock"
+msgstr "Desbloca"
 
 msgid "The name cannot contain “/”."
 msgstr "El nom no pot contenir «/»."
@@ -1590,6 +1593,9 @@ msgstr "Recorda l'associació d'aplicació per a este tipus de fitxer"
 msgid "%s free of %s"
 msgstr "%s lliures de %s"
 
+msgid "Unmount"
+msgstr "Desmunta"
+
 msgid "Safely Remove"
 msgstr "Extrau amb seguretat"
 
@@ -1612,17 +1618,14 @@ msgstr "No s'ha pogut muntar el dispositiu: %s"
 msgid "Mount"
 msgstr "Munta"
 
-msgid "Unmount"
-msgstr "Desmunta"
-
-msgid "Edit…"
-msgstr "Edita…"
-
 msgid "Show"
 msgstr "Mostra"
 
 msgid "Hide"
 msgstr "Oculta"
+
+msgid "Edit…"
+msgstr "Edita…"
 
 msgid "Hide Section"
 msgstr "Oculta la secció"

@@ -55,14 +55,14 @@ msgstr "ਰੂਟ"
 msgid "%s Volume"
 msgstr "%s ਵਾਲੀਅਮ"
 
+msgid "The device is gone."
+msgstr "ਡਿਵਾਈਸ ਹੁਣ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।"
+
 msgid "This device cannot be mounted."
 msgstr "ਇਹ ਡਿਵਾਈਸ ਮਾਊਂਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
 
 msgid "This device cannot be unmounted."
 msgstr "ਇਹ ਡਿਵਾਈਸ ਅਣਮਾਊਂਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
-
-msgid "The device is gone."
-msgstr "ਡਿਵਾਈਸ ਹੁਣ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।"
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -754,6 +754,9 @@ msgstr "ਬੰਦ ਕਰੋ"
 
 msgid "_Cancel"
 msgstr "ਰੱਦ ਕਰੋ (_C)"
+
+msgid "Unlock"
+msgstr "ਅਣ-ਲਾਕ"
 
 msgid "The name cannot contain “/”."
 msgstr "ਨਾਂ ਵਿੱਚ “/” ਨਹੀਂ ਹੋ ਸਕਦਾ।"
@@ -1590,6 +1593,9 @@ msgstr "ਇਸ ਫ਼ਾਈਲ ਕਿਸਮ ਲਈ ਐਪਲੀਕੇਸ਼ਨ �
 msgid "%s free of %s"
 msgstr "%2$s ਵਿੱਚੋਂ %1$s ਖਾਲੀ"
 
+msgid "Unmount"
+msgstr "ਅਣ-ਮਾਊਂਟ(U)"
+
 msgid "Safely Remove"
 msgstr "ਸਹੀ ਸਲਾਮਤੀ ਹਟਾਓ(S)"
 
@@ -1612,17 +1618,14 @@ msgstr "ਡਿਵਾਈਸ ਮਾਊਂਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸ�
 msgid "Mount"
 msgstr "ਮਾਊਂਟ"
 
-msgid "Unmount"
-msgstr "ਅਣ-ਮਾਊਂਟ(U)"
-
-msgid "Edit…"
-msgstr "ਸੋਧੋ(E)…"
-
 msgid "Show"
 msgstr "ਵੇਖਾਓ"
 
 msgid "Hide"
 msgstr "ਓਹਲੇ"
+
+msgid "Edit…"
+msgstr "ਸੋਧੋ(E)…"
 
 msgid "Hide Section"
 msgstr "ਭਾਗ ਓਹਲੇ"

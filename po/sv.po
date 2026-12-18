@@ -53,14 +53,14 @@ msgstr "Rot"
 msgid "%s Volume"
 msgstr "Volym %s"
 
+msgid "The device is gone."
+msgstr "Enheten finns inte längre."
+
 msgid "This device cannot be mounted."
 msgstr "Enheten kan inte monteras."
 
 msgid "This device cannot be unmounted."
 msgstr "Enheten kan inte avmonteras."
-
-msgid "The device is gone."
-msgstr "Enheten finns inte längre."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -752,6 +752,9 @@ msgstr "Stäng"
 
 msgid "_Cancel"
 msgstr "_Avbryt"
+
+msgid "Unlock"
+msgstr "Lås upp"
 
 msgid "The name cannot contain “/”."
 msgstr "Namnet får inte innehålla ”/”."
@@ -1588,6 +1591,9 @@ msgstr "Kom ihåg programkopplingen för den här filtypen"
 msgid "%s free of %s"
 msgstr "%s ledigt av %s"
 
+msgid "Unmount"
+msgstr "Avmontera"
+
 msgid "Safely Remove"
 msgstr "Säker urkoppling"
 
@@ -1610,17 +1616,14 @@ msgstr "Enheten kunde inte monteras: %s"
 msgid "Mount"
 msgstr "Montera"
 
-msgid "Unmount"
-msgstr "Avmontera"
-
-msgid "Edit…"
-msgstr "Redigera…"
-
 msgid "Show"
 msgstr "Visa"
 
 msgid "Hide"
 msgstr "Dölj"
+
+msgid "Edit…"
+msgstr "Redigera…"
 
 msgid "Hide Section"
 msgstr "Dölj sektion"

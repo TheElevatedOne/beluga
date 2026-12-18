@@ -93,6 +93,8 @@ public:
     void newLink();
     void trashOrDelete(bool del);
     void paste(GFile *destDir);
+    void pasteData(GFile *destDir);              // asks for the name of the new file
+    void pasteDataAs(GFile *file, bool image);
     void copySelection(bool cut);
     void copyOrMoveTo(const std::string &destUri, bool move);
     void addToPlaces(const std::string &uri);

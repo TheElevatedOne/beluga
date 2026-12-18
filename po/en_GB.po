@@ -53,14 +53,14 @@ msgstr "Root"
 msgid "%s Volume"
 msgstr "%s Volume"
 
+msgid "The device is gone."
+msgstr "The device is gone."
+
 msgid "This device cannot be mounted."
 msgstr "This device cannot be mounted."
 
 msgid "This device cannot be unmounted."
 msgstr "This device cannot be unmounted."
-
-msgid "The device is gone."
-msgstr "The device is gone."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -752,6 +752,9 @@ msgstr "Close"
 
 msgid "_Cancel"
 msgstr "_Cancel"
+
+msgid "Unlock"
+msgstr "Unlock"
 
 msgid "The name cannot contain “/”."
 msgstr "The name cannot contain “/”."
@@ -1588,6 +1591,9 @@ msgstr "Remember application association for this type of file"
 msgid "%s free of %s"
 msgstr "%s free of %s"
 
+msgid "Unmount"
+msgstr "Unmount"
+
 msgid "Safely Remove"
 msgstr "Safely Remove"
 
@@ -1610,17 +1616,14 @@ msgstr "Could not mount the device: %s"
 msgid "Mount"
 msgstr "Mount"
 
-msgid "Unmount"
-msgstr "Unmount"
-
-msgid "Edit…"
-msgstr "Edit…"
-
 msgid "Show"
 msgstr "Show"
 
 msgid "Hide"
 msgstr "Hide"
+
+msgid "Edit…"
+msgstr "Edit…"
 
 msgid "Hide Section"
 msgstr "Hide Section"

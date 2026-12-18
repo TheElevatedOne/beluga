@@ -55,14 +55,14 @@ msgstr "Gyökér"
 msgid "%s Volume"
 msgstr "%s kötet"
 
+msgid "The device is gone."
+msgstr "Az eszköz eltűnt."
+
 msgid "This device cannot be mounted."
 msgstr "Az eszköz nem csatolható."
 
 msgid "This device cannot be unmounted."
 msgstr "Az eszköz nem választható le."
-
-msgid "The device is gone."
-msgstr "Az eszköz eltűnt."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -754,6 +754,9 @@ msgstr "Bezárás"
 
 msgid "_Cancel"
 msgstr "_Mégse"
+
+msgid "Unlock"
+msgstr "Feloldás"
 
 msgid "The name cannot contain “/”."
 msgstr "A név nem tartalmazhat „/” karaktert."
@@ -1590,6 +1593,9 @@ msgstr "Az alkalmazás-hozzárendelés megjegyzése ehhez a fájltípushoz"
 msgid "%s free of %s"
 msgstr "%s szabad / %s"
 
+msgid "Unmount"
+msgstr "Leválasztás"
+
 msgid "Safely Remove"
 msgstr "Biztonságos eltávolítás"
 
@@ -1612,17 +1618,14 @@ msgstr "Nem sikerült csatolni az eszközt: %s"
 msgid "Mount"
 msgstr "Csatlakoztatás"
 
-msgid "Unmount"
-msgstr "Leválasztás"
-
-msgid "Edit…"
-msgstr "Szerkesztés…"
-
 msgid "Show"
 msgstr "Megjelenítés"
 
 msgid "Hide"
 msgstr "Elrejtés"
+
+msgid "Edit…"
+msgstr "Szerkesztés…"
 
 msgid "Hide Section"
 msgstr "Szekció elrejtése"

@@ -17,6 +17,7 @@
 #include "placespanel.hpp"
 #include "preferences.hpp"
 #include "search.hpp"
+#include "selftest_devices.hpp"
 #include "settings.hpp"
 #include "tabpage.hpp"
 #include "vimmode.hpp"
@@ -39,6 +40,7 @@ namespace beluga {
 namespace {
 
 int g_failures = 0;
+bool g_devices = false;   // the stand-in devices are up
 std::string g_root;
 std::string g_shots;
 
@@ -1265,6 +1267,22 @@ void gui_tests(GtkApplication *app)
         }
     }
     check(prefs != nullptr, "preferences window");
+
+    // Text on the clipboard is pasted as a new file (Dolphin's Paste Clipboard Contents).
+    {
+        gdk_clipboard_set_text(gdk_display_get_clipboard(gdk_display_get_default()), "pasted words");
+        wait_ms(300);
+        check(App::instance().canPaste() && !App::instance().clipboardHasFiles(), "text on the clipboard can be pasted");
+        w->pasteDataAs(F("pasted text.txt").get(), false);
+        wait_ms(600);
+        char *got = nullptr;
+        g_file_get_contents((g_root + "/files/pasted text.txt").c_str(), &got, nullptr, nullptr);
+        check(got && !strcmp(got, "pasted words"), "pasting text creates a file with it");
+        g_free(got);
+    }
+
+    if (g_devices) selftest::devices_tests(w, check, wait_ms, [w](const std::string &name) { shoot(GTK_WIDGET(w->window()), name); });
+    else std::cout << "SKIP devices (no dbus-daemon)" << std::endl;
 }
 
 } // namespace
@@ -1301,6 +1319,8 @@ int run_selftest(int argc, char **argv)
             g_dir_close(d);
         }
     }
+    // The same devices on every machine, and none of the real ones: a private bus with a stand-in for UDisks2.
+    g_devices = selftest::devices_start(g_root);
     settings().load();
     settings().confirmClosingMultipleTabs = false;
     std::cout << "Self-test folder: " << g_root << std::endl;
@@ -1319,6 +1339,7 @@ int run_selftest(int argc, char **argv)
     char *fakeArgv[] = {argv[0], nullptr};
     g_application_run(G_APPLICATION(app), 1, fakeArgv);
     g_object_unref(app);
+    selftest::devices_stop();
 
     GFile *root = g_file_new_for_path(g_root.c_str());
     trash::delete_recursive(root, nullptr, nullptr);

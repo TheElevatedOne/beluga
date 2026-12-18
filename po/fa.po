@@ -53,14 +53,14 @@ msgstr "ریشه"
 msgid "%s Volume"
 msgstr "حجم %s"
 
+msgid "The device is gone."
+msgstr "دستگاه دیگر وجود ندارد."
+
 msgid "This device cannot be mounted."
 msgstr "این دستگاه را نمی‌توان سوار کرد."
 
 msgid "This device cannot be unmounted."
 msgstr "این دستگاه را نمی‌توان پیاده کرد."
-
-msgid "The device is gone."
-msgstr "دستگاه دیگر وجود ندارد."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -752,6 +752,9 @@ msgstr "بستن"
 
 msgid "_Cancel"
 msgstr "_لغو"
+
+msgid "Unlock"
+msgstr "قفل‌گشایی"
 
 msgid "The name cannot contain “/”."
 msgstr "نام نمی‌تواند «/» داشته باشد."
@@ -1588,6 +1591,9 @@ msgstr "به خاطر سپردن برنامهٔ وابسته برای این ن�
 msgid "%s free of %s"
 msgstr "%s آزاد از %s"
 
+msgid "Unmount"
+msgstr "پیاده کردن"
+
 msgid "Safely Remove"
 msgstr "حذف ایمن"
 
@@ -1610,17 +1616,14 @@ msgstr "دستگاه سوار نشد: %s"
 msgid "Mount"
 msgstr "سوار کردن"
 
-msgid "Unmount"
-msgstr "پیاده کردن"
-
-msgid "Edit…"
-msgstr "ویرایش…"
-
 msgid "Show"
 msgstr "نمایش"
 
 msgid "Hide"
 msgstr "نهفتن"
+
+msgid "Edit…"
+msgstr "ویرایش…"
 
 msgid "Hide Section"
 msgstr "نهفتن بخش"

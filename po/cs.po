@@ -57,14 +57,14 @@ msgstr "Kořen"
 msgid "%s Volume"
 msgstr "Svazek %s"
 
+msgid "The device is gone."
+msgstr "Zařízení již není dostupné."
+
 msgid "This device cannot be mounted."
 msgstr "Toto zařízení nelze připojit."
 
 msgid "This device cannot be unmounted."
 msgstr "Toto zařízení nelze odpojit."
-
-msgid "The device is gone."
-msgstr "Zařízení již není dostupné."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -760,6 +760,9 @@ msgstr "Zavřít"
 
 msgid "_Cancel"
 msgstr "_Zrušit"
+
+msgid "Unlock"
+msgstr "Odemknout"
 
 msgid "The name cannot contain “/”."
 msgstr "Název nemůže obsahovat „/“."
@@ -1600,6 +1603,9 @@ msgstr "Zapamatovat si přiřazení aplikace pro tento typ souboru"
 msgid "%s free of %s"
 msgstr "%s volných z %s"
 
+msgid "Unmount"
+msgstr "Odpojit"
+
 msgid "Safely Remove"
 msgstr "Bezpečně odstranit"
 
@@ -1622,17 +1628,14 @@ msgstr "Zařízení nelze připojit: %s"
 msgid "Mount"
 msgstr "Připojit"
 
-msgid "Unmount"
-msgstr "Odpojit"
-
-msgid "Edit…"
-msgstr "Upravit…"
-
 msgid "Show"
 msgstr "Zobrazovat"
 
 msgid "Hide"
 msgstr "Skrýt"
+
+msgid "Edit…"
+msgstr "Upravit…"
 
 msgid "Hide Section"
 msgstr "Skrýt oddíl"

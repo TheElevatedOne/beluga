@@ -153,6 +153,28 @@ biggest first, like [dust](https://github.com/bootandy/dust). It counts hard lin
 until the folder changes. **Configure Beluga → View → Details → Show a Disk Usage column** adds the same numbers to
 the Details view.
 
+## Devices
+
+The **Devices** section of the Places panel lists what is plugged in. It updates by itself.
+
+| Device | Comes from | Click |
+|---|---|---|
+| Drives and partitions, USB sticks, card readers | UDisks2 | mounts and opens it |
+| Encrypted (LUKS) volumes, shown with a padlock | UDisks2 | asks for the passphrase, unlocks, mounts and opens it |
+| Phones, cameras and players (MTP, PTP, iOS) and audio CDs | gvfs (`gvfs-mtp`, `gvfs-gphoto2`, `gvfs-afc`) | mounts and opens it |
+| Network and FUSE mounts (NFS, CIFS, sshfs, rclone) | the mount table | opens it |
+
+A phone opens like a drive: the path starts with its name (**Pixel 8 › Internal storage › DCIM**), and the
+editable location shows the folder it is mounted at, not an `mtp://` address. The path of a drive starts with
+its name too when **Show full path inside location bar** is off. On a phone, pick **File transfer**
+in the USB notification first; a locked phone shows up empty.
+
+The context menu of a device has **Mount** or **Unlock**, **Unmount**, **Safely Remove** and **Hide**.
+**Safely Remove** unmounts every volume of the drive, locks encrypted ones, ejects and powers the drive off.
+Unmounting an encrypted volume locks it again. **Show All Entries** brings hidden devices back.
+
+Without UDisks2 the mounted drives from the mount table are listed instead.
+
 ## Network locations
 
 Right-click in **Network** and pick **Add Network Location…**: protocol (SFTP, FTP, FTP over TLS, SMB, WebDAV),
@@ -176,10 +198,12 @@ written outside the target folder.
 
 ## Testing
 
-`beluga --selftest` runs 90 checks of the file operation engine (copy, move, conflicts, trash and restore, undo,
-rename, search, sorting, places, folder views) and of the window (all four views, filter, navigation, split view,
-tabs, search, trash, menu actions and dialogs, preferences). It uses a temporary folder and a throwaway profile, so
-your settings, places and trash are not touched. Add `--screenshots DIR` to save PNGs of each view.
+`beluga --selftest` runs 120 checks of the file operation engine (copy, move, conflicts, trash and restore, undo,
+rename, search, sorting, places, folder views), of the window (all four views, filter, navigation, split view,
+tabs, search, trash, menu actions and dialogs, preferences) and of devices (a USB stick plugged in, an encrypted
+volume, a phone). It uses a temporary folder, a throwaway profile and stand-in devices on a private D-Bus daemon
+(`dbus-daemon` must be installed, else the device checks are skipped), so your settings, places, trash and drives
+are not touched. Add `--screenshots DIR` to save PNGs of each view.
 
 To run it without opening a window, use GTK's offscreen Broadway backend:
 

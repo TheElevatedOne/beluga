@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Devices: phones, cameras and players (MTP, PTP, iOS) and audio CDs show under Devices and open like a USB drive.
+  The path starts with the device's name and the editable location shows a folder, not an `mtp://` address.
+- Devices: encrypted (LUKS) volumes are listed with a padlock; clicking one asks for the passphrase, and unmounting
+  locks it again.
+- Devices: network and FUSE mounts (NFS, CIFS, sshfs, rclone) are listed. Without UDisks2, or when it starts later,
+  the list no longer stays empty.
+- Devices: Safely Remove unmounts every volume of the drive, then ejects and powers it off. A device can be hidden
+  from its context menu. With **Show full path inside location bar** off, the path of a drive starts with its name.
+- Paste: text or a picture on the clipboard is pasted as a new file, after asking for its name.
+- The self-test brings its own devices (a private D-Bus daemon with a stand-in for UDisks2 and a stand-in phone).
+
 ## 1.4.3
 
 - Icons view: items keep at least 12 px between them (6 px with compact spacing) and 8 px (4 px) between rows,

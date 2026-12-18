@@ -51,14 +51,14 @@ msgstr "Gốc"
 msgid "%s Volume"
 msgstr "Ổ %s"
 
+msgid "The device is gone."
+msgstr "Thiết bị không còn nữa."
+
 msgid "This device cannot be mounted."
 msgstr "Không thể gắn thiết bị này."
 
 msgid "This device cannot be unmounted."
 msgstr "Không thể tháo gắn thiết bị này."
-
-msgid "The device is gone."
-msgstr "Thiết bị không còn nữa."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -746,6 +746,9 @@ msgstr "Đóng"
 
 msgid "_Cancel"
 msgstr "_Huỷ"
+
+msgid "Unlock"
+msgstr "Bỏ khóa"
 
 msgid "The name cannot contain “/”."
 msgstr "Tên không được chứa “/”."
@@ -1578,6 +1581,9 @@ msgstr "Nhớ liên kết ứng dụng cho loại tệp này"
 msgid "%s free of %s"
 msgstr "Trống %s / %s"
 
+msgid "Unmount"
+msgstr "Bỏ gắn kết"
+
 msgid "Safely Remove"
 msgstr "Rút an toàn"
 
@@ -1600,17 +1606,14 @@ msgstr "Không thể gắn thiết bị: %s"
 msgid "Mount"
 msgstr "Gắn kết"
 
-msgid "Unmount"
-msgstr "Bỏ gắn kết"
-
-msgid "Edit…"
-msgstr "Sửa…"
-
 msgid "Show"
 msgstr "Hiện"
 
 msgid "Hide"
 msgstr "Ẩn"
+
+msgid "Edit…"
+msgstr "Sửa…"
 
 msgid "Hide Section"
 msgstr "Ẩn khu vực"

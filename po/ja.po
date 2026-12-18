@@ -61,14 +61,14 @@ msgstr "ルート"
 msgid "%s Volume"
 msgstr "%s ボリューム"
 
+msgid "The device is gone."
+msgstr "デバイスが見つかりません。"
+
 msgid "This device cannot be mounted."
 msgstr "このデバイスはマウントできません。"
 
 msgid "This device cannot be unmounted."
 msgstr "このデバイスはアンマウントできません。"
-
-msgid "The device is gone."
-msgstr "デバイスが見つかりません。"
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -756,6 +756,9 @@ msgstr "閉じる(C)"
 
 msgid "_Cancel"
 msgstr "キャンセル(_C)"
+
+msgid "Unlock"
+msgstr "ロック解除"
 
 msgid "The name cannot contain “/”."
 msgstr "名前に「/」は使えません。"
@@ -1588,6 +1591,9 @@ msgstr "この種類のファイルにアプリケーションの関連付けを
 msgid "%s free of %s"
 msgstr "%s 空き / %s"
 
+msgid "Unmount"
+msgstr "アンマウント(U)"
+
 msgid "Safely Remove"
 msgstr "安全に取り外す(S)"
 
@@ -1610,17 +1616,14 @@ msgstr "デバイスをマウントできません: %s"
 msgid "Mount"
 msgstr "マウント"
 
-msgid "Unmount"
-msgstr "アンマウント(U)"
-
-msgid "Edit…"
-msgstr "編集…"
-
 msgid "Show"
 msgstr "表示"
 
 msgid "Hide"
 msgstr "隠しファイルにする"
+
+msgid "Edit…"
+msgstr "編集…"
 
 msgid "Hide Section"
 msgstr "セクションを隠す"

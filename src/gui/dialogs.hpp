@@ -26,6 +26,8 @@ void show_error(GtkWidget *parent, const std::string &message, const std::string
 void ask_name(GtkWidget *parent, const std::string &title, const std::string &label, const std::string &initial,
               int selectEnd, const std::string &okLabel, std::function<void(const std::string &)> cb);
 // Renames one item (name prompt) or several (pattern with # for numbers).
+// A passphrase prompt (encrypted devices). cb gets the text; nothing is called on Cancel.
+void ask_passphrase(GtkWidget *parent, const std::string &title, const std::string &label, std::function<void(const std::string &)> cb);
 void show_rename_dialog(GtkWidget *parent, const std::vector<BelugaItem *> &items);
 // Move / Copy / Link menu at a point. Callback gets 0 when cancelled.
 void show_drop_menu(GtkWidget *widget, double x, double y, bool canMove, std::function<void(GdkDragAction)> cb);

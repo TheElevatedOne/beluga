@@ -55,14 +55,14 @@ msgstr "Rădăcină"
 msgid "%s Volume"
 msgstr "Volum %s"
 
+msgid "The device is gone."
+msgstr "Dispozitivul a dispărut."
+
 msgid "This device cannot be mounted."
 msgstr "Acest dispozitiv nu poate fi montat."
 
 msgid "This device cannot be unmounted."
 msgstr "Acest dispozitiv nu poate fi demontat."
-
-msgid "The device is gone."
-msgstr "Dispozitivul a dispărut."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -758,6 +758,9 @@ msgstr "Închide"
 
 msgid "_Cancel"
 msgstr "_Anulează"
+
+msgid "Unlock"
+msgstr "Deblochează"
 
 msgid "The name cannot contain “/”."
 msgstr "Numele nu poate conține „/”."
@@ -1598,6 +1601,9 @@ msgstr "Ține minte asocierea aplicației pentru acest tip de fișier"
 msgid "%s free of %s"
 msgstr "%s liberi din %s"
 
+msgid "Unmount"
+msgstr "Demontează"
+
 msgid "Safely Remove"
 msgstr "Scoate în siguranță"
 
@@ -1620,17 +1626,14 @@ msgstr "Dispozitivul nu a putut fi montat: %s"
 msgid "Mount"
 msgstr "Montează"
 
-msgid "Unmount"
-msgstr "Demontează"
-
-msgid "Edit…"
-msgstr "Modifică…"
-
 msgid "Show"
 msgstr "Arată"
 
 msgid "Hide"
 msgstr "Ascunde"
+
+msgid "Edit…"
+msgstr "Modifică…"
 
 msgid "Hide Section"
 msgstr "Ascunde secțiunea"

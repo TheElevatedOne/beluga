@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "viewcontainer.hpp"
+
+#include "devices.hpp"
 #include "log.hpp"
 
 #include "archive.hpp"
@@ -529,6 +531,7 @@ std::string ViewContainer::title() const
     if (archive::is_archive_uri(u)) return basename_of(archive::display_path(u));   // the archive or its folder
     int pi = Places::instance().indexOf(u);
     if (pi >= 0) return Places::instance().list()[pi].label;
+    if (const Device *dev = DeviceManager::instance().rootOf(u); dev && dev->mountPath != "/") return dev->label;
     Ref<GFile> f(g_file_new_for_uri(u.c_str()));
     std::string base = take(g_file_get_basename(f.get()));
     return base.empty() ? display_location(u) : base;

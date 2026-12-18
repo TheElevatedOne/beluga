@@ -54,14 +54,14 @@ msgstr "Rót"
 msgid "%s Volume"
 msgstr "%s gagnahirsla"
 
+msgid "The device is gone."
+msgstr "Tækið er ekki lengur til."
+
 msgid "This device cannot be mounted."
 msgstr "Ekki er hægt að tengja þetta tæki."
 
 msgid "This device cannot be unmounted."
 msgstr "Ekki er hægt að aftengja þetta tæki."
-
-msgid "The device is gone."
-msgstr "Tækið er ekki lengur til."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -753,6 +753,9 @@ msgstr "Loka"
 
 msgid "_Cancel"
 msgstr "_Hætta við"
+
+msgid "Unlock"
+msgstr "Aflæsa"
 
 msgid "The name cannot contain “/”."
 msgstr "Heitið má ekki innihalda „/“."
@@ -1589,6 +1592,9 @@ msgstr "Muna forritatengingu fyrir þessa skráartegund"
 msgid "%s free of %s"
 msgstr "%s laust af %s"
 
+msgid "Unmount"
+msgstr "Aftengja skráakerfinu"
+
 msgid "Safely Remove"
 msgstr "Fjarlægja örugglega"
 
@@ -1611,17 +1617,14 @@ msgstr "Ekki tókst að tengja tækið: %s"
 msgid "Mount"
 msgstr "Tengja í skráakerfið"
 
-msgid "Unmount"
-msgstr "Aftengja skráakerfinu"
-
-msgid "Edit…"
-msgstr "Breyta…"
-
 msgid "Show"
 msgstr "Birta"
 
 msgid "Hide"
 msgstr "Fela"
+
+msgid "Edit…"
+msgstr "Breyta…"
 
 msgid "Hide Section"
 msgstr "Fela hlutann"

@@ -68,14 +68,14 @@ msgstr "Racine"
 msgid "%s Volume"
 msgstr "Volume %s"
 
+msgid "The device is gone."
+msgstr "Le périphérique n'est plus là."
+
 msgid "This device cannot be mounted."
 msgstr "Ce périphérique ne peut pas être monté."
 
 msgid "This device cannot be unmounted."
 msgstr "Ce périphérique ne peut pas être démonté."
-
-msgid "The device is gone."
-msgstr "Le périphérique n'est plus là."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -767,6 +767,9 @@ msgstr "Fermer"
 
 msgid "_Cancel"
 msgstr "_Annuler"
+
+msgid "Unlock"
+msgstr "Déverrouiller"
 
 msgid "The name cannot contain “/”."
 msgstr "Le nom ne peut pas contenir « / »."
@@ -1603,6 +1606,9 @@ msgstr "Mémoriser l'association d'application pour ce type de fichier"
 msgid "%s free of %s"
 msgstr "%s libres sur %s"
 
+msgid "Unmount"
+msgstr "Libérer"
+
 msgid "Safely Remove"
 msgstr "Enlever en toute sécurité"
 
@@ -1625,17 +1631,14 @@ msgstr "Impossible de monter le périphérique : %s"
 msgid "Mount"
 msgstr "Monter"
 
-msgid "Unmount"
-msgstr "Libérer"
-
-msgid "Edit…"
-msgstr "Modifier…"
-
 msgid "Show"
 msgstr "Afficher"
 
 msgid "Hide"
 msgstr "Masquer"
+
+msgid "Edit…"
+msgstr "Modifier…"
 
 msgid "Hide Section"
 msgstr "Masquer la section"

@@ -64,14 +64,14 @@ msgstr "Ριζικός κατάλογος"
 msgid "%s Volume"
 msgstr "Τόμος %s"
 
+msgid "The device is gone."
+msgstr "Η συσκευή δεν υπάρχει πια."
+
 msgid "This device cannot be mounted."
 msgstr "Η συσκευή δεν μπορεί να προσαρτηθεί."
 
 msgid "This device cannot be unmounted."
 msgstr "Η συσκευή δεν μπορεί να αποπροσαρτηθεί."
-
-msgid "The device is gone."
-msgstr "Η συσκευή δεν υπάρχει πια."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -763,6 +763,9 @@ msgstr "Κλείσιμο"
 
 msgid "_Cancel"
 msgstr "_Ακύρωση"
+
+msgid "Unlock"
+msgstr "Ξεκλείδωμα"
 
 msgid "The name cannot contain “/”."
 msgstr "Το όνομα δεν μπορεί να περιέχει «/»."
@@ -1599,6 +1602,9 @@ msgstr "Απομνημόνευση της συσχέτισης εφαρμογή�
 msgid "%s free of %s"
 msgstr "%s ελεύθερα από %s"
 
+msgid "Unmount"
+msgstr "Αποπροσάρτηση"
+
 msgid "Safely Remove"
 msgstr "Ασφαλής αφαίρεση"
 
@@ -1621,17 +1627,14 @@ msgstr "Δεν ήταν δυνατή η προσάρτηση της συσκευ
 msgid "Mount"
 msgstr "Προσάρτηση"
 
-msgid "Unmount"
-msgstr "Αποπροσάρτηση"
-
-msgid "Edit…"
-msgstr "Επεξεργασία…"
-
 msgid "Show"
 msgstr "Προβολή"
 
 msgid "Hide"
 msgstr "Απόκρυψη"
+
+msgid "Edit…"
+msgstr "Επεξεργασία…"
 
 msgid "Hide Section"
 msgstr "Απόκρυψη τμήματος"

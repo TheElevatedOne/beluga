@@ -52,14 +52,14 @@ msgstr "வேர்"
 msgid "%s Volume"
 msgstr "%s தொகுதி"
 
+msgid "The device is gone."
+msgstr "சாதனம் இனி இல்லை."
+
 msgid "This device cannot be mounted."
 msgstr "இந்தச் சாதனத்தை ஏற்ற முடியாது."
 
 msgid "This device cannot be unmounted."
 msgstr "இந்தச் சாதனத்தை இறக்க முடியாது."
-
-msgid "The device is gone."
-msgstr "சாதனம் இனி இல்லை."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -751,6 +751,9 @@ msgstr "மூடு"
 
 msgid "_Cancel"
 msgstr "ரத்துசெய் (_C)"
+
+msgid "Unlock"
+msgstr "பூட்டுநீக்கு"
 
 msgid "The name cannot contain “/”."
 msgstr "பெயரில் “/” இருக்கக் கூடாது."
@@ -1587,6 +1590,9 @@ msgstr "இந்தக் கோப்பு வகைக்கான பயன
 msgid "%s free of %s"
 msgstr "%2$s இல் %1$s காலி"
 
+msgid "Unmount"
+msgstr "இறக்கு"
+
 msgid "Safely Remove"
 msgstr "பத்திரமாக கழற்று"
 
@@ -1609,17 +1615,14 @@ msgstr "சாதனத்தை ஏற்ற முடியவில்லை:
 msgid "Mount"
 msgstr "ஏற்று"
 
-msgid "Unmount"
-msgstr "இறக்கு"
-
-msgid "Edit…"
-msgstr "திருத்து…"
-
 msgid "Show"
 msgstr "காட்டு"
 
 msgid "Hide"
 msgstr "மறை"
+
+msgid "Edit…"
+msgstr "திருத்து…"
 
 msgid "Hide Section"
 msgstr "பிரிவை மறை"

@@ -117,6 +117,31 @@ void on_click_close(GtkWidget *button, GtkWidget *window, std::function<void()> 
 
 } // namespace
 
+void ask_passphrase(GtkWidget *parent, const std::string &title, const std::string &label, std::function<void(const std::string &)> cb)
+{
+    DialogParts p = make_dialog(parent, title);
+    GtkWidget *l = gtk_label_new(label.c_str());
+    gtk_label_set_xalign(GTK_LABEL(l), 0);
+    gtk_label_set_wrap(GTK_LABEL(l), TRUE);
+    gtk_box_append(GTK_BOX(p.content), l);
+    GtkWidget *entry = gtk_password_entry_new();
+    gtk_password_entry_set_show_peek_icon(GTK_PASSWORD_ENTRY(entry), TRUE);
+    g_object_set(entry, "activates-default", TRUE, nullptr);
+    gtk_box_append(GTK_BOX(p.content), entry);
+    GtkWidget *cancel = add_button(p, _("_Cancel"));
+    GtkWidget *ok = add_button(p, _("Unlock"), true);
+    gtk_window_set_default_widget(GTK_WINDOW(p.window), ok);
+    on_click_close(cancel, p.window, nullptr);
+    auto shared = std::make_shared<std::function<void(const std::string &)>>(std::move(cb));
+    Ref<GtkWidget> keepEntry = Ref<GtkWidget>::share(entry);
+    on_click_close(ok, p.window, [keepEntry, shared]() {
+        std::string text = gtk_editable_get_text(GTK_EDITABLE(keepEntry.get()));
+        if (*shared && !text.empty()) (*shared)(text);
+    });
+    gtk_window_present(GTK_WINDOW(p.window));
+    gtk_widget_grab_focus(entry);
+}
+
 void ask_name(GtkWidget *parent, const std::string &title, const std::string &label, const std::string &initial,
               int selectEnd, const std::string &okLabel, std::function<void(const std::string &)> cb)
 {

@@ -52,14 +52,14 @@ msgstr "Rot"
 msgid "%s Volume"
 msgstr "%s-lagringseining"
 
+msgid "The device is gone."
+msgstr "Eininga finst ikkje lenger."
+
 msgid "This device cannot be mounted."
 msgstr "Denne eininga kan ikkje monterast."
 
 msgid "This device cannot be unmounted."
 msgstr "Denne eininga kan ikkje avmonterast."
-
-msgid "The device is gone."
-msgstr "Eininga finst ikkje lenger."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -751,6 +751,9 @@ msgstr "Lukk"
 
 msgid "_Cancel"
 msgstr "_Avbryt"
+
+msgid "Unlock"
+msgstr "Lås opp"
 
 msgid "The name cannot contain “/”."
 msgstr "Namnet kan ikkje innehalda «/»."
@@ -1587,6 +1590,9 @@ msgstr "Hugs programtilknytinga for denne filtypen"
 msgid "%s free of %s"
 msgstr "%s ledig av %s"
 
+msgid "Unmount"
+msgstr "Avmonter"
+
 msgid "Safely Remove"
 msgstr "Fjern trygt"
 
@@ -1609,17 +1615,14 @@ msgstr "Klarte ikkje montera eininga: %s"
 msgid "Mount"
 msgstr "Monter"
 
-msgid "Unmount"
-msgstr "Avmonter"
-
-msgid "Edit…"
-msgstr "Rediger …"
-
 msgid "Show"
 msgstr "Vis"
 
 msgid "Hide"
 msgstr "Gøym"
+
+msgid "Edit…"
+msgstr "Rediger …"
 
 msgid "Hide Section"
 msgstr "Gøym inndeling"

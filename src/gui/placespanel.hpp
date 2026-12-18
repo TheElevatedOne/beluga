@@ -22,6 +22,9 @@ public:
     void focus();
     // Self-test: opens the context menu of a place and runs one of its actions while the menu is up.
     void runMenuAction(int placeIndex, const std::string &action);
+    // Self-test: the devices shown, and an action on one of them ("open" clicks it; else a context menu action).
+    std::vector<std::string> deviceLabels() const;
+    bool runDeviceAction(const std::string &label, const std::string &action);
 
     std::function<void(const std::string &uri)> onNavigate;
     std::function<void(const std::string &uri)> onOpenInNewTab;
@@ -32,6 +35,7 @@ public:
 
 private:
     void rebuild();
+    void mountDevice(const std::string &id, bool open, bool newTab);
     void activateRow(GtkListBoxRow *row, bool newTab);
     void showMenu(GtkListBoxRow *row, double x, double y);
     void runRowAction(const std::string &action);

@@ -53,14 +53,14 @@ msgstr "Juur"
 msgid "%s Volume"
 msgstr "Köide %s"
 
+msgid "The device is gone."
+msgstr "Seadet pole enam."
+
 msgid "This device cannot be mounted."
 msgstr "Seda seadet ei saa haakida."
 
 msgid "This device cannot be unmounted."
 msgstr "Seda seadet ei saa lahutada."
-
-msgid "The device is gone."
-msgstr "Seadet pole enam."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -752,6 +752,9 @@ msgstr "Sulge"
 
 msgid "_Cancel"
 msgstr "_Loobu"
+
+msgid "Unlock"
+msgstr "Võta lukust lahti"
 
 msgid "The name cannot contain “/”."
 msgstr "Nimi ei tohi sisaldada märki „/”."
@@ -1588,6 +1591,9 @@ msgstr "Jäta selle failitüübi rakenduse seos meelde"
 msgid "%s free of %s"
 msgstr "%s vaba %s-st"
 
+msgid "Unmount"
+msgstr "Lahuta"
+
 msgid "Safely Remove"
 msgstr "Eemalda turvaliselt"
 
@@ -1610,17 +1616,14 @@ msgstr "Seadme haakimine ebaõnnestus: %s"
 msgid "Mount"
 msgstr "Ühenda"
 
-msgid "Unmount"
-msgstr "Lahuta"
-
-msgid "Edit…"
-msgstr "Muuda …"
-
 msgid "Show"
 msgstr "Näita"
 
 msgid "Hide"
 msgstr "Peida"
+
+msgid "Edit…"
+msgstr "Muuda …"
 
 msgid "Hide Section"
 msgstr "Peida sektsioon"

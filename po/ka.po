@@ -50,14 +50,14 @@ msgstr "ძირი"
 msgid "%s Volume"
 msgstr "%s ტომი"
 
+msgid "The device is gone."
+msgstr "მოწყობილობა აღარ არსებობს."
+
 msgid "This device cannot be mounted."
 msgstr "ამ მოწყობილობის მიმაგრება შეუძლებელია."
 
 msgid "This device cannot be unmounted."
 msgstr "ამ მოწყობილობის მოხსნა შეუძლებელია."
-
-msgid "The device is gone."
-msgstr "მოწყობილობა აღარ არსებობს."
 
 #, c-format
 msgid "Copying %s to “%s”"
@@ -749,6 +749,9 @@ msgstr "დახურვა"
 
 msgid "_Cancel"
 msgstr "_გაუქმება"
+
+msgid "Unlock"
+msgstr "განბლოკვა"
 
 msgid "The name cannot contain “/”."
 msgstr "სახელი „/“-ს ვერ შეიცავს."
@@ -1585,6 +1588,9 @@ msgstr "ამ ფაილის ტიპისთვის აპლიკა
 msgid "%s free of %s"
 msgstr "თავისუფალია %s / %s"
 
+msgid "Unmount"
+msgstr "მიმაგრების მოხსნა (unmount)"
+
 msgid "Safely Remove"
 msgstr "უსაფრთხოდ მოცილება"
 
@@ -1607,17 +1613,14 @@ msgstr "მოწყობილობის მიმაგრება ვე�
 msgid "Mount"
 msgstr "მიმაგრება"
 
-msgid "Unmount"
-msgstr "მიმაგრების მოხსნა (unmount)"
-
-msgid "Edit…"
-msgstr "ჩასწორება…"
-
 msgid "Show"
 msgstr "ჩვენება"
 
 msgid "Hide"
 msgstr "დამალვა"
+
+msgid "Edit…"
+msgstr "ჩასწორება…"
 
 msgid "Hide Section"
 msgstr "სექციის დამალვა"
