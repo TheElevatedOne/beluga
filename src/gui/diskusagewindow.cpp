@@ -61,7 +61,7 @@ struct DuWin {
 // The state hangs on the content box; a window's content box is its child.
 DuWin *state_of(GtkWidget *w)
 {
-    if (w && GTK_IS_WINDOW(w)) w = gtk_window_get_child(GTK_WINDOW(w));
+    if (w && GTK_IS_WINDOW(w)) w = window_child(GTK_WINDOW(w));
     return w ? static_cast<DuWin *>(g_object_get_data(G_OBJECT(w), "beluga-du")) : nullptr;
 }
 
@@ -526,7 +526,7 @@ GtkWidget *show_disk_usage(MainWindow *mw, const std::string &path)
     gtk_window_set_destroy_with_parent(GTK_WINDOW(win), TRUE);
     gtk_window_set_default_size(GTK_WINDOW(win), 880, 600);
     gtk_widget_add_css_class(win, "beluga-dialog");
-    gtk_window_set_child(GTK_WINDOW(win), build(d));
+    set_window_child(GTK_WINDOW(win), build(d));
     GtkEventController *key = gtk_event_controller_key_new();
     g_signal_connect(key, "key-pressed", CB([](GtkEventControllerKey *, guint keyval, guint, GdkModifierType, gpointer w) -> gboolean {
         if (keyval != GDK_KEY_Escape) return FALSE;

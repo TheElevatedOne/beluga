@@ -221,7 +221,7 @@ void show_toolbar_editor(GtkWidget *parent)
     gtk_widget_set_margin_end(box, 12);
     gtk_widget_set_margin_top(box, 12);
     gtk_widget_set_margin_bottom(box, 12);
-    gtk_window_set_child(GTK_WINDOW(win), box);
+    set_window_child(GTK_WINDOW(win), box);
     GtkWidget *hint = gtk_label_new(_("Actions above the location bar in the list sit left of it, the others right of it. "
                                       "* marks actions that aren't where the default tool bar has them."));
     gtk_widget_add_css_class(hint, "dim-label");

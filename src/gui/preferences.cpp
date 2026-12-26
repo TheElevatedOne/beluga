@@ -333,7 +333,7 @@ void edit_action(GtkWidget *parent, const CustomAction &init, std::function<void
     gtk_widget_set_margin_end(box, 14);
     gtk_widget_set_margin_top(box, 14);
     gtk_widget_set_margin_bottom(box, 14);
-    gtk_window_set_child(GTK_WINDOW(win), box);
+    set_window_child(GTK_WINDOW(win), box);
     GtkWidget *grid = gtk_grid_new();
     gtk_grid_set_row_spacing(GTK_GRID(grid), 6);
     gtk_grid_set_column_spacing(GTK_GRID(grid), 8);
@@ -714,7 +714,7 @@ GtkWidget *build(GtkWindow *parent, const std::string &startPage, int startTab)
     }), nullptr);
 
     GtkWidget *hbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
-    gtk_window_set_child(GTK_WINDOW(win), hbox);
+    set_window_child(GTK_WINDOW(win), hbox);
 
     // Left: the search field and the pages as icons with their names.
     GtkWidget *left = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);

@@ -51,6 +51,57 @@ void use_window_class()
 #endif
 }
 
+// ---- whole-window repaints -----------------------------------------------------------------------------------
+
+} // namespace beluga
+
+// A container for one child. Its snapshot runs whenever anything below it is redrawn (GTK re-collects the nodes of
+// every ancestor), and adds a see-through node over the whole window that differs from the one of the frame before:
+// GTK repaints where nodes differ, so it repaints everything.
+struct BelugaRepaintBin {
+    GtkWidget parent;
+    gboolean flip;
+};
+struct BelugaRepaintBinClass {
+    GtkWidgetClass parent;
+};
+G_DEFINE_TYPE(BelugaRepaintBin, beluga_repaint_bin, GTK_TYPE_WIDGET)
+
+static void beluga_repaint_bin_init(BelugaRepaintBin *) {}
+
+static void beluga_repaint_bin_class_init(BelugaRepaintBinClass *klass)
+{
+    auto *wc = GTK_WIDGET_CLASS(klass);
+    wc->snapshot = [](GtkWidget *w, GtkSnapshot *s) {
+        for (GtkWidget *c = gtk_widget_get_first_child(w); c; c = gtk_widget_get_next_sibling(c)) gtk_widget_snapshot_child(w, c, s);
+        auto *self = reinterpret_cast<BelugaRepaintBin *>(w);
+        self->flip = !self->flip;
+        GdkRGBA clear = {self->flip ? 1.0f : 0.0f, 0, 0, 0};
+        graphene_rect_t r = GRAPHENE_RECT_INIT(0, 0, (float)gtk_widget_get_width(w), (float)gtk_widget_get_height(w));
+        gtk_snapshot_append_color(s, &clear, &r);
+    };
+    G_OBJECT_CLASS(klass)->dispose = [](GObject *o) {
+        while (GtkWidget *c = gtk_widget_get_first_child(GTK_WIDGET(o))) gtk_widget_unparent(c);
+        G_OBJECT_CLASS(beluga_repaint_bin_parent_class)->dispose(o);
+    };
+    gtk_widget_class_set_layout_manager_type(wc, GTK_TYPE_BIN_LAYOUT);
+}
+
+namespace beluga {
+
+void set_window_child(GtkWindow *win, GtkWidget *child)
+{
+    auto *bin = GTK_WIDGET(g_object_new(beluga_repaint_bin_get_type(), nullptr));
+    gtk_widget_set_parent(child, bin);
+    gtk_window_set_child(win, bin);
+}
+
+GtkWidget *window_child(GtkWindow *win)
+{
+    GtkWidget *c = gtk_window_get_child(win);
+    return c && G_TYPE_CHECK_INSTANCE_TYPE(c, beluga_repaint_bin_get_type()) ? gtk_widget_get_first_child(c) : c;
+}
+
 // ---- action icons in the text colour ---------------------------------------------------------------------
 
 } // namespace beluga

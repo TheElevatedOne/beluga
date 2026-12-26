@@ -282,7 +282,7 @@ void show_sections_dialog(GtkWidget *parent)
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
     for (auto side : {&gtk_widget_set_margin_start, &gtk_widget_set_margin_end, &gtk_widget_set_margin_top, &gtk_widget_set_margin_bottom})
         (*side)(box, 12);
-    gtk_window_set_child(GTK_WINDOW(win), box);
+    set_window_child(GTK_WINDOW(win), box);
     GtkWidget *hint = gtk_label_new(_("Ticked sections show in the Places panel, in this order."));
     gtk_label_set_xalign(GTK_LABEL(hint), 0);
     gtk_widget_add_css_class(hint, "dim-label");

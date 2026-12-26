@@ -80,7 +80,7 @@ DialogParts make_dialog(GtkWidget *parent, const std::string &title, int width =
     gtk_widget_set_halign(p.buttons, GTK_ALIGN_END);
     gtk_box_append(GTK_BOX(outer), p.content);
     gtk_box_append(GTK_BOX(outer), p.buttons);
-    gtk_window_set_child(GTK_WINDOW(p.window), outer);
+    set_window_child(GTK_WINDOW(p.window), outer);
     GtkEventController *key = gtk_event_controller_key_new();
     g_signal_connect(key, "key-pressed", CB([](GtkEventControllerKey *, guint keyval, guint, GdkModifierType, gpointer w) -> gboolean {
         if (keyval == GDK_KEY_Escape) {
@@ -1057,7 +1057,7 @@ void choose_icon(GtkWidget *parent, const std::string &current, std::function<vo
     gtk_widget_set_margin_end(box, 12);
     gtk_widget_set_margin_top(box, 12);
     gtk_widget_set_margin_bottom(box, 12);
-    gtk_window_set_child(GTK_WINDOW(win), box);
+    set_window_child(GTK_WINDOW(win), box);
     ui->search = gtk_search_entry_new();
     g_object_set(ui->search, "placeholder-text", _("Search icons…"), nullptr);
     gtk_box_append(GTK_BOX(box), ui->search);

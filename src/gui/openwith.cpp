@@ -163,7 +163,7 @@ void show_open_with_dialog(GtkWidget *parent, const std::vector<Ref<GFile>> &fil
     gtk_widget_set_margin_end(box, 14);
     gtk_widget_set_margin_top(box, 14);
     gtk_widget_set_margin_bottom(box, 14);
-    gtk_window_set_child(GTK_WINDOW(win), box);
+    set_window_child(GTK_WINDOW(win), box);
     std::string what = files.size() == 1 ? "“" + take(g_file_get_basename(files[0].get())) + "”" : format_items((int)files.size());
     std::string desc = take(g_content_type_get_description(mime.c_str()));
     GtkWidget *l = gtk_label_new(printf_str(_("Choose the application to open %s (%s):"), what.c_str(), desc.c_str()).c_str());

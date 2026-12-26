@@ -530,7 +530,7 @@ void show_properties_dialog(GtkWidget *parent, const std::vector<Ref<GFile>> &fi
     gtk_window_set_destroy_with_parent(GTK_WINDOW(win), TRUE);
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
     gtk_widget_set_margin_bottom(box, 12);
-    gtk_window_set_child(GTK_WINDOW(win), box);
+    set_window_child(GTK_WINDOW(win), box);
     GtkWidget *nb = gtk_notebook_new();
     gtk_widget_set_vexpand(nb, TRUE);
     gtk_notebook_append_page(GTK_NOTEBOOK(nb), general_page(st, parent), gtk_label_new(_("General")));

@@ -387,7 +387,7 @@ GtkWidget *show_file_chooser(GtkApplication *app, const ChooserRequest &req, std
     gtk_widget_add_css_class(win, "beluga-file-chooser");
 
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-    gtk_window_set_child(GTK_WINDOW(win), box);
+    set_window_child(GTK_WINDOW(win), box);
 
     // Tool bar: history, the location, view modes, hidden files, new folder.
     GtkWidget *bar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);

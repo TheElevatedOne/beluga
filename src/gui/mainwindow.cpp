@@ -44,7 +44,7 @@ MainWindow::MainWindow(GtkApplication *app)
     if (s.windowMaximized) gtk_window_maximize(GTK_WINDOW(win_));
 
     GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-    gtk_window_set_child(GTK_WINDOW(win_), vbox);
+    set_window_child(GTK_WINDOW(win_), vbox);
 
     setupActions();
     buildToolbar();

@@ -35,6 +35,14 @@ inline GdkTexture *texture_from_pixbuf(GdkPixbuf *p)
 GtkWidget *action_image(const char *const *names);
 GtkWidget *action_image(const char *name);
 
+// Sets a window's content. GTK repaints only the parts of a window whose render nodes changed, and with hinted
+// fonts a row of text pixels can lie just outside its node: descenders of g, j, p, q, y stayed behind after a file
+// was gone, or were cut off in a name that had just appeared. The content sits in a container that makes GTK
+// repaint the whole window on every frame that changes something.
+void set_window_child(GtkWindow *win, GtkWidget *child);
+// The content given to set_window_child().
+GtkWidget *window_child(GtkWindow *win);
+
 // Removes the rows of a list box. gtk_list_box_remove_all() loops forever when the box also holds
 // a popover (a context menu parented to it), because it can't remove that child.
 inline void list_box_remove_rows(GtkListBox *box)
