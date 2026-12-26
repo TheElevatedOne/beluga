@@ -19,6 +19,9 @@ enum LogLevel { LogOff = 0, LogError = 1, LogInfo = 2, LogDebug = 3 };
 // level: 0–3; file: also append to it (empty: stderr only). Safe to call once, before threads start.
 void log_init(int level, const std::string &file);
 // Parses "1", "2", "3", "errors", "info", "actions", "debug", "details"; -1 when it's none of them.
+// Level 3: watch the main loop and log when it was blocked for 150 ms or more ("stall: main loop blocked 820 ms"),
+// with the main thread's stack when a block lasts over 400 ms. Call on the main thread.
+void log_watch_main_loop();
 int log_parse_level(const std::string &s);
 int log_level();
 void log_write(int level, const char *area, const char *fmt, ...) G_GNUC_PRINTF(3, 4);

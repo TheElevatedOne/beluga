@@ -5,6 +5,12 @@
 #include <cstdarg>
 #include <cstdio>
 #include <mutex>
+#include <thread>
+
+#include <execinfo.h>
+#include <pthread.h>
+#include <signal.h>
+#include <unistd.h>
 
 namespace beluga {
 
@@ -24,6 +30,66 @@ void log_init(int level, const std::string &file)
     if (g_level > LogOff)
         log_write(LogOff, "beluga", "Beluga %s, log level %d%s%s", BELUGA_VERSION, (int)g_level, g_file ? ", file " : "",
                   g_file ? file.c_str() : "");
+}
+
+// ---- main loop watchdog (level 3) ----------------------------------------------------------------
+// A timer on the main loop stamps the time; a thread notices when the stamps stop, prints where the main thread is
+// (raw frames: `addr2line -e beluga -f +0x…` names them) and, once the loop runs again, how long it was blocked.
+
+namespace {
+std::atomic<gint64> g_beat{0};
+pthread_t g_mainThread;
+
+void stall_signal(int)
+{
+    void *frames[48];
+    int n = backtrace(frames, 48);
+    static const char head[] = "beluga: main loop is blocked here:\n";
+    if (write(STDERR_FILENO, head, sizeof head - 1) < 0) return;
+    backtrace_symbols_fd(frames, n, STDERR_FILENO);
+}
+} // namespace
+
+void log_watch_main_loop()
+{
+    static bool started = false;
+    if (started || log_level() < LogDebug) return;
+    started = true;
+    g_mainThread = pthread_self();
+    void *warm[2];
+    backtrace(warm, 2);   // loads what backtrace() needs now, not inside the signal handler
+    struct sigaction sa = {};
+    sa.sa_handler = stall_signal;
+    sa.sa_flags = SA_RESTART;
+    sigaction(SIGUSR2, &sa, nullptr);
+    g_timeout_add_full(G_PRIORITY_HIGH, 50, [](gpointer) -> gboolean {
+        g_beat.store(g_get_monotonic_time(), std::memory_order_relaxed);
+        return G_SOURCE_CONTINUE;
+    }, nullptr, nullptr);
+    std::thread([] {
+        gint64 reported = 0;   // the beat a stall was reported for
+        bool traced = false;
+        for (;;) {
+            g_usleep(25000);
+            gint64 beat = g_beat.load(std::memory_order_relaxed);
+            if (beat == 0) continue;   // the loop hasn't started
+            gint64 gap = g_get_monotonic_time() - beat;
+            if (gap > 400000 && !traced) {
+                traced = true;
+                reported = beat;
+                pthread_kill(g_mainThread, SIGUSR2);
+            } else if (gap > 150000 && reported != beat) {
+                reported = beat;
+            }
+            if (reported && beat != reported) {
+                // The loop runs again: the stall lasted from the reported beat to this one.
+                gint64 ms = (beat - reported) / 1000;
+                if (ms >= 150) log_write(LogDebug, "stall", "main loop blocked %d ms", (int)ms);
+                reported = 0;
+                traced = false;
+            }
+        }
+    }).detach();
 }
 
 int log_parse_level(const std::string &s)

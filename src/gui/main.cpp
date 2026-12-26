@@ -249,6 +249,7 @@ static int beluga_main(int argc, char **argv)
             if (!wins.empty()) save_widget_png(wins.front()->widget(), static_cast<const char *>(p), 60);
             return G_SOURCE_REMOVE;
         }, (gpointer)shot);
+    log_watch_main_loop();   // --log=3: reports when the main loop was blocked
     int status = g_application_run(G_APPLICATION(app), argc, argv);
     g_object_unref(app);
     return status;
