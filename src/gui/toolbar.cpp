@@ -115,9 +115,7 @@ GtkWidget *item_row(const ToolItemInfo &info, bool moved = false)
     gtk_widget_set_margin_bottom(box, 3);
     gtk_widget_set_margin_start(box, 6);
     gtk_widget_set_margin_end(box, 6);
-    GIcon *gi = g_themed_icon_new_from_names((char **)info.icons, -1);
-    GtkWidget *img = gtk_image_new_from_gicon(gi);
-    g_object_unref(gi);
+    GtkWidget *img = action_image(info.icons);
     gtk_box_append(GTK_BOX(box), img);
     // "*": not where the default tool bar has it.
     GtkWidget *l = gtk_label_new((std::string(_(info.title)) + (moved ? " *" : "")).c_str());
@@ -168,9 +166,7 @@ void apply(Editor *e)
 GtkWidget *icon_button(const char *const *icons, const char *tooltip)
 {
     GtkWidget *b = gtk_button_new();
-    GIcon *gi = g_themed_icon_new_from_names((char **)icons, -1);
-    gtk_button_set_child(GTK_BUTTON(b), gtk_image_new_from_gicon(gi));
-    g_object_unref(gi);
+    gtk_button_set_child(GTK_BUTTON(b), action_image(icons));
     gtk_widget_set_tooltip_text(b, tooltip);
     return b;
 }

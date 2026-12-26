@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "gtkutil.hpp"
 
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <string>
+
 #ifdef GDK_WINDOWING_WAYLAND
 #include <gdk/wayland/gdkwayland.h>
 #endif
@@ -43,6 +49,145 @@ void use_window_class()
                                },
                                nullptr, nullptr);
 #endif
+}
+
+// ---- action icons in the text colour ---------------------------------------------------------------------
+
+} // namespace beluga
+
+// A paintable that draws a one-colour icon in the colour GTK passes for symbolic icons (the widget's text colour,
+// dimmed by the theme when the widget is disabled). The icon file is rendered once per size as a mask.
+struct BelugaTintIcon {
+    GObject parent;
+    char *path;
+    GdkTexture *mask;
+    int maskPx;
+    GWeakRef widget;   // for the scale factor
+};
+struct BelugaTintIconClass {
+    GObjectClass parent;
+};
+
+static void tint_icon_snapshot_symbolic(GtkSymbolicPaintable *p, GdkSnapshot *snapshot, double width, double height,
+                                        const GdkRGBA *colors, gsize nColors)
+{
+    auto *self = reinterpret_cast<BelugaTintIcon *>(p);
+    int scale = 1;
+    if (auto *w = static_cast<GtkWidget *>(g_weak_ref_get(&self->widget))) {
+        scale = gtk_widget_get_scale_factor(w);
+        g_object_unref(w);
+    }
+    int px = std::max(1, (int)std::ceil(std::max(width, height) * scale));
+    if (!self->mask || self->maskPx != px) {
+        g_clear_object(&self->mask);
+        if (GdkPixbuf *pb = gdk_pixbuf_new_from_file_at_size(self->path, px, px, nullptr)) {
+            self->mask = beluga::texture_from_pixbuf(pb);
+            g_object_unref(pb);
+        }
+        self->maskPx = px;
+    }
+    if (!self->mask) return;
+    GdkRGBA fg = nColors > 0 ? colors[0] : GdkRGBA{0.5f, 0.5f, 0.5f, 1.0f};
+    graphene_rect_t r = GRAPHENE_RECT_INIT(0, 0, (float)width, (float)height);
+    gtk_snapshot_push_mask(GTK_SNAPSHOT(snapshot), GSK_MASK_MODE_ALPHA);
+    gtk_snapshot_append_texture(GTK_SNAPSHOT(snapshot), self->mask, &r);
+    gtk_snapshot_pop(GTK_SNAPSHOT(snapshot));
+    gtk_snapshot_append_color(GTK_SNAPSHOT(snapshot), &fg, &r);
+    gtk_snapshot_pop(GTK_SNAPSHOT(snapshot));
+}
+
+static void tint_icon_snapshot(GdkPaintable *p, GdkSnapshot *snapshot, double width, double height)
+{
+    tint_icon_snapshot_symbolic(GTK_SYMBOLIC_PAINTABLE(p), snapshot, width, height, nullptr, 0);
+}
+
+static void tint_icon_paintable_init(GdkPaintableInterface *iface)
+{
+    iface->snapshot = tint_icon_snapshot;
+    iface->get_intrinsic_width = [](GdkPaintable *) { return 16; };
+    iface->get_intrinsic_height = [](GdkPaintable *) { return 16; };
+}
+
+static void tint_icon_symbolic_init(GtkSymbolicPaintableInterface *iface) { iface->snapshot_symbolic = tint_icon_snapshot_symbolic; }
+
+G_DEFINE_TYPE_WITH_CODE(BelugaTintIcon, beluga_tint_icon, G_TYPE_OBJECT,
+                        G_IMPLEMENT_INTERFACE(GDK_TYPE_PAINTABLE, tint_icon_paintable_init)
+                        G_IMPLEMENT_INTERFACE(GTK_TYPE_SYMBOLIC_PAINTABLE, tint_icon_symbolic_init))
+
+static void beluga_tint_icon_init(BelugaTintIcon *self) { g_weak_ref_init(&self->widget, nullptr); }
+
+static void beluga_tint_icon_class_init(BelugaTintIconClass *klass)
+{
+    G_OBJECT_CLASS(klass)->finalize = [](GObject *o) {
+        auto *self = reinterpret_cast<BelugaTintIcon *>(o);
+        g_free(self->path);
+        g_clear_object(&self->mask);
+        g_weak_ref_clear(&self->widget);
+        G_OBJECT_CLASS(beluga_tint_icon_parent_class)->finalize(o);
+    };
+}
+
+namespace beluga {
+
+namespace {
+
+// The file of a one-colour KDE-style icon (its SVG carries the "ColorScheme-Text" stylesheet); "" for other icons.
+std::string kde_monochrome_file(GtkIconPaintable *icon)
+{
+    GFile *f = gtk_icon_paintable_get_file(icon);
+    if (!f) return {};
+    char *path = g_file_get_path(f);
+    g_object_unref(f);
+    if (!path) return {};
+    std::string p = path;
+    g_free(path);
+    if (!g_str_has_suffix(p.c_str(), ".svg") || g_str_has_suffix(p.c_str(), "-symbolic.svg")) return {};
+    char head[2048];
+    FILE *fp = fopen(p.c_str(), "r");
+    if (!fp) return {};
+    size_t n = fread(head, 1, sizeof head - 1, fp);
+    fclose(fp);
+    head[n] = 0;
+    return strstr(head, "ColorScheme-Text") ? p : std::string();
+}
+
+void fill_action_image(GtkImage *img)
+{
+    auto *icon = G_ICON(g_object_get_data(G_OBJECT(img), "beluga-action-icon"));
+    if (!icon) return;
+    GtkIconTheme *theme = gtk_icon_theme_get_for_display(gtk_widget_get_display(GTK_WIDGET(img)));
+    GtkIconPaintable *found = gtk_icon_theme_lookup_by_gicon(theme, icon, 16, 1, GTK_TEXT_DIR_NONE, GtkIconLookupFlags(0));
+    std::string file = found ? kde_monochrome_file(found) : std::string();
+    if (found) g_object_unref(found);
+    if (file.empty()) {
+        gtk_image_set_from_gicon(img, icon);
+        return;
+    }
+    auto *tint = reinterpret_cast<BelugaTintIcon *>(g_object_new(beluga_tint_icon_get_type(), nullptr));
+    tint->path = g_strdup(file.c_str());
+    g_weak_ref_set(&tint->widget, img);
+    gtk_image_set_from_paintable(img, GDK_PAINTABLE(tint));
+    g_object_unref(tint);
+}
+
+} // namespace
+
+GtkWidget *action_image(const char *const *names)
+{
+    GtkWidget *img = gtk_image_new();
+    g_object_set_data_full(G_OBJECT(img), "beluga-action-icon", g_themed_icon_new_from_names((char **)names, -1), g_object_unref);
+    fill_action_image(GTK_IMAGE(img));
+    // Another icon theme: look the icon up again.
+    GtkIconTheme *theme = gtk_icon_theme_get_for_display(gtk_widget_get_display(img));
+    g_signal_connect_object(theme, "changed", G_CALLBACK(+[](GtkIconTheme *, gpointer image) { fill_action_image(GTK_IMAGE(image)); }),
+                            img, GConnectFlags(0));
+    return img;
+}
+
+GtkWidget *action_image(const char *name)
+{
+    const char *names[] = {name, nullptr};
+    return action_image(names);
 }
 
 } // namespace beluga

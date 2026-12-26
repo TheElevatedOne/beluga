@@ -29,6 +29,12 @@ inline GdkTexture *texture_from_pixbuf(GdkPixbuf *p)
     return t;
 }
 
+// An image for a tool bar or button icon, from the first name the icon theme has. KDE-style icon themes (Breeze,
+// Tela, Papirus) draw their action icons in one fixed colour that Qt replaces with the text colour; GTK doesn't,
+// so on other colour schemes they look disabled. Those icons are drawn in the widget's own text colour here.
+GtkWidget *action_image(const char *const *names);
+GtkWidget *action_image(const char *name);
+
 // Removes the rows of a list box. gtk_list_box_remove_all() loops forever when the box also holds
 // a popover (a context menu parented to it), because it can't remove that child.
 inline void list_box_remove_rows(GtkListBox *box)

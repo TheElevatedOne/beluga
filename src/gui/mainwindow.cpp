@@ -88,7 +88,7 @@ MainWindow::MainWindow(GtkApplication *app)
     // New Tab sits right after the last tab, as in Dolphin: a last page whose tab is the "+" (GtkNotebook puts
     // action widgets at the far end). Selecting it opens a tab instead.
     plusPage_ = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-    GtkWidget *plusIcon = gtk_image_new_from_icon_name("tab-new");
+    GtkWidget *plusIcon = action_image("tab-new");
     gtk_widget_set_tooltip_text(plusIcon, _("New Tab"));
     gtk_notebook_append_page(GTK_NOTEBOOK(notebook_), plusPage_, plusIcon);
     gtk_widget_add_css_class(gtk_widget_get_parent(plusIcon), "beluga-new-tab");
@@ -292,9 +292,7 @@ void MainWindow::present() { gtk_window_present(GTK_WINDOW(win_)); }
 static GtkWidget *tool_button(const char *const *icons, const char *tooltip, const char *action)
 {
     GtkWidget *b = gtk_button_new();
-    GIcon *icon = g_themed_icon_new_from_names((char **)icons, -1);
-    gtk_button_set_child(GTK_BUTTON(b), gtk_image_new_from_gicon(icon));
-    g_object_unref(icon);
+    gtk_button_set_child(GTK_BUTTON(b), action_image(icons));
     gtk_widget_set_tooltip_text(b, tooltip);
     gtk_actionable_set_detailed_action_name(GTK_ACTIONABLE(b), action);
     gtk_widget_add_css_class(b, "flat");
@@ -305,9 +303,7 @@ static GtkWidget *tool_button(const char *const *icons, const char *tooltip, con
 static GtkWidget *tool_toggle(const char *const *icons, const char *tooltip, const char *action)
 {
     GtkWidget *b = gtk_toggle_button_new();
-    GIcon *icon = g_themed_icon_new_from_names((char **)icons, -1);
-    gtk_button_set_child(GTK_BUTTON(b), gtk_image_new_from_gicon(icon));
-    g_object_unref(icon);
+    gtk_button_set_child(GTK_BUTTON(b), action_image(icons));
     gtk_widget_set_tooltip_text(b, tooltip);
     gtk_actionable_set_detailed_action_name(GTK_ACTIONABLE(b), action);
     gtk_widget_add_css_class(b, "flat");
@@ -390,10 +386,7 @@ void MainWindow::populateToolbar()
         case ToolKind::SortMenu:
         case ToolKind::Menu: {
             w = gtk_menu_button_new();
-            GtkWidget *img = gtk_image_new();
-            GIcon *gi = g_themed_icon_new_from_names((char **)info->icons, -1);
-            gtk_image_set_from_gicon(GTK_IMAGE(img), gi);
-            g_object_unref(gi);
+            GtkWidget *img = action_image(info->icons);
             gtk_menu_button_set_child(GTK_MENU_BUTTON(w), img);
             gtk_widget_set_tooltip_text(w, _(info->title));
             gtk_widget_add_css_class(w, "flat");
@@ -415,9 +408,7 @@ void MainWindow::populateToolbar()
             // Split with its name ("Close" while split), as in Dolphin.
             w = gtk_toggle_button_new();
             GtkWidget *sbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
-            GIcon *si = g_themed_icon_new_from_names((char **)info->icons, -1);
-            gtk_box_append(GTK_BOX(sbox), gtk_image_new_from_gicon(si));
-            g_object_unref(si);
+            gtk_box_append(GTK_BOX(sbox), action_image(info->icons));
             GtkWidget *label = gtk_label_new(_("Split"));
             gtk_box_append(GTK_BOX(sbox), label);
             weak(label, &splitLabel_);

@@ -294,8 +294,9 @@ void show_sections_dialog(GtkWidget *parent)
     gtk_box_append(GTK_BOX(row), frame);
     GtkWidget *moves = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
     gtk_widget_set_valign(moves, GTK_ALIGN_CENTER);
-    GtkWidget *upB = gtk_button_new_from_icon_name("go-up");
-    GtkWidget *downB = gtk_button_new_from_icon_name("go-down");
+    GtkWidget *upB = gtk_button_new(), *downB = gtk_button_new();
+    gtk_button_set_child(GTK_BUTTON(upB), action_image("go-up"));
+    gtk_button_set_child(GTK_BUTTON(downB), action_image("go-down"));
     gtk_widget_set_tooltip_text(upB, _("Move Up"));
     gtk_widget_set_tooltip_text(downB, _("Move Down"));
     gtk_box_append(GTK_BOX(moves), upB);

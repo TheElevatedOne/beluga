@@ -339,10 +339,7 @@ void do_accept(Chooser *c)
 // A themed icon from the first name the theme has (the same names as Beluga's tool bar).
 GtkWidget *icon_of(const char *const *names)
 {
-    GIcon *i = g_themed_icon_new_from_names((char **)names, -1);
-    GtkWidget *img = gtk_image_new_from_gicon(i);
-    g_object_unref(i);
-    return img;
+    return action_image(names);
 }
 
 GtkWidget *tool_button(const char *const *icons, const char *tooltip)

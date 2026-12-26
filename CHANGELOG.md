@@ -4,6 +4,8 @@
 
 - Fixed: the file chooser showed no files for most filters of other programs. GTK and Chromium programs send
   patterns such as `*.[gG][iI][fF]`, which weren't understood; `*/*` and files of unknown type now match too.
+- Tool bar icons of KDE-style icon themes (Breeze, Tela, Papirus) are drawn in the theme's text colour, as in
+  Dolphin. GTK showed them in the icon file's fixed grey, so Back, Forward and Up looked disabled on dark themes.
 - `--log=3` reports when Beluga's window was blocked ("stall: main loop blocked 820 ms") and where.
 
 ## 1.4.4
