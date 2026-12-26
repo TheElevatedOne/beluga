@@ -549,15 +549,58 @@ void devices_tests(MainWindow *w, const Check &check, const std::function<void(i
     wait_ms(800);
     c = crumbs();
     check(c.size() == 2 && c[0] == "Pixel 8" && c[1] == "Internal storage", "devices: the phone's folders follow its name");
+    // Its stable folder: a link named after the phone, shown as the path and understood when typed.
+    auto device = [&](const char *label) {
+        const Device *found = nullptr;
+        for (auto &d : dm.devices())
+            if (d.label == label) found = &d;
+        return found;
+    };
+    auto link_target = [](const std::string &link) { return take(g_file_read_link(link.c_str(), nullptr)); };
+    std::string stable = device_alias_dir() + "/Pixel_8";
+    const Device *pd = device("Pixel 8");
+    check(pd && pd->aliasPath == stable && link_target(stable) == phoneDir, "devices: a mounted phone gets a stable folder named after it");
+    check(display_location(phoneUri + "/Internal%20storage") == stable + "/Internal storage", "devices: the stable folder is the path shown");
+    check(file_uri(Ref<GFile>(file_for_input(stable + "/Internal storage/DCIM", nullptr)).get()) == phoneUri + "/Internal%20storage/DCIM",
+          "devices: a typed stable path leads to the phone");
+    w->activeContainer()->navigate(file_uri(Ref<GFile>(g_file_new_for_path((stable + "/Internal storage/DCIM").c_str())).get()));
+    wait_ms(800);
+    check(w->activeView()->location() == phoneUri + "/Internal%20storage/DCIM", "devices: opening the stable folder opens the phone itself");
     places->runDeviceAction("Pixel 8", "unmount");
     wait_ms(800);
-    const Device *pd = nullptr;
-    for (auto &d : dm.devices())
-        if (d.label == "Pixel 8") pd = &d;
+    pd = device("Pixel 8");
     check(pd && pd->uri.empty() && !starts_with(w->activeView()->location(), phoneUri), "devices: the phone can be unmounted; the view leaves it");
+    check(!g_file_test(stable.c_str(), G_FILE_TEST_IS_SYMLINK), "devices: the stable folder goes away with the mount");
     unplug_phone(phone);
     wait_ms(600);
     check(!has(labels(), "Pixel 8"), "devices: the unplugged phone is gone");
+    // It comes back under another address (as gvfs names it) and mounted elsewhere: the same stable folder.
+    std::string phoneDir2 = g_udisks.mediaDir + "/phone-again";
+    g_mkdir_with_parents((phoneDir2 + "/Internal storage").c_str(), 0755);
+    phone = plug_phone("Pixel 8", "mtp://Google_Pixel_8_9999/", phoneDir2);
+    wait_ms(600);
+    places->runDeviceAction("Pixel 8", "open");
+    wait_ms(1000);
+    pd = device("Pixel 8");
+    check(pd && pd->aliasPath == stable && link_target(stable) == phoneDir2, "devices: a phone that reconnects keeps its stable folder");
+    // A second phone of the same kind at the same time gets its own.
+    std::string phoneDir3 = g_udisks.mediaDir + "/phone-two";
+    g_mkdir_with_parents(phoneDir3.c_str(), 0755);
+    FakeVolume *second = plug_phone("Pixel 8", "mtp://Google_Pixel_8_5555/", phoneDir3);
+    wait_ms(600);
+    std::vector<std::string> aliases;
+    for (auto &d : dm.devices())
+        if (d.label == "Pixel 8") aliases.push_back(d.alias);
+    std::sort(aliases.begin(), aliases.end());
+    check(aliases == std::vector<std::string>{"Pixel_8", "Pixel_8-2"}, "devices: two phones of a kind get two stable folders");
+    check(device_alias_name("Téléphone (work) ") == "T_l_phone_work" && device_alias_name("..") == "device", "devices: stable folder names are plain");
+    unplug_phone(second);
+    w->activeContainer()->navigate(file_uri(Ref<GFile>(g_file_new_for_path(g_udisks.mediaDir.c_str())).get()));
+    places->runDeviceAction("Pixel 8", "unmount");
+    wait_ms(600);
+    unplug_phone(phone);
+    wait_ms(600);
+    check(!has(labels(), "Pixel 8") && !g_file_test(stable.c_str(), G_FILE_TEST_IS_SYMLINK), "devices: nothing is left of the phones");
 
     // Hiding a device, as Dolphin can.
     places->runDeviceAction("Data", "hide");
@@ -567,6 +610,71 @@ void devices_tests(MainWindow *w, const Check &check, const std::function<void(i
     notify_settings_changed();
     wait_ms(300);
     check(has(labels(), "Data"), "devices: and shown again");
+
+    // Automount (off by default): a device plugged in while Beluga runs is mounted once and shown in a new tab.
+    std::string autoDrive = object("drives", "Fake_Auto"), sde1 = object("block_devices", "sde1");
+    auto plug_auto = [&](const char *usage, const char *type, bool encrypted) {
+        g_udisks.calls.clear();
+        g_udisks.add(autoDrive, {{kDrive, FakeUDisks::drive(true)}});
+        if (encrypted)
+            g_udisks.add(sde1, {{kBlock, FakeUDisks::block("/dev/sde1", usage, type, "", autoDrive, 4ull << 30, false)},
+                                {kEncrypted, {{"CleartextDevice", g_variant_new_object_path("/")}}}});
+        else
+            g_udisks.add(sde1, {{kBlock, FakeUDisks::block("/dev/sde1", usage, type, "AUTO", autoDrive, 4ull << 30, false)},
+                                {kFs, {{"MountPoints", g_variant_new_bytestring_array(nullptr, 0)}}}});
+        wait_ms(1500);
+    };
+    auto unplug_auto = [&] {
+        g_udisks.remove(sde1);
+        g_udisks.remove(autoDrive);
+        wait_ms(600);
+    };
+    int tabs = w->tabCount();
+    plug_auto("filesystem", "vfat", false);
+    check(!g_udisks.called("Mount sde1") && w->tabCount() == tabs, "automount: off unless it is turned on");
+    unplug_auto();
+    settings().autoMount = true;
+    plug_auto("filesystem", "vfat", false);
+    const Device *autoDev = dm.find(sde1);
+    check(g_udisks.called("Mount sde1") && autoDev && !autoDev->uri.empty() && w->tabCount() == tabs, "automount: a stick plugged in is mounted");
+    g_udisks.calls.clear();
+    places->runDeviceAction("AUTO", "unmount");
+    wait_ms(1000);
+    check(!g_udisks.called("Mount sde1"), "automount: what was unmounted by hand stays unmounted");
+    unplug_auto();
+    settings().autoMountOpen = true;
+    plug_auto("filesystem", "vfat", false);
+    std::string autoUri = file_uri(Ref<GFile>(g_file_new_for_path((g_udisks.mediaDir + "/AUTO").c_str())).get());
+    check(w->tabCount() == tabs + 1 && w->activeView()->location() == autoUri, "automount: the device opens in a new tab");
+    w->closeTab(w->tabCount() - 1, false);
+    places->runDeviceAction("AUTO", "unmount");
+    wait_ms(800);
+    unplug_auto();
+    plug_auto("crypto", "crypto_LUKS", true);
+    check(!g_udisks.called("Unlock sde1") && !g_udisks.called("Mount sde1") && w->tabCount() == tabs, "automount: an encrypted device is left locked");
+    unplug_auto();
+    // Phones only when asked for.
+    std::string autoPhoneDir = g_udisks.mediaDir + "/phone-auto";
+    g_mkdir_with_parents(autoPhoneDir.c_str(), 0755);
+    FakeVolume *autoPhone = plug_phone("Camera", "gphoto2://Fake_Camera/", autoPhoneDir);
+    wait_ms(1000);
+    const Device *cam = nullptr;
+    for (auto &d : dm.devices())
+        if (d.label == "Camera") cam = &d;
+    bool phoneLeft = cam && cam->uri.empty();
+    unplug_phone(autoPhone);
+    wait_ms(500);
+    settings().autoMountPhones = true;
+    autoPhone = plug_phone("Camera", "gphoto2://Fake_Camera/", autoPhoneDir);
+    wait_ms(1200);
+    cam = nullptr;
+    for (auto &d : dm.devices())
+        if (d.label == "Camera") cam = &d;
+    check(phoneLeft && cam && !cam->uri.empty() && w->tabCount() == tabs + 1, "automount: phones and cameras only when that is turned on");
+    w->closeTab(w->tabCount() - 1, false);
+    unplug_phone(autoPhone);
+    settings().autoMount = settings().autoMountPhones = settings().autoMountOpen = false;
+    wait_ms(500);
     settings().showFullPath = fullPath;
 }
 

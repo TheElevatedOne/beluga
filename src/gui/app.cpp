@@ -14,6 +14,7 @@
 #include "settings.hpp"
 #include "style.hpp"
 #include "tabpage.hpp"
+#include "devices.hpp"
 #include "trash.hpp"
 #include "undo.hpp"
 #include "viewcontainer.hpp"
@@ -123,6 +124,8 @@ void App::init(GtkApplication *app)
     g_signal_connect_swapped(cb, "changed", CB([](App *a) { a->clipboardChanged(); }), this);
     clipboardChanged();
     settingsListener_ = add_settings_listener([this] { applySettings(); });
+    DeviceManager::instance().addListener([this] { devicesChanged(); });
+    if (settings().autoMount) DeviceManager::instance().init();
     trash::add_empty_listener([this] {
         for (MainWindow *w : windows_) w->updateActions();
     });
@@ -212,7 +215,48 @@ bool App::isShortcut(GdkEvent *event) const
     return false;
 }
 
-void App::applySettings() { updateAccels(); }
+void App::applySettings()
+{
+    updateAccels();
+    // Without a window nobody has asked for the devices yet (beluga --daemon).
+    if (settings().autoMount) DeviceManager::instance().init();
+}
+
+// Automount (Configure Beluga → Interface → Devices): a removable device that is plugged in while Beluga runs is
+// mounted, once. What was there at startup, what the user unmounted, hidden devices and encrypted ones are left alone.
+void App::devicesChanged()
+{
+    DeviceManager &dm = DeviceManager::instance();
+    if (!dm.ready()) return;
+    std::set<std::string> now;
+    for (auto &d : dm.devices()) now.insert(d.id);
+    std::set<std::string> before = knownDevices_;
+    knownDevices_ = now;
+    if (!devicesSeen_) {
+        devicesSeen_ = true;
+        return;
+    }
+    const Settings &s = settings();
+    if (!s.autoMount) return;
+    std::vector<std::string> fresh;
+    for (auto &d : dm.devices()) {
+        if (before.count(d.id) || !d.removable || d.network || d.locked || d.optical || !d.uri.empty()) continue;
+        if (d.portable && !s.autoMountPhones) continue;
+        if (std::find(s.hiddenDevices.begin(), s.hiddenDevices.end(), d.key) != s.hiddenDevices.end()) continue;
+        fresh.push_back(d.id);
+    }
+    for (const std::string &id : fresh) {
+        BLOG_INFO("devices", "automount %s", id.c_str());
+        dm.mount(id, nullptr, [this, id](bool ok, const std::string &result) {
+            if (!ok) {
+                BLOG_ERROR("devices", "automount %s: %s", id.c_str(), result.c_str());
+                return;
+            }
+            if (!settings().autoMountOpen || result.empty()) return;
+            if (MainWindow *w = activeWindow()) w->openInNewTab(result, true);
+        });
+    }
+}
 
 // ---- windows -------------------------------------------------------------------------------
 

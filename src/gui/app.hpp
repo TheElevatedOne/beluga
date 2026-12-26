@@ -57,6 +57,7 @@ public:
 
 private:
     void clipboardChanged();
+    void devicesChanged();
     GtkApplication *app_ = nullptr;
     std::vector<MainWindow *> windows_;
     std::set<std::string> cutUris_;
@@ -69,6 +70,8 @@ private:
     std::vector<GtkShortcutTrigger *> triggers_;
     guint busRegistration_ = 0;
     int settingsListener_ = 0;
+    std::set<std::string> knownDevices_;   // what was plugged in at the last look
+    bool devicesSeen_ = false;
 };
 
 // Accelerators of all actions, with the user's overrides applied.

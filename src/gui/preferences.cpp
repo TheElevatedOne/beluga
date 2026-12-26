@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "preferences.hpp"
 
+#include "devices.hpp"
+
 #include "app.hpp"
 #include "customactions.hpp"
 #include "dialogs.hpp"
@@ -917,6 +919,15 @@ GtkWidget *build(GtkWindow *parent, const std::string &startPage, int startTab)
                             combo({"16 px", "22 px", "32 px", "48 px"},
                                   [&s] { return s.placesIconSize <= 16 ? 0 : s.placesIconSize <= 22 ? 1 : s.placesIconSize <= 32 ? 2 : 3; },
                                   [&s](int i) { static const int v[] = {16, 22, 32, 48}; s.placesIconSize = v[i]; }, &w)}));
+
+        Form dv = form_tab(nb, _("Devices"), &w);
+        check(dv, _("Mount removable devices when they are plugged in"), s.autoMount);
+        check(dv, _("Also connect phones and cameras"), s.autoMountPhones);
+        check(dv, _("Show the device in a new tab"), s.autoMountOpen);
+        note(dv, _("Only while Beluga is running. Encrypted devices are not unlocked."));
+        gap(dv);
+        note(dv, printf_str(_("A phone or camera also gets a folder whose path stays the same: %s"),
+                            (device_alias_dir() + "/" + _("Name")).c_str()).c_str());
 
         Form sb = form_tab(nb, _("Status & Location bars"), &w);
         label(sb, _("Status Bar:"));

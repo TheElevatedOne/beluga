@@ -359,7 +359,10 @@ void ViewContainer::navigate(const std::string &targetIn, bool addHistory)
     std::string target = targetIn;
     if (starts_with(target, "file:")) {
         std::string path = take(g_filename_from_uri(target.c_str(), nullptr, nullptr));
-        if (!path.empty() && !g_file_test(path.c_str(), G_FILE_TEST_EXISTS)) {
+        // The stable folder of a phone (a bookmark, the command line): gvfs is used directly, not through the link.
+        std::string device = device_alias_target(path);
+        if (!device.empty()) target = device;
+        else if (!path.empty() && !g_file_test(path.c_str(), G_FILE_TEST_EXISTS)) {
             std::string inArchive = archive::resolve_path(path);
             if (!inArchive.empty()) target = inArchive;
         }

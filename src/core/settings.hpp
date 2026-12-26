@@ -134,6 +134,9 @@ struct Settings {
     int placesIconSize = 22;
     std::vector<std::string> hiddenPlaceSections;
     std::vector<std::string> hiddenDevices;        // Device::key of the devices hidden in the Places panel
+    bool autoMount = false;                        // mount removable devices when they are plugged in
+    bool autoMountPhones = false;                  // … phones and cameras too
+    bool autoMountOpen = false;                    // … and show the device in a new tab
     std::vector<std::string> placeSectionOrder = {"places", "remote", "recent", "search", "devices"};
     bool showHiddenPlaces = false;
     bool foldersHiddenShown = true;

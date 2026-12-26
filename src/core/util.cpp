@@ -241,6 +241,9 @@ std::string display_location(GFile *f)
 {
     if (!f) return {};
     if (g_file_has_uri_scheme(f, archive::kScheme)) return archive::display_path(file_uri(f));
+    // On a phone or camera: its stable folder (see devices.hpp), which also needs no question to gvfs.
+    std::string alias = device_alias_path(f);
+    if (!alias.empty()) return alias;
     // Remote files have a path too (gvfs's FUSE folder, /run/user/…/gvfs/ftp:host=…); show their address.
     // Phones and cameras are devices like a USB drive: the folder gvfs mounts them at, not an mtp:// address.
     if (g_file_is_native(f) || is_device_scheme(f)) {
@@ -266,7 +269,10 @@ GFile *file_for_input(const std::string &input, GFile *base)
     if (text.empty()) return nullptr;
     if (text == "~") return g_file_new_for_path(g_get_home_dir());
     if (starts_with(text, "~/")) return g_file_new_for_path((home_dir() + text.substr(1)).c_str());
-    if (text[0] == '/') return g_file_new_for_path(text.c_str());
+    if (text[0] == '/') {
+        std::string device = device_alias_target(text);
+        return device.empty() ? g_file_new_for_path(text.c_str()) : g_file_new_for_uri(device.c_str());
+    }
     char *scheme = g_uri_parse_scheme(text.c_str());
     if (scheme) {
         g_free(scheme);

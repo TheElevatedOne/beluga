@@ -8,6 +8,8 @@
 #include <gio/gio.h>
 
 #include <functional>
+#include <set>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -30,6 +32,10 @@ struct Device {
     bool locked = false;        // encrypted and not unlocked: mounting needs the passphrase
     bool canUnmount = true;
     bool network = false;       // a network or FUSE mount
+    bool portable = false;      // a phone, camera or player (MTP, PTP, iOS)
+    std::string alias;          // portable: its name in the stable device folder ("Pixel_7")
+    std::string aliasPath;      // portable and mounted: <stable device folder>/<alias>, a link to linkTarget
+    std::string linkTarget;     // portable and mounted: the folder gvfs gives it (its name changes between mounts)
     std::string drive;          // drive object path
     std::string cryptoBacking;  // the encrypted block device under an unlocked volume
 };
@@ -39,6 +45,7 @@ public:
     static DeviceManager &instance();
     void init();
     const std::vector<Device> &devices() const { return devices_; }
+    bool ready() const { return ready_; }   // the first list is complete (UDisks2 answered, or isn't there)
     const Device *find(const std::string &id) const;
     // The mounted device that holds this location (the longest match), or nullptr.
     const Device *forUri(const std::string &uri) const;
@@ -66,6 +73,7 @@ private:
     void addBlockDevices(std::vector<Device> &out);
     void addVolumes(std::vector<Device> &out);
     void addMounts(std::vector<Device> &out, bool haveBlockDevices);
+    void assignAliases(std::vector<Device> &out);
     bool udisksRunning() const;
     void call(const std::string &path, const char *iface, const char *method, GVariant *params, Done done);
     void unmountAll(std::vector<std::string> ids, Done done);
@@ -77,10 +85,22 @@ private:
     std::vector<Device> devices_;
     std::vector<std::pair<int, std::function<void()>>> listeners_;
     guint rebuildSource_ = 0;
+    std::map<std::string, std::string> sessionNames_;   // device id -> alias, while it is plugged in
+    std::set<std::string> ownLinks_;                    // the links this Beluga made
     bool initialised_ = false;
+    bool ready_ = false;
 };
 
 // MTP, PTP, iOS and audio CD locations: devices, not network addresses.
 bool is_device_scheme(GFile *f);
+
+// Phones and cameras get a folder whose path stays the same: gvfs names their mount after what the device reports
+// (mtp:host=<serial>, or its USB address), which differs between devices of a kind, and for some phones between
+// two connections. <stable device folder>/<Name> is a link to wherever gvfs mounted it this time; the name is kept
+// per device in ~/.config/beluga/devices.conf. Beluga shows that path and understands it when it is typed.
+std::string device_alias_dir();                              // $XDG_RUNTIME_DIR/beluga
+std::string device_alias_name(const std::string &label);     // "Pixel 7" -> "Pixel_7"
+std::string device_alias_path(GFile *f);                     // the stable path of a file on such a device, or ""
+std::string device_alias_target(const std::string &path);    // the URI behind a stable path, or "". Any thread.
 
 } // namespace beluga

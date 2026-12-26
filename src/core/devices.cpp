@@ -5,6 +5,12 @@
 #include "util.hpp"
 
 #include <gio/gunixmounts.h>
+#include <cerrno>
+#include <unistd.h>
+#include <map>
+#include <set>
+#include <mutex>
+#include <atomic>
 
 #include <algorithm>
 #include <cstring>
@@ -150,6 +156,215 @@ bool is_device_scheme(GFile *f)
     return false;
 }
 
+// ---- stable device folders ----------------------------------------------------------------
+
+namespace {
+
+// What display_location() and typed paths look at; they run on worker threads too.
+std::mutex g_aliasMutex;
+std::vector<std::pair<std::string, std::string>> g_aliases;   // device root URI, stable path
+std::atomic<bool> g_haveAliases{false};
+
+void set_aliases(std::vector<std::pair<std::string, std::string>> list)
+{
+    std::lock_guard<std::mutex> lock(g_aliasMutex);
+    g_haveAliases = !list.empty();
+    g_aliases = std::move(list);
+}
+
+// "/dev/bus/usb/001/007" -> "usb:18d1:4ee1:<serial>" from sysfs; "" when it can't be told.
+std::string usb_identity(const std::string &devicePath)
+{
+    unsigned bus = 0, dev = 0;
+    if (sscanf(devicePath.c_str(), "/dev/bus/usb/%u/%u", &bus, &dev) != 2) return {};
+    const char *base = "/sys/bus/usb/devices";
+    GDir *dir = g_dir_open(base, 0, nullptr);
+    if (!dir) return {};
+    auto read = [&](const std::string &d, const char *attr) {
+        char *text = nullptr;
+        if (!g_file_get_contents((std::string(base) + "/" + d + "/" + attr).c_str(), &text, nullptr, nullptr)) return std::string();
+        return trim(take(text));
+    };
+    std::string id;
+    while (const char *name = g_dir_read_name(dir)) {
+        if (strchr(name, ':')) continue;   // an interface, not a device
+        std::string b = read(name, "busnum"), d = read(name, "devnum");
+        if (b.empty() || d.empty() || (unsigned)atoi(b.c_str()) != bus || (unsigned)atoi(d.c_str()) != dev) continue;
+        std::string vendor = read(name, "idVendor"), product = read(name, "idProduct"), serial = read(name, "serial");
+        if (!vendor.empty() && !product.empty()) id = "usb:" + vendor + ":" + product + (serial.empty() ? "" : ":" + serial);
+        break;
+    }
+    g_dir_close(dir);
+    return id;
+}
+
+// ~/.config/beluga/devices.conf: which device has which name.
+struct NameBook {
+    std::map<std::string, std::string> byName;   // alias -> identity
+    bool loaded = false;
+
+    std::string path() const { return config_dir() + "/devices.conf"; }
+    void load()
+    {
+        if (loaded) return;
+        loaded = true;
+        GKeyFile *kf = g_key_file_new();
+        if (g_key_file_load_from_file(kf, path().c_str(), G_KEY_FILE_NONE, nullptr)) {
+            char **keys = g_key_file_get_keys(kf, "Names", nullptr, nullptr);
+            for (char **k = keys; k && *k; ++k) byName[*k] = take(g_key_file_get_string(kf, "Names", *k, nullptr));
+            g_strfreev(keys);
+        }
+        g_key_file_free(kf);
+    }
+    void save() const
+    {
+        GKeyFile *kf = g_key_file_new();
+        for (auto &[name, identity] : byName) g_key_file_set_string(kf, "Names", name.c_str(), identity.c_str());
+        ensure_dir(config_dir());
+        g_key_file_save_to_file(kf, path().c_str(), nullptr);
+        g_key_file_free(kf);
+    }
+    // The name this device had before, if nothing plugged in has it now; else the first free one of
+    // "Pixel_7", "Pixel_7-2", … (a phone that reports another serial each time gets its old name back this way).
+    std::string pick(const std::string &identity, const std::string &base, const std::set<std::string> &inUse)
+    {
+        load();
+        for (auto &[name, id] : byName)
+            if (id == identity && !inUse.count(name)) return name;
+        for (int n = 1;; ++n) {
+            std::string name = n == 1 ? base : base + "-" + std::to_string(n);
+            if (inUse.count(name)) continue;
+            if (byName[name] != identity) {
+                byName[name] = identity;
+                save();
+            }
+            return name;
+        }
+    }
+};
+
+NameBook &name_book()
+{
+    static NameBook b;
+    return b;
+}
+
+// link -> target, replaced in one step when it pointed elsewhere.
+bool make_link(const std::string &link, const std::string &target)
+{
+    char buf[4096];
+    ssize_t n = readlink(link.c_str(), buf, sizeof buf);
+    if (n >= 0 && std::string(buf, (size_t)n) == target) return true;
+    g_mkdir_with_parents(dirname_of(link).c_str(), 0700);
+    std::string tmp = link + printf_str(".%d.tmp", (int)getpid());
+    unlink(tmp.c_str());
+    if (symlink(target.c_str(), tmp.c_str()) != 0) return false;
+    if (rename(tmp.c_str(), link.c_str()) != 0) {
+        unlink(tmp.c_str());
+        return false;
+    }
+    return true;
+}
+
+} // namespace
+
+std::string device_alias_dir()
+{
+    if (const char *dir = g_getenv("BELUGA_DEVICE_DIR")) return dir;   // tests
+    return std::string(g_get_user_runtime_dir()) + "/beluga";
+}
+
+std::string device_alias_name(const std::string &label)
+{
+    std::string out;
+    for (unsigned char c : label) {
+        bool keep = g_ascii_isalnum(c) || c == '.' || c == '-';
+        if (keep) out += (char)c;
+        else if (!out.empty() && out.back() != '_') out += '_';   // runs of other characters become one _
+    }
+    while (!out.empty() && (out.back() == '_' || out.back() == '.')) out.pop_back();
+    while (!out.empty() && out.front() == '.') out.erase(out.begin());
+    return out.empty() ? "device" : out;
+}
+
+std::string device_alias_path(GFile *f)
+{
+    if (!f || !g_haveAliases) return {};
+    std::lock_guard<std::mutex> lock(g_aliasMutex);
+    for (auto &[rootUri, path] : g_aliases) {
+        GFile *root = g_file_new_for_uri(rootUri.c_str());
+        std::string found;
+        if (g_file_equal(f, root)) found = path;
+        else if (char *rel = g_file_get_relative_path(root, f)) found = path + "/" + take(rel);
+        g_object_unref(root);
+        if (!found.empty()) return found;
+    }
+    return {};
+}
+
+std::string device_alias_target(const std::string &pathIn)
+{
+    if (!g_haveAliases) return {};
+    std::string p = pathIn;
+    while (p.size() > 1 && p.back() == '/') p.pop_back();
+    std::lock_guard<std::mutex> lock(g_aliasMutex);
+    for (auto &[rootUri, path] : g_aliases) {
+        if (p != path && !starts_with(p, path + "/")) continue;
+        GFile *root = g_file_new_for_uri(rootUri.c_str());
+        GFile *f = p == path ? G_FILE(g_object_ref(root)) : g_file_resolve_relative_path(root, p.c_str() + path.size() + 1);
+        std::string uri = file_uri(f);
+        g_object_unref(f);
+        g_object_unref(root);
+        return uri;
+    }
+    return {};
+}
+
+void DeviceManager::assignAliases(std::vector<Device> &out)
+{
+    std::set<std::string> present, inUse, links;
+    for (auto &d : out)
+        if (d.portable) present.insert(d.id);
+    for (auto it = sessionNames_.begin(); it != sessionNames_.end();) it = present.count(it->first) ? std::next(it) : sessionNames_.erase(it);
+    for (auto &[id, name] : sessionNames_) inUse.insert(name);
+    std::vector<std::pair<std::string, std::string>> table;
+    for (auto &d : out) {
+        if (!d.portable) continue;
+        auto known = sessionNames_.find(d.id);
+        if (known == sessionNames_.end()) {
+            std::string identity = usb_identity(d.devicePath);
+            if (identity.empty()) identity = "label:" + d.label;
+            std::string name = name_book().pick(identity, device_alias_name(d.label), inUse);
+            BLOG_INFO("devices", "%s (%s) is %s", d.label.c_str(), identity.c_str(), name.c_str());
+            known = sessionNames_.emplace(d.id, name).first;
+            inUse.insert(name);
+        }
+        d.alias = known->second;
+        d.key = "portable:" + d.alias;   // hiding it holds for the next connection too
+        if (d.uri.empty() || d.linkTarget.empty()) continue;
+        std::string link = device_alias_dir() + "/" + d.alias;
+        if (!make_link(link, d.linkTarget)) {
+            BLOG_ERROR("devices", "no link %s -> %s: %s", link.c_str(), d.linkTarget.c_str(), g_strerror(errno));
+            continue;
+        }
+        d.aliasPath = link;
+        links.insert(link);
+        table.emplace_back(d.uri, link);
+    }
+    // Links of devices that are gone: the ones made here, and dead ones a Beluga that was killed left behind.
+    for (auto &l : ownLinks_)
+        if (!links.count(l)) unlink(l.c_str());
+    ownLinks_ = links;
+    if (GDir *dir = g_dir_open(device_alias_dir().c_str(), 0, nullptr)) {
+        while (const char *name = g_dir_read_name(dir)) {
+            std::string l = device_alias_dir() + "/" + name;
+            if (!links.count(l) && g_file_test(l.c_str(), G_FILE_TEST_IS_SYMLINK) && !g_file_test(l.c_str(), G_FILE_TEST_EXISTS)) unlink(l.c_str());
+        }
+        g_dir_close(dir);
+    }
+    set_aliases(std::move(table));
+}
+
 DeviceManager &DeviceManager::instance()
 {
     static DeviceManager m;
@@ -199,9 +414,11 @@ void DeviceManager::managerReady(GObject *, GAsyncResult *res, gpointer data)
     auto *self = static_cast<DeviceManager *>(data);
     GError *err = nullptr;
     self->mgr_ = g_dbus_object_manager_client_new_for_bus_finish(res, &err);
+    self->ready_ = true;
     if (!self->mgr_) {
         BLOG_ERROR("devices", "UDisks2: %s", err->message);
         g_error_free(err);
+        self->rebuild();
         return;
     }
     auto changed = G_CALLBACK(+[](gpointer d) { static_cast<DeviceManager *>(d)->scheduleRebuild(); });
@@ -341,6 +558,8 @@ void DeviceManager::addVolumes(std::vector<Device> &out)
             d.removable = true;
             d.canEject = g_volume_can_eject(v);
             d.optical = (root && g_file_has_uri_scheme(root, "cdda")) || (activation && g_file_has_uri_scheme(activation, "cdda"));
+            d.portable = !d.optical;
+            if (d.portable && m) d.linkTarget = take(g_file_get_path(root));   // gvfs's FUSE folder for mtp://…
             out.push_back(d);
         }
         if (activation) g_object_unref(activation);
@@ -366,6 +585,8 @@ void DeviceManager::addVolumes(std::vector<Device> &out)
             d.removable = true;
             d.canUnmount = g_mount_can_unmount(m);
             d.canEject = g_mount_can_eject(m);
+            d.portable = !g_file_has_uri_scheme(root, "cdda");
+            if (d.portable) d.linkTarget = take(g_file_get_path(root));
             if (std::none_of(out.begin(), out.end(), [&](const Device &o) { return o.uri == d.uri; })) out.push_back(d);
         }
         if (root) g_object_unref(root);
@@ -412,6 +633,7 @@ void DeviceManager::rebuild()
     if (udisks) addBlockDevices(out);
     addVolumes(out);
     addMounts(out, udisks);
+    assignAliases(out);
     devices_ = out;
     BLOG_DEBUG("devices", "%zu devices", devices_.size());
     auto copy = listeners_;
@@ -509,7 +731,7 @@ void DeviceManager::mount(const std::string &id, GMountOperation *op, Done done)
         return;
     }
     if (starts_with(id, "volume:")) {
-        GVolume *v = monitor_ ? find_volume(monitor_, d->key) : nullptr;
+        GVolume *v = monitor_ ? find_volume(monitor_, id.substr(7)) : nullptr;
         if (!v) {
             if (done) done(false, _("The device is gone."));
             return;
@@ -638,7 +860,7 @@ void DeviceManager::eject(const std::string &id, Done done)
         return;
     }
     if (starts_with(id, "volume:")) {
-        GVolume *v = monitor_ ? find_volume(monitor_, d->key) : nullptr;
+        GVolume *v = monitor_ ? find_volume(monitor_, id.substr(7)) : nullptr;
         if (!v || !g_volume_can_eject(v)) {
             if (v) g_object_unref(v);
             unmount(id, std::move(done));

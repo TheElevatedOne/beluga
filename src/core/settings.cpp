@@ -189,6 +189,9 @@ void transfer(IO &io, ST &st)
     io.i(PN, "PlacesIconSize", st.placesIconSize);
     io.l(PN, "HiddenPlaceSections", st.hiddenPlaceSections);
     io.l(PN, "HiddenDevices", st.hiddenDevices);
+    io.b("Devices", "AutoMount", st.autoMount);
+    io.b("Devices", "AutoMountPhones", st.autoMountPhones);
+    io.b("Devices", "AutoMountOpen", st.autoMountOpen);
     io.l(PN, "SectionOrder", st.placeSectionOrder);
     io.b(PN, "ShowHiddenPlaces", st.showHiddenPlaces);
     io.b(PN, "FoldersHiddenShown", st.foldersHiddenShown);
