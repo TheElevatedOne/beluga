@@ -9,6 +9,17 @@
   misses a row of text pixels with hinted fonts; Beluga's windows are now repainted whole.
 - Fixed: deleting thousands of selected files froze the window (and the progress throbber) for seconds at a time
   while the folder was open. Files that go away together now leave the view in one step.
+- Batch rename (<kbd>F2</kbd> with several items selected) has more options, with a live preview of the old and
+  new names: a name template (`[N]` old name, `[E]` extension, `#`/`[C]` number, `[D]` date), numbering with start,
+  step and digits, find and replace (also ignoring case or as a regular expression), removing and inserting
+  characters at a position, and lower/UPPER/Title case for the name, the extension or both. Names that clash are
+  marked and can't be applied; names can be swapped; the whole rename is one undo step.
+- Phones and cameras get a path that stays the same: `/run/user/1000/beluga/<Name>` is a link to the folder gvfs
+  mounts the device at, whatever that is called this time. The name is remembered per device in
+  `~/.config/beluga/devices.conf`. The location bar shows this path and understands it. Hiding a phone in Places
+  now also holds when it reconnects (a phone hidden before has to be hidden once more).
+- New settings under **Configure Beluga → Interface → Devices** (off by default): mount removable devices when
+  they are plugged in, also phones and cameras, and show the device in a new tab.
 - Fixed: clicking **Network** froze the window for seconds while gvfs started its network browsing. The window no
   longer waits for gvfs or the disk in several places: the Disk Usage button, the trash state, the free space of
   devices in Places, folder names of remote paths in the location bar, a remote root in the Folders panel, and the

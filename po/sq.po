@@ -761,8 +761,77 @@ msgstr "Emri s’mund të përmbajë “/”."
 msgid "A name starting with a dot is hidden."
 msgstr "Një emër që fillon me pikë është i fshehur."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Disa emra të rinj janë të njëjtë, ekzistojnë tashmë ose nuk janë të vlefshëm."
+
 msgid "Some items could not be renamed."
 msgstr "Disa objekte s’u riemërtuan dot."
+
+msgid "Rename Items"
+msgstr "Riemërtoni Objekte"
+
+msgid "Name:"
+msgstr "Emër:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] është emri i vjetër, [E] zgjatimi, # ose [C] një numër, [D] data e ndryshimit. Zgjatimet ruhen."
+
+msgid "Start numbering at:"
+msgstr "Fillo numërimin nga:"
+
+msgid "Step:"
+msgstr "Hap:"
+
+msgid "Digits:"
+msgstr "Shifra:"
+
+msgid "Find:"
+msgstr "Gjej:"
+
+msgid "Replace with:"
+msgstr "Zëvendësoje me:"
+
+msgid "Regular expression"
+msgstr "Shprehje e rregullt"
+
+msgid "Ignore case"
+msgstr "Shpërfill shkrimin e madh/të vogël"
+
+msgid "Remove characters:"
+msgstr "Hiq shenja:"
+
+msgid "At position:"
+msgstr "Në pozicionin:"
+
+msgid "Count from the end"
+msgstr "Numëro nga fundi"
+
+msgid "Insert text:"
+msgstr "Fut tekst:"
+
+msgid "Unchanged"
+msgstr "E pandryshuar"
+
+msgid "lower case"
+msgstr "shkronja të vogla"
+
+msgid "UPPER CASE"
+msgstr "SHKRONJA TË MËDHA"
+
+msgid "Title Case"
+msgstr "Nistore Të Mëdha"
+
+msgid "Case:"
+msgstr "Shkrimi:"
+
+msgid "Name and extension"
+msgstr "Emri dhe zgjatimi"
+
+msgid "Apply to:"
+msgstr "Zbatoje te:"
+
+msgid "_Rename"
+msgstr "_Riemërtoje"
 
 msgid "Rename Item"
 msgstr "Riemërtoni Objekt"
@@ -770,9 +839,6 @@ msgstr "Riemërtoni Objekt"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "Riemërtoje “%s” si:"
-
-msgid "_Rename"
-msgstr "_Riemërtoje"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -784,22 +850,6 @@ msgstr "Të ndryshohet lloji i kartelës?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "Riemërtimi i “%s” si “%s” ndryshon zgjatimin e saj."
-
-msgid "Rename Items"
-msgstr "Riemërtoni Objekte"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Riemërto %zu objektet e përzgjedhur si:"
-
-msgid "New name #"
-msgstr "Emër i ri #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# zëvendësohet me numra në rritje; përdorni ## për zero paraprijëse. Zgjatimet mbahen."
-
-msgid "Start numbering at:"
-msgstr "Fillo numërimin nga:"
 
 msgid "_Move Here"
 msgstr "_Lëvize këtu"
@@ -881,9 +931,6 @@ msgstr "Kartelë kyçi:"
 
 msgid "Folder:"
 msgstr "Dosje:"
-
-msgid "Name:"
-msgstr "Emër:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Shtypni ose ngjitni një adresë që të plotësohen fushat më sipër."
@@ -1938,6 +1985,22 @@ msgstr "Panel vendesh:"
 
 msgid "Icon size:"
 msgstr "Madhësia e ikonës:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Monto pajisjet e heqshme kur lidhen"
+
+msgid "Also connect phones and cameras"
+msgstr "Lidh edhe telefona dhe kamera"
+
+msgid "Show the device in a new tab"
+msgstr "Shfaqe pajisjen në një skedë të re"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Vetëm ndërsa Beluga është në punë. Pajisjet e fshehtëzuara nuk shkyçen."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "Një telefon ose kamerë merr edhe një dosje, shtegu i së cilës mbetet i njëjtë: %s"
 
 msgid "Status & Location bars"
 msgstr "Shtylla gjendjeje dhe vendndodhjeje"

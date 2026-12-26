@@ -1800,3 +1800,75 @@ msgstr "输出日志到终端：1 错误，2 另加操作（默认），3 另加
 
 msgid "Also write the log to this file"
 msgstr "同时将日志写入此文件"
+
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "部分新名称相同、已存在或无效。"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] 是原名称，[E] 是扩展名，# 或 [C] 是编号，[D] 是修改日期。扩展名保持不变。"
+
+msgid "Step:"
+msgstr "步长："
+
+msgid "Digits:"
+msgstr "位数："
+
+msgid "Find:"
+msgstr "查找："
+
+msgid "Replace with:"
+msgstr "替换为："
+
+msgid "Regular expression"
+msgstr "正则表达式"
+
+msgid "Ignore case"
+msgstr "忽略大小写"
+
+msgid "Remove characters:"
+msgstr "删除字符："
+
+msgid "At position:"
+msgstr "位置："
+
+msgid "Count from the end"
+msgstr "从末尾计数"
+
+msgid "Insert text:"
+msgstr "插入文本："
+
+msgid "Unchanged"
+msgstr "不更改"
+
+msgid "lower case"
+msgstr "小写"
+
+msgid "UPPER CASE"
+msgstr "大写"
+
+msgid "Title Case"
+msgstr "单词首字母大写"
+
+msgid "Case:"
+msgstr "大小写："
+
+msgid "Name and extension"
+msgstr "名称和扩展名"
+
+msgid "Apply to:"
+msgstr "应用于："
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "插入可移动设备时自动挂载"
+
+msgid "Also connect phones and cameras"
+msgstr "同时连接手机和相机"
+
+msgid "Show the device in a new tab"
+msgstr "在新标签页中显示设备"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "仅在 Beluga 运行时有效。加密设备不会被解锁。"
+
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "手机或相机还会获得一个路径保持不变的文件夹：%s"

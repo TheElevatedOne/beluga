@@ -765,8 +765,77 @@ msgstr "Nama tidak boleh mengandung “/”."
 msgid "A name starting with a dot is hidden."
 msgstr "Nama yang diawali titik akan tersembunyi."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Beberapa nama baru sama, sudah ada, atau tidak valid."
+
 msgid "Some items could not be renamed."
 msgstr "Beberapa butir tidak dapat diganti namanya."
+
+msgid "Rename Items"
+msgstr "Ubah Nama Butir"
+
+msgid "Name:"
+msgstr "Nama:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] adalah nama lama, [E] ekstensi, # atau [C] angka, [D] tanggal diubah. Ekstensi dipertahankan."
+
+msgid "Start numbering at:"
+msgstr "Mulai penomoran dari:"
+
+msgid "Step:"
+msgstr "Langkah:"
+
+msgid "Digits:"
+msgstr "Digit:"
+
+msgid "Find:"
+msgstr "Cari:"
+
+msgid "Replace with:"
+msgstr "Ganti dengan:"
+
+msgid "Regular expression"
+msgstr "Ekspresi reguler"
+
+msgid "Ignore case"
+msgstr "Abaikan besar kecil huruf"
+
+msgid "Remove characters:"
+msgstr "Hapus karakter:"
+
+msgid "At position:"
+msgstr "Pada posisi:"
+
+msgid "Count from the end"
+msgstr "Hitung dari akhir"
+
+msgid "Insert text:"
+msgstr "Sisipkan teks:"
+
+msgid "Unchanged"
+msgstr "Takdiubah"
+
+msgid "lower case"
+msgstr "huruf kecil"
+
+msgid "UPPER CASE"
+msgstr "HURUF BESAR"
+
+msgid "Title Case"
+msgstr "Huruf Awal Besar"
+
+msgid "Case:"
+msgstr "Besar kecil huruf:"
+
+msgid "Name and extension"
+msgstr "Nama dan ekstensi"
+
+msgid "Apply to:"
+msgstr "Terapkan untuk:"
+
+msgid "_Rename"
+msgstr "_Ganti Nama"
 
 msgid "Rename Item"
 msgstr "Ubah Nama Item"
@@ -774,9 +843,6 @@ msgstr "Ubah Nama Item"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "Ganti nama “%s” menjadi:"
-
-msgid "_Rename"
-msgstr "_Ganti Nama"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -788,22 +854,6 @@ msgstr "Ubah tipe berkas?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "Mengganti nama “%s” menjadi “%s” akan mengubah ekstensinya."
-
-msgid "Rename Items"
-msgstr "Ubah Nama Butir"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Ganti nama %zu butir terpilih menjadi:"
-
-msgid "New name #"
-msgstr "Nama baru #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# diganti dengan angka menaik; gunakan ## untuk nol di depan. Ekstensi dipertahankan."
-
-msgid "Start numbering at:"
-msgstr "Mulai penomoran dari:"
 
 msgid "_Move Here"
 msgstr "_Pindahkan ke Sini"
@@ -885,9 +935,6 @@ msgstr "Berkas kunci:"
 
 msgid "Folder:"
 msgstr "Folder:"
-
-msgid "Name:"
-msgstr "Nama:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Ketik atau tempel alamat untuk mengisi kolom di atas."
@@ -1942,6 +1989,22 @@ msgstr "Panel Tempat:"
 
 msgid "Icon size:"
 msgstr "Ukuran ikon:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Kaitkan perangkat lepasan saat dicolokkan"
+
+msgid "Also connect phones and cameras"
+msgstr "Sambungkan juga ponsel dan kamera"
+
+msgid "Show the device in a new tab"
+msgstr "Tampilkan perangkat di tab baru"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Hanya selama Beluga berjalan. Perangkat terenkripsi tidak dibuka kuncinya."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "Ponsel atau kamera juga mendapat folder yang alurnya tetap sama: %s"
 
 msgid "Status & Location bars"
 msgstr "Bilah Status & Lokasi"

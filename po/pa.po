@@ -764,8 +764,77 @@ msgstr "ਨਾਂ ਵਿੱਚ “/” ਨਹੀਂ ਹੋ ਸਕਦਾ।"
 msgid "A name starting with a dot is hidden."
 msgstr "ਬਿੰਦੂ ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਨਾਂ ਲੁਕਿਆ ਹੁੰਦਾ ਹੈ।"
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "ਕੁਝ ਨਵੇਂ ਨਾਂ ਇੱਕੋ ਜਿਹੇ ਹਨ, ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹਨ ਜਾਂ ਠੀਕ ਨਹੀਂ ਹਨ।"
+
 msgid "Some items could not be renamed."
 msgstr "ਕੁਝ ਆਈਟਮਾਂ ਦਾ ਨਾਂ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+
+msgid "Rename Items"
+msgstr "ਆਈਟਮਾਂ ਦੇ ਨਾਂ ਬਦਲੋ"
+
+msgid "Name:"
+msgstr "ਨਾਂ(N):"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] ਪੁਰਾਣਾ ਨਾਂ ਹੈ, [E] ਐਕਸਟੈਂਸ਼ਨ, # ਜਾਂ [C] ਇੱਕ ਨੰਬਰ, [D] ਸੋਧ ਦੀ ਤਾਰੀਖ। ਐਕਸਟੈਂਸ਼ਨ ਰੱਖੇ ਜਾਂਦੇ ਹਨ।"
+
+msgid "Start numbering at:"
+msgstr "ਗਿਣਤੀ ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ:"
+
+msgid "Step:"
+msgstr "ਪੜਾਅ:"
+
+msgid "Digits:"
+msgstr "ਅੰਕ:"
+
+msgid "Find:"
+msgstr "ਲੱਭੋ:"
+
+msgid "Replace with:"
+msgstr "ਇਸ ਨਾਲ ਬਦਲੋ:"
+
+msgid "Regular expression"
+msgstr "ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ"
+
+msgid "Ignore case"
+msgstr "ਅੱਖਰਾਂ ਦੇ ਆਕਾਰ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰੋ"
+
+msgid "Remove characters:"
+msgstr "ਅੱਖਰ ਹਟਾਓ:"
+
+msgid "At position:"
+msgstr "ਸਥਿਤੀ ਉੱਤੇ:"
+
+msgid "Count from the end"
+msgstr "ਅੰਤ ਤੋਂ ਗਿਣੋ"
+
+msgid "Insert text:"
+msgstr "ਲਿਖਤ ਪਾਓ:"
+
+msgid "Unchanged"
+msgstr "ਨਾ-ਬਦਲੇ"
+
+msgid "lower case"
+msgstr "ਛੋਟੇ ਅੱਖਰ"
+
+msgid "UPPER CASE"
+msgstr "ਵੱਡੇ ਅੱਖਰ"
+
+msgid "Title Case"
+msgstr "ਹਰ ਸ਼ਬਦ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਵੱਡਾ"
+
+msgid "Case:"
+msgstr "ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ:"
+
+msgid "Name and extension"
+msgstr "ਨਾਂ ਅਤੇ ਐਕਸਟੈਂਸ਼ਨ"
+
+msgid "Apply to:"
+msgstr "ਲਾਗੂ ਕਰੋ:"
+
+msgid "_Rename"
+msgstr "ਨਾਂ ਬਦਲੋ (_R)"
 
 msgid "Rename Item"
 msgstr "ਆਈਟਮ ਦਾ ਨਾਂ ਬਦਲੋ"
@@ -773,9 +842,6 @@ msgstr "ਆਈਟਮ ਦਾ ਨਾਂ ਬਦਲੋ"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "“%s” ਦਾ ਨਵਾਂ ਨਾਂ:"
-
-msgid "_Rename"
-msgstr "ਨਾਂ ਬਦਲੋ (_R)"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -787,22 +853,6 @@ msgstr "ਫ਼ਾਈਲ ਦੀ ਕਿਸਮ ਬਦਲਣੀ ਹੈ?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "“%s” ਦਾ ਨਾਂ “%s” ਕਰਨ ਨਾਲ ਉਸਦੀ ਐਕਸਟੈਂਸ਼ਨ ਬਦਲ ਜਾਂਦੀ ਹੈ।"
-
-msgid "Rename Items"
-msgstr "ਆਈਟਮਾਂ ਦੇ ਨਾਂ ਬਦਲੋ"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "ਚੁਣੀਆਂ %zu ਆਈਟਮਾਂ ਦਾ ਨਵਾਂ ਨਾਂ:"
-
-msgid "New name #"
-msgstr "ਨਵਾਂ ਨਾਂ #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# ਵਧਦੇ ਅੰਕਾਂ ਨਾਲ ਬਦਲਿਆ ਜਾਂਦਾ ਹੈ; ਅੱਗੇ ਸਿਫ਼ਰਾਂ ਲਈ ## ਵਰਤੋ। ਐਕਸਟੈਂਸ਼ਨਾਂ ਬਰਕਰਾਰ ਰਹਿੰਦੀਆਂ ਹਨ।"
-
-msgid "Start numbering at:"
-msgstr "ਗਿਣਤੀ ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ:"
 
 msgid "_Move Here"
 msgstr "ਇੱਥੇ ਭੇਜੋ (_M)"
@@ -884,9 +934,6 @@ msgstr "ਕੁੰਜੀ ਫ਼ਾਈਲ:"
 
 msgid "Folder:"
 msgstr "ਫ਼ੋਲਡਰ:"
-
-msgid "Name:"
-msgstr "ਨਾਂ(N):"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "ਉੱਪਰਲੇ ਖੇਤਰ ਭਰਨ ਲਈ ਸਿਰਨਾਵਾਂ ਲਿਖੋ ਜਾਂ ਚਿਪਕਾਓ।"
@@ -1941,6 +1988,22 @@ msgstr "ਥਾਵਾਂ ਪੈਨਲ:"
 
 msgid "Icon size:"
 msgstr "ਆਈਕਾਨ ਸਾਈਜ਼:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "ਹਟਾਉਣਯੋਗ ਡਿਵਾਈਸਾਂ ਨੂੰ ਲਾਉਣ ਉੱਤੇ ਮਾਊਂਟ ਕਰੋ"
+
+msgid "Also connect phones and cameras"
+msgstr "ਫ਼ੋਨ ਅਤੇ ਕੈਮਰੇ ਵੀ ਕਨੈਕਟ ਕਰੋ"
+
+msgid "Show the device in a new tab"
+msgstr "ਡਿਵਾਈਸ ਨੂੰ ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਵੇਖਾਓ"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "ਸਿਰਫ਼ ਜਦੋਂ ਤੱਕ Beluga ਚੱਲ ਰਿਹਾ ਹੈ। ਇੰਕ੍ਰਿਪਟ ਕੀਤੇ ਡਿਵਾਈਸ ਅਣ-ਲਾਕ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ।"
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "ਫ਼ੋਨ ਜਾਂ ਕੈਮਰੇ ਨੂੰ ਇੱਕ ਅਜਿਹਾ ਫੋਲਡਰ ਵੀ ਮਿਲਦਾ ਹੈ, ਜਿਸ ਦਾ ਮਾਰਗ ਉਹੀ ਰਹਿੰਦਾ ਹੈ: %s"
 
 msgid "Status & Location bars"
 msgstr "ਸਥਿਤੀ ਅਤੇ ਟਿਕਾਣਾ ਬਾਰ"

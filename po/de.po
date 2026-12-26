@@ -772,8 +772,77 @@ msgstr "Der Name darf kein „/“ enthalten."
 msgid "A name starting with a dot is hidden."
 msgstr "Ein Name, der mit einem Punkt beginnt, ist versteckt."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Einige neue Namen sind gleich, existieren bereits oder sind ungültig."
+
 msgid "Some items could not be renamed."
 msgstr "Einige Elemente konnten nicht umbenannt werden."
+
+msgid "Rename Items"
+msgstr "Elemente umbenennen"
+
+msgid "Name:"
+msgstr "Name:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] ist der alte Name, [E] die Erweiterung, # oder [C] eine Zahl, [D] das Änderungsdatum. Erweiterungen bleiben erhalten."
+
+msgid "Start numbering at:"
+msgstr "Nummerierung beginnen bei:"
+
+msgid "Step:"
+msgstr "Schrittweite:"
+
+msgid "Digits:"
+msgstr "Stellen:"
+
+msgid "Find:"
+msgstr "Suchen:"
+
+msgid "Replace with:"
+msgstr "Ersetzen durch:"
+
+msgid "Regular expression"
+msgstr "Regulärer Ausdruck"
+
+msgid "Ignore case"
+msgstr "Groß-/Kleinschreibung ignorieren"
+
+msgid "Remove characters:"
+msgstr "Zeichen entfernen:"
+
+msgid "At position:"
+msgstr "An Position:"
+
+msgid "Count from the end"
+msgstr "Vom Ende zählen"
+
+msgid "Insert text:"
+msgstr "Text einfügen:"
+
+msgid "Unchanged"
+msgstr "Unverändert"
+
+msgid "lower case"
+msgstr "kleinbuchstaben"
+
+msgid "UPPER CASE"
+msgstr "GROSSBUCHSTABEN"
+
+msgid "Title Case"
+msgstr "Wortanfänge Groß"
+
+msgid "Case:"
+msgstr "Schreibweise:"
+
+msgid "Name and extension"
+msgstr "Name und Erweiterung"
+
+msgid "Apply to:"
+msgstr "Anwenden auf:"
+
+msgid "_Rename"
+msgstr "_Umbenennen"
 
 msgid "Rename Item"
 msgstr "Element umbenennen"
@@ -781,9 +850,6 @@ msgstr "Element umbenennen"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "„%s“ umbenennen in:"
-
-msgid "_Rename"
-msgstr "_Umbenennen"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -795,22 +861,6 @@ msgstr "Dateityp ändern?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "Das Umbenennen von „%s“ in „%s“ ändert die Dateierweiterung."
-
-msgid "Rename Items"
-msgstr "Elemente umbenennen"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Die %zu ausgewählten Elemente umbenennen in:"
-
-msgid "New name #"
-msgstr "Neuer Name #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# wird durch aufsteigende Zahlen ersetzt; ## für führende Nullen. Erweiterungen bleiben erhalten."
-
-msgid "Start numbering at:"
-msgstr "Nummerierung beginnen bei:"
 
 msgid "_Move Here"
 msgstr "Hierher _verschieben"
@@ -892,9 +942,6 @@ msgstr "Schlüsseldatei:"
 
 msgid "Folder:"
 msgstr "Ordner:"
-
-msgid "Name:"
-msgstr "Name:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Eine Adresse eingeben oder einfügen, um die Felder darüber auszufüllen."
@@ -1949,6 +1996,22 @@ msgstr "Orte-Leiste:"
 
 msgid "Icon size:"
 msgstr "Symbolgröße:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Wechselmedien beim Anschließen einhängen"
+
+msgid "Also connect phones and cameras"
+msgstr "Auch Telefone und Kameras verbinden"
+
+msgid "Show the device in a new tab"
+msgstr "Gerät in einem neuen Unterfenster anzeigen"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Nur solange Beluga läuft. Verschlüsselte Geräte werden nicht entsperrt."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "Ein Telefon oder eine Kamera erhält außerdem einen Ordner, dessen Pfad gleich bleibt: %s"
 
 msgid "Status & Location bars"
 msgstr "Status- und Adressleiste"

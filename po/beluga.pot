@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: beluga\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 08:11+0100\n"
+"POT-Creation-Date: 2026-12-26 17:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -55,25 +55,25 @@ msgstr ""
 msgid "No terminal emulator was found."
 msgstr ""
 
-#: src/core/devices.cpp:297 src/core/devices.cpp:397
+#: src/core/devices.cpp:514 src/core/devices.cpp:618
 msgid "Root"
 msgstr ""
 
-#: src/core/devices.cpp:298
+#: src/core/devices.cpp:515
 #, c-format
 msgid "%s Volume"
 msgstr ""
 
-#: src/core/devices.cpp:455 src/core/devices.cpp:504 src/core/devices.cpp:514
-#: src/core/devices.cpp:579 src/core/devices.cpp:637
+#: src/core/devices.cpp:677 src/core/devices.cpp:726 src/core/devices.cpp:736
+#: src/core/devices.cpp:801 src/core/devices.cpp:859
 msgid "The device is gone."
 msgstr ""
 
-#: src/core/devices.cpp:544 src/core/devices.cpp:549
+#: src/core/devices.cpp:766 src/core/devices.cpp:771
 msgid "This device cannot be mounted."
 msgstr ""
 
-#: src/core/devices.cpp:592
+#: src/core/devices.cpp:814
 msgid "This device cannot be unmounted."
 msgstr ""
 
@@ -207,8 +207,8 @@ msgstr ""
 msgid "%lld kbit/s"
 msgstr ""
 
-#: src/core/mediainfo.cpp:107 src/gui/infopanel.cpp:258
-#: src/gui/properties.cpp:188 src/gui/selftest.cpp:142
+#: src/core/mediainfo.cpp:107 src/gui/infopanel.cpp:285
+#: src/gui/properties.cpp:188 src/gui/selftest.cpp:143
 msgid "Duration:"
 msgstr ""
 
@@ -268,7 +268,7 @@ msgstr[1] ""
 msgid ", %d bit"
 msgstr ""
 
-#: src/core/mediainfo.cpp:152 src/gui/selftest.cpp:141
+#: src/core/mediainfo.cpp:152 src/gui/selftest.cpp:142
 msgid "Audio:"
 msgstr ""
 
@@ -301,7 +301,7 @@ msgstr ""
 msgid "Secure WebDAV"
 msgstr ""
 
-#: src/core/places.cpp:25 src/gui/mainwindow.cpp:614
+#: src/core/places.cpp:25 src/gui/mainwindow.cpp:605
 msgid "Places"
 msgstr ""
 
@@ -317,11 +317,11 @@ msgstr ""
 msgid "Search For"
 msgstr ""
 
-#: src/core/places.cpp:29
+#: src/core/places.cpp:29 src/gui/preferences.cpp:923
 msgid "Devices"
 msgstr ""
 
-#: src/core/places.cpp:76 src/gui/app.cpp:79 src/gui/preferences.cpp:835
+#: src/core/places.cpp:76 src/gui/app.cpp:80 src/gui/preferences.cpp:837
 #: src/gui/toolbar.cpp:57 src/gui/vimmode.cpp:72
 msgid "Home"
 msgstr ""
@@ -348,13 +348,13 @@ msgid "Pictures"
 msgstr ""
 
 #: src/core/places.cpp:83 src/core/places.cpp:97 src/core/search.cpp:67
-#: src/gui/preferences.cpp:864 src/gui/searchbar.cpp:108
+#: src/gui/preferences.cpp:866 src/gui/searchbar.cpp:108
 msgid "Videos"
 msgstr ""
 
-#: src/core/places.cpp:89 src/gui/infopanel.cpp:74 src/gui/infopanel.cpp:167
-#: src/gui/locationbar.cpp:210 src/gui/preferences.cpp:1077
-#: src/gui/preferences.cpp:1121 src/gui/viewcontainer.cpp:523
+#: src/core/places.cpp:89 src/gui/infopanel.cpp:74 src/gui/infopanel.cpp:179
+#: src/gui/locationbar.cpp:214 src/gui/preferences.cpp:1088
+#: src/gui/preferences.cpp:1132 src/gui/viewcontainer.cpp:526
 msgid "Trash"
 msgstr ""
 
@@ -362,13 +362,13 @@ msgstr ""
 msgid "Network"
 msgstr ""
 
-#: src/core/places.cpp:93 src/gui/infopanel.cpp:75 src/gui/infopanel.cpp:167
-#: src/gui/locationbar.cpp:211 src/gui/viewcontainer.cpp:524
+#: src/core/places.cpp:93 src/gui/infopanel.cpp:75 src/gui/infopanel.cpp:179
+#: src/gui/locationbar.cpp:215 src/gui/viewcontainer.cpp:527
 msgid "Recent Files"
 msgstr ""
 
-#: src/core/places.cpp:95 src/core/search.cpp:65 src/gui/dialogs.cpp:1147
-#: src/gui/preferences.cpp:864 src/gui/searchbar.cpp:108
+#: src/core/places.cpp:95 src/core/search.cpp:65 src/gui/dialogs.cpp:1352
+#: src/gui/preferences.cpp:866 src/gui/searchbar.cpp:108
 msgid "Images"
 msgstr ""
 
@@ -376,7 +376,7 @@ msgstr ""
 msgid "Audio"
 msgstr ""
 
-#: src/core/search.cpp:63 src/gui/mainwindow.cpp:615 src/gui/searchbar.cpp:108
+#: src/core/search.cpp:63 src/gui/mainwindow.cpp:606 src/gui/searchbar.cpp:108
 #: src/gui/view.cpp:379
 msgid "Folders"
 msgstr ""
@@ -400,73 +400,73 @@ msgid ""
 "Terminal."
 msgstr ""
 
-#: src/core/trash.cpp:214
+#: src/core/trash.cpp:267
 msgid "This file system has no trash."
 msgstr ""
 
-#: src/core/trash.cpp:235
+#: src/core/trash.cpp:288
 msgid "Could not create the trash information file."
 msgstr ""
 
-#: src/core/trash.cpp:284
+#: src/core/trash.cpp:337
 #, c-format
 msgid "“%s” already exists."
 msgstr ""
 
-#: src/core/trash.cpp:397
+#: src/core/trash.cpp:450
 #, c-format
 msgid "The trash is larger than its limit of %s. Consider emptying it."
 msgstr ""
 
-#: src/core/undo.cpp:41 src/gui/app.cpp:43 src/gui/contextmenu.cpp:206
+#: src/core/undo.cpp:43 src/gui/app.cpp:44 src/gui/contextmenu.cpp:206
 #: src/gui/contextmenu.cpp:242 src/gui/toolbar.cpp:81 src/gui/vimmode.cpp:40
 msgid "Copy"
 msgstr ""
 
-#: src/core/undo.cpp:42
+#: src/core/undo.cpp:44
 msgid "Move"
 msgstr ""
 
-#: src/core/undo.cpp:43
+#: src/core/undo.cpp:45
 msgid "Link"
 msgstr ""
 
-#: src/core/undo.cpp:44 src/gui/app.cpp:35 src/gui/dialogs.cpp:254
+#: src/core/undo.cpp:46 src/gui/app.cpp:36 src/gui/dialogs.cpp:496
 #: src/gui/view.cpp:992
 msgid "Rename"
 msgstr ""
 
-#: src/core/undo.cpp:45 src/gui/app.cpp:36 src/gui/contextmenu.cpp:248
-#: src/gui/mainwindow_actions.cpp:766 src/gui/toolbar.cpp:83
+#: src/core/undo.cpp:47 src/gui/app.cpp:37 src/gui/contextmenu.cpp:248
+#: src/gui/mainwindow_actions.cpp:779 src/gui/toolbar.cpp:83
 #: src/gui/vimmode.cpp:43
 msgid "Move to Trash"
 msgstr ""
 
-#: src/core/undo.cpp:46 src/gui/app.cpp:34 src/gui/filechooser.cpp:453
+#: src/core/undo.cpp:48 src/gui/app.cpp:35 src/gui/filechooser.cpp:436
 #: src/gui/toolbar.cpp:76 src/gui/vimmode.cpp:50
 msgid "Create Folder"
 msgstr ""
 
-#: src/core/undo.cpp:47 src/gui/vimmode.cpp:51
+#: src/core/undo.cpp:49 src/gui/vimmode.cpp:51
 msgid "Create File"
 msgstr ""
 
-#: src/core/undo.cpp:54 src/gui/app.cpp:40 src/gui/toolbar.cpp:78
+#: src/core/undo.cpp:56 src/gui/app.cpp:41 src/gui/toolbar.cpp:78
 #: src/gui/vimmode.cpp:52
 msgid "Undo"
 msgstr ""
 
-#: src/core/undo.cpp:54
+#: src/core/undo.cpp:56
 #, c-format
 msgid "Undo: %s"
 msgstr ""
 
-#: src/core/undo.cpp:59 src/gui/app.cpp:41 src/gui/toolbar.cpp:79
+#: src/core/undo.cpp:61 src/gui/app.cpp:42 src/gui/toolbar.cpp:79
 #: src/gui/vimmode.cpp:53
 msgid "Redo"
 msgstr ""
 
-#: src/core/undo.cpp:59
+#: src/core/undo.cpp:61
 #, c-format
 msgid "Redo: %s"
 msgstr ""
@@ -526,17 +526,18 @@ msgstr ""
 msgid "%ld h %ld min"
 msgstr ""
 
-#: src/core/util.cpp:317
+#: src/core/util.cpp:330
 #, c-format
 msgid "%s copy"
 msgstr ""
 
-#: src/core/util.cpp:319
+#: src/core/util.cpp:332
 #, c-format
 msgid "%s copy %d"
 msgstr ""
 
-#: src/core/viewprops.cpp:16 src/gui/diskusagewindow.cpp:462
+#: src/core/viewprops.cpp:16 src/gui/dialogs.cpp:398
+#: src/gui/diskusagewindow.cpp:462 src/gui/preferences.cpp:930
 msgid "Name"
 msgstr ""
 
@@ -544,9 +545,9 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: src/core/viewprops.cpp:18 src/gui/app.cpp:94 src/gui/contextmenu.cpp:199
+#: src/core/viewprops.cpp:18 src/gui/app.cpp:95 src/gui/contextmenu.cpp:199
 #: src/gui/contextmenu.cpp:257 src/gui/diskusagewindow.cpp:346
-#: src/gui/mainwindow.cpp:617 src/gui/toolbar.cpp:66
+#: src/gui/mainwindow.cpp:608 src/gui/toolbar.cpp:66
 msgid "Disk Usage"
 msgstr ""
 
@@ -566,7 +567,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: src/core/viewprops.cpp:23
+#: src/core/viewprops.cpp:23 src/gui/dialogs.cpp:398
 msgid "Extension"
 msgstr ""
 
@@ -626,12 +627,12 @@ msgid ""
 "Beluga asks for the administrator password next."
 msgstr ""
 
-#: src/gui/admin.cpp:240 src/gui/dialogs.cpp:254 src/gui/dialogs.cpp:1022
-#: src/gui/filechooser.cpp:258 src/gui/jobs.cpp:91 src/gui/mainwindow.cpp:192
-#: src/gui/mainwindow.cpp:1107 src/gui/mainwindow_actions.cpp:186
-#: src/gui/mainwindow_actions.cpp:403 src/gui/mainwindow_actions.cpp:764
-#: src/gui/mainwindow_actions.cpp:766 src/gui/openwith.cpp:137
-#: src/gui/placespanel.cpp:567 src/gui/preferences.cpp:1116
+#: src/gui/admin.cpp:240 src/gui/dialogs.cpp:496 src/gui/dialogs.cpp:1227
+#: src/gui/filechooser.cpp:244 src/gui/jobs.cpp:91 src/gui/mainwindow.cpp:192
+#: src/gui/mainwindow.cpp:1098 src/gui/mainwindow_actions.cpp:189
+#: src/gui/mainwindow_actions.cpp:416 src/gui/mainwindow_actions.cpp:777
+#: src/gui/mainwindow_actions.cpp:779 src/gui/openwith.cpp:137
+#: src/gui/placespanel.cpp:623 src/gui/preferences.cpp:1127
 #: src/gui/view.cpp:992
 msgid "Cancel"
 msgstr ""
@@ -640,276 +641,276 @@ msgstr ""
 msgid "I Understand and Accept These Risks"
 msgstr ""
 
-#: src/gui/app.cpp:29 src/gui/toolbar.cpp:75
+#: src/gui/app.cpp:30 src/gui/toolbar.cpp:75
 msgid "New Window"
 msgstr ""
 
-#: src/gui/app.cpp:30 src/gui/mainwindow.cpp:92 src/gui/preferences.cpp:834
-#: src/gui/preferences.cpp:965 src/gui/tabpage.cpp:63 src/gui/toolbar.cpp:74
+#: src/gui/app.cpp:31 src/gui/mainwindow.cpp:92 src/gui/preferences.cpp:836
+#: src/gui/preferences.cpp:976 src/gui/tabpage.cpp:63 src/gui/toolbar.cpp:74
 #: src/gui/vimmode.cpp:59
 msgid "New Tab"
 msgstr ""
 
-#: src/gui/app.cpp:31 src/gui/tabpage.cpp:39 src/gui/tabpage.cpp:68
+#: src/gui/app.cpp:32 src/gui/tabpage.cpp:39 src/gui/tabpage.cpp:68
 #: src/gui/vimmode.cpp:60
 msgid "Close Tab"
 msgstr ""
 
-#: src/gui/app.cpp:32 src/gui/mainwindow.cpp:544
+#: src/gui/app.cpp:33 src/gui/mainwindow.cpp:535
 msgid "Undo Close Tab"
 msgstr ""
 
-#: src/gui/app.cpp:33
+#: src/gui/app.cpp:34
 msgid "Quit"
 msgstr ""
 
-#: src/gui/app.cpp:37 src/gui/contextmenu.cpp:207 src/gui/contextmenu.cpp:249
-#: src/gui/mainwindow_actions.cpp:764 src/gui/toolbar.cpp:84
+#: src/gui/app.cpp:38 src/gui/contextmenu.cpp:207 src/gui/contextmenu.cpp:249
+#: src/gui/mainwindow_actions.cpp:777 src/gui/toolbar.cpp:84
 #: src/gui/vimmode.cpp:44
 msgid "Delete"
 msgstr ""
 
-#: src/gui/app.cpp:38 src/gui/contextmenu.cpp:247 src/gui/preferences.cpp:1061
+#: src/gui/app.cpp:39 src/gui/contextmenu.cpp:247 src/gui/preferences.cpp:1072
 msgid "Duplicate Here"
 msgstr ""
 
-#: src/gui/app.cpp:39 src/gui/contextmenu.cpp:200 src/gui/contextmenu.cpp:208
-#: src/gui/contextmenu.cpp:260 src/gui/placespanel.cpp:468
+#: src/gui/app.cpp:40 src/gui/contextmenu.cpp:200 src/gui/contextmenu.cpp:208
+#: src/gui/contextmenu.cpp:260 src/gui/placespanel.cpp:524
 #: src/gui/properties.cpp:526 src/gui/toolbar.cpp:85 src/gui/vimmode.cpp:66
 msgid "Properties"
 msgstr ""
 
-#: src/gui/app.cpp:42 src/gui/contextmenu.cpp:241 src/gui/toolbar.cpp:80
+#: src/gui/app.cpp:43 src/gui/contextmenu.cpp:241 src/gui/toolbar.cpp:80
 #: src/gui/vimmode.cpp:42
 msgid "Cut"
 msgstr ""
 
-#: src/gui/app.cpp:44 src/gui/contextmenu.cpp:182 src/gui/contextmenu.cpp:216
-#: src/gui/contextmenu.cpp:243 src/gui/mainwindow.cpp:571
-#: src/gui/preferences.cpp:1060
+#: src/gui/app.cpp:45 src/gui/contextmenu.cpp:182 src/gui/contextmenu.cpp:216
+#: src/gui/contextmenu.cpp:243 src/gui/mainwindow.cpp:562
+#: src/gui/preferences.cpp:1071
 msgid "Copy Location"
 msgstr ""
 
-#: src/gui/app.cpp:45 src/gui/contextmenu.cpp:178 src/gui/toolbar.cpp:82
+#: src/gui/app.cpp:46 src/gui/contextmenu.cpp:178 src/gui/toolbar.cpp:82
 #: src/gui/vimmode.cpp:45
 msgid "Paste"
 msgstr ""
 
-#: src/gui/app.cpp:46 src/gui/toolbar.cpp:69 src/gui/vimmode.cpp:54
+#: src/gui/app.cpp:47 src/gui/toolbar.cpp:69 src/gui/vimmode.cpp:54
 msgid "Filter"
 msgstr ""
 
-#: src/gui/app.cpp:47 src/gui/toolbar.cpp:68 src/gui/vimmode.cpp:55
+#: src/gui/app.cpp:48 src/gui/toolbar.cpp:68 src/gui/vimmode.cpp:55
 msgid "Search"
 msgstr ""
 
-#: src/gui/app.cpp:48 src/gui/mainwindow.cpp:577 src/gui/mainwindow.cpp:662
+#: src/gui/app.cpp:49 src/gui/mainwindow.cpp:568 src/gui/mainwindow.cpp:653
 msgid "Select Files and Folders"
 msgstr ""
 
-#: src/gui/app.cpp:49 src/gui/preferences.cpp:965
+#: src/gui/app.cpp:50 src/gui/preferences.cpp:976
 msgid "Select All"
 msgstr ""
 
-#: src/gui/app.cpp:50 src/gui/mainwindow.cpp:581
+#: src/gui/app.cpp:51 src/gui/mainwindow.cpp:572
 msgid "Invert Selection"
 msgstr ""
 
-#: src/gui/app.cpp:51 src/gui/contextmenu.cpp:252 src/gui/mainwindow.cpp:578
-#: src/gui/preferences.cpp:1063
+#: src/gui/app.cpp:52 src/gui/contextmenu.cpp:252 src/gui/mainwindow.cpp:569
+#: src/gui/preferences.cpp:1074
 msgid "Copy to Other View"
 msgstr ""
 
-#: src/gui/app.cpp:52 src/gui/contextmenu.cpp:253 src/gui/mainwindow.cpp:579
-#: src/gui/preferences.cpp:1064
+#: src/gui/app.cpp:53 src/gui/contextmenu.cpp:253 src/gui/mainwindow.cpp:570
+#: src/gui/preferences.cpp:1075
 msgid "Move to Other View"
 msgstr ""
 
-#: src/gui/app.cpp:53 src/gui/toolbar.cpp:60
+#: src/gui/app.cpp:54 src/gui/toolbar.cpp:60
 msgid "Icons View"
 msgstr ""
 
-#: src/gui/app.cpp:54 src/gui/toolbar.cpp:61
+#: src/gui/app.cpp:55 src/gui/toolbar.cpp:61
 msgid "Compact View"
 msgstr ""
 
-#: src/gui/app.cpp:55 src/gui/toolbar.cpp:62
+#: src/gui/app.cpp:56 src/gui/toolbar.cpp:62
 msgid "Details View"
 msgstr ""
 
-#: src/gui/app.cpp:56 src/gui/toolbar.cpp:63
+#: src/gui/app.cpp:57 src/gui/toolbar.cpp:63
 msgid "Columns View"
 msgstr ""
 
-#: src/gui/app.cpp:57
+#: src/gui/app.cpp:58
 msgid "Zoom In"
 msgstr ""
 
-#: src/gui/app.cpp:58
+#: src/gui/app.cpp:59
 msgid "Zoom Out"
 msgstr ""
 
-#: src/gui/app.cpp:59
+#: src/gui/app.cpp:60
 msgid "Reset Zoom"
 msgstr ""
 
-#: src/gui/app.cpp:60 src/gui/contextmenu.cpp:195 src/gui/filechooser.cpp:451
-#: src/gui/mainwindow.cpp:599 src/gui/mainwindow.cpp:663
-#: src/gui/mainwindow.cpp:690 src/gui/preferences.cpp:965
+#: src/gui/app.cpp:61 src/gui/contextmenu.cpp:195 src/gui/filechooser.cpp:434
+#: src/gui/mainwindow.cpp:590 src/gui/mainwindow.cpp:654
+#: src/gui/mainwindow.cpp:681 src/gui/preferences.cpp:976
 #: src/gui/toolbar.cpp:70 src/gui/vimmode.cpp:64
 msgid "Show Hidden Files"
 msgstr ""
 
-#: src/gui/app.cpp:61 src/gui/mainwindow.cpp:600
+#: src/gui/app.cpp:62 src/gui/mainwindow.cpp:591
 msgid "Act as Administrator"
 msgstr ""
 
-#: src/gui/app.cpp:62 src/gui/mainwindow.cpp:606 src/gui/toolbar.cpp:67
+#: src/gui/app.cpp:63 src/gui/mainwindow.cpp:597 src/gui/toolbar.cpp:67
 #: src/gui/vimmode.cpp:62
 msgid "Split View"
 msgstr ""
 
-#: src/gui/app.cpp:63 src/gui/mainwindow.cpp:609 src/gui/vimmode.cpp:63
+#: src/gui/app.cpp:64 src/gui/mainwindow.cpp:600 src/gui/vimmode.cpp:63
 msgid "Focus Other View"
 msgstr ""
 
-#: src/gui/app.cpp:64 src/gui/mainwindow.cpp:607
+#: src/gui/app.cpp:65 src/gui/mainwindow.cpp:598
 msgid "Pop out Split View"
 msgstr ""
 
-#: src/gui/app.cpp:65 src/gui/mainwindow.cpp:608
+#: src/gui/app.cpp:66 src/gui/mainwindow.cpp:599
 msgid "Split View to Tabs"
 msgstr ""
 
-#: src/gui/app.cpp:66 src/gui/toolbar.cpp:58 src/gui/vimmode.cpp:65
+#: src/gui/app.cpp:67 src/gui/toolbar.cpp:58 src/gui/vimmode.cpp:65
 msgid "Reload"
 msgstr ""
 
-#: src/gui/app.cpp:67 src/gui/mainwindow.cpp:620
+#: src/gui/app.cpp:68 src/gui/mainwindow.cpp:611
 msgid "Editable Location"
 msgstr ""
 
-#: src/gui/app.cpp:68 src/gui/mainwindow.cpp:621
+#: src/gui/app.cpp:69 src/gui/mainwindow.cpp:612
 msgid "Replace Location"
 msgstr ""
 
-#: src/gui/app.cpp:69 src/gui/toolbar.cpp:72 src/gui/vimmode.cpp:70
+#: src/gui/app.cpp:70 src/gui/toolbar.cpp:72 src/gui/vimmode.cpp:70
 msgid "Places Panel"
 msgstr ""
 
-#: src/gui/app.cpp:70
+#: src/gui/app.cpp:71
 msgid "Folders Panel"
 msgstr ""
 
-#: src/gui/app.cpp:71 src/gui/toolbar.cpp:73 src/gui/vimmode.cpp:69
+#: src/gui/app.cpp:72 src/gui/toolbar.cpp:73 src/gui/vimmode.cpp:69
 msgid "Information Panel"
 msgstr ""
 
-#: src/gui/app.cpp:72 src/gui/vimmode.cpp:68
+#: src/gui/app.cpp:73 src/gui/vimmode.cpp:68
 msgid "Disk Usage Panel"
 msgstr ""
 
-#: src/gui/app.cpp:73 src/gui/mainwindow.cpp:618
+#: src/gui/app.cpp:74 src/gui/mainwindow.cpp:609
 msgid "Focus Places Panel"
 msgstr ""
 
-#: src/gui/app.cpp:74
+#: src/gui/app.cpp:75
 msgid "Show Menubar"
 msgstr ""
 
-#: src/gui/app.cpp:75
+#: src/gui/app.cpp:76
 msgid "Show Statusbar"
 msgstr ""
 
-#: src/gui/app.cpp:76 src/gui/filechooser.cpp:421 src/gui/toolbar.cpp:54
+#: src/gui/app.cpp:77 src/gui/filechooser.cpp:404 src/gui/toolbar.cpp:54
 #: src/gui/vimmode.cpp:34
 msgid "Back"
 msgstr ""
 
-#: src/gui/app.cpp:77 src/gui/filechooser.cpp:422 src/gui/toolbar.cpp:55
+#: src/gui/app.cpp:78 src/gui/filechooser.cpp:405 src/gui/toolbar.cpp:55
 #: src/gui/vimmode.cpp:35
 msgid "Forward"
 msgstr ""
 
-#: src/gui/app.cpp:78 src/gui/filechooser.cpp:423 src/gui/toolbar.cpp:56
+#: src/gui/app.cpp:79 src/gui/filechooser.cpp:406 src/gui/toolbar.cpp:56
 msgid "Up"
 msgstr ""
 
-#: src/gui/app.cpp:80
+#: src/gui/app.cpp:81
 msgid "Go to Tab 1"
 msgstr ""
 
-#: src/gui/app.cpp:81
+#: src/gui/app.cpp:82
 msgid "Go to Tab 2"
 msgstr ""
 
-#: src/gui/app.cpp:82
+#: src/gui/app.cpp:83
 msgid "Go to Tab 3"
 msgstr ""
 
-#: src/gui/app.cpp:83
+#: src/gui/app.cpp:84
 msgid "Go to Tab 4"
 msgstr ""
 
-#: src/gui/app.cpp:84
+#: src/gui/app.cpp:85
 msgid "Go to Tab 5"
 msgstr ""
 
-#: src/gui/app.cpp:85
+#: src/gui/app.cpp:86
 msgid "Go to Tab 6"
 msgstr ""
 
-#: src/gui/app.cpp:86
+#: src/gui/app.cpp:87
 msgid "Go to Tab 7"
 msgstr ""
 
-#: src/gui/app.cpp:87
+#: src/gui/app.cpp:88
 msgid "Go to Tab 8"
 msgstr ""
 
-#: src/gui/app.cpp:88
+#: src/gui/app.cpp:89
 msgid "Go to Tab 9"
 msgstr ""
 
-#: src/gui/app.cpp:89
+#: src/gui/app.cpp:90
 msgid "Go to Last Tab"
 msgstr ""
 
-#: src/gui/app.cpp:90 src/gui/vimmode.cpp:57
+#: src/gui/app.cpp:91 src/gui/vimmode.cpp:57
 msgid "Next Tab"
 msgstr ""
 
-#: src/gui/app.cpp:91 src/gui/vimmode.cpp:58
+#: src/gui/app.cpp:92 src/gui/vimmode.cpp:58
 msgid "Previous Tab"
 msgstr ""
 
-#: src/gui/app.cpp:92 src/gui/toolbar.cpp:77 src/gui/vimmode.cpp:67
+#: src/gui/app.cpp:93 src/gui/toolbar.cpp:77 src/gui/vimmode.cpp:67
 msgid "Open Terminal"
 msgstr ""
 
-#: src/gui/app.cpp:93 src/gui/contextmenu.cpp:181 src/gui/contextmenu.cpp:256
-#: src/gui/preferences.cpp:1062
+#: src/gui/app.cpp:94 src/gui/contextmenu.cpp:181 src/gui/contextmenu.cpp:256
+#: src/gui/preferences.cpp:1073
 msgid "Open Terminal Here"
 msgstr ""
 
-#: src/gui/app.cpp:95 src/gui/selftest.cpp:698 src/gui/toolbar.cpp:215
+#: src/gui/app.cpp:96 src/gui/selftest.cpp:810 src/gui/toolbar.cpp:211
 msgid "Configure Toolbars"
 msgstr ""
 
-#: src/gui/app.cpp:96 src/gui/preferences.cpp:703 src/gui/toolbar.cpp:86
+#: src/gui/app.cpp:97 src/gui/preferences.cpp:705 src/gui/toolbar.cpp:86
 #: src/gui/vimmode.cpp:73
 msgid "Configure Beluga"
 msgstr ""
 
-#: src/gui/app.cpp:120
+#: src/gui/app.cpp:121
 msgid "Undo failed."
 msgstr ""
 
-#: src/gui/contextmenu.cpp:57 src/gui/mainwindow.cpp:547
+#: src/gui/contextmenu.cpp:57 src/gui/mainwindow.cpp:538
 msgid "Folder…"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:58 src/gui/mainwindow.cpp:548
+#: src/gui/contextmenu.cpp:58 src/gui/mainwindow.cpp:539
 msgid "Text File…"
 msgstr ""
 
@@ -917,7 +918,7 @@ msgstr ""
 msgid "Empty File…"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:60 src/gui/mainwindow.cpp:549
+#: src/gui/contextmenu.cpp:60 src/gui/mainwindow.cpp:540
 msgid "Link to File or Folder…"
 msgstr ""
 
@@ -930,15 +931,15 @@ msgstr ""
 msgid "Other View (%s)"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:102 src/gui/dialogs.cpp:738
+#: src/gui/contextmenu.cpp:102 src/gui/dialogs.cpp:943
 msgid "Browse…"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:103 src/gui/mainwindow_actions.cpp:873
+#: src/gui/contextmenu.cpp:103 src/gui/mainwindow_actions.cpp:892
 msgid "Move To"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:103 src/gui/mainwindow_actions.cpp:873
+#: src/gui/contextmenu.cpp:103 src/gui/mainwindow_actions.cpp:892
 msgid "Copy To"
 msgstr ""
 
@@ -965,9 +966,9 @@ msgstr ""
 msgid "Open With"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:171 src/gui/mainwindow.cpp:557
-#: src/gui/mainwindow_actions.cpp:186 src/gui/placespanel.cpp:451
-#: src/gui/placespanel.cpp:567 src/gui/preferences.cpp:1116
+#: src/gui/contextmenu.cpp:171 src/gui/mainwindow.cpp:548
+#: src/gui/mainwindow_actions.cpp:189 src/gui/placespanel.cpp:507
+#: src/gui/placespanel.cpp:623 src/gui/preferences.cpp:1127
 msgid "Empty Trash"
 msgstr ""
 
@@ -976,23 +977,23 @@ msgid "Add Network Location…"
 msgstr ""
 
 #: src/gui/contextmenu.cpp:180 src/gui/contextmenu.cpp:255
-#: src/gui/mainwindow.cpp:550 src/gui/preferences.cpp:1054
+#: src/gui/mainwindow.cpp:541 src/gui/preferences.cpp:1065
 msgid "Add to Places"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:187 src/gui/mainwindow.cpp:590
-#: src/gui/mainwindow.cpp:683 src/gui/preferences.cpp:1055
+#: src/gui/contextmenu.cpp:187 src/gui/mainwindow.cpp:581
+#: src/gui/mainwindow.cpp:674 src/gui/preferences.cpp:1066
 #: src/gui/toolbar.cpp:64
 msgid "Sort By"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:192 src/gui/mainwindow.cpp:593
-#: src/gui/preferences.cpp:1056 src/gui/toolbar.cpp:59
+#: src/gui/contextmenu.cpp:192 src/gui/mainwindow.cpp:584
+#: src/gui/preferences.cpp:1067 src/gui/toolbar.cpp:59
 msgid "View Mode"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:196 src/gui/mainwindow.cpp:602
-#: src/gui/mainwindow.cpp:696
+#: src/gui/contextmenu.cpp:196 src/gui/mainwindow.cpp:593
+#: src/gui/mainwindow.cpp:687
 msgid "Remember View for This Folder"
 msgstr ""
 
@@ -1001,7 +1002,7 @@ msgid "Restore"
 msgstr ""
 
 #: src/gui/contextmenu.cpp:213 src/gui/contextmenu.cpp:228
-#: src/gui/placespanel.cpp:448 src/gui/preferences.cpp:1057
+#: src/gui/placespanel.cpp:504 src/gui/preferences.cpp:1068
 msgid "Open in New Tab"
 msgstr ""
 
@@ -1010,7 +1011,7 @@ msgid "Open in New Tabs"
 msgstr ""
 
 #: src/gui/contextmenu.cpp:214 src/gui/contextmenu.cpp:229
-#: src/gui/placespanel.cpp:449 src/gui/preferences.cpp:1058
+#: src/gui/placespanel.cpp:505 src/gui/preferences.cpp:1069
 msgid "Open in New Window"
 msgstr ""
 
@@ -1018,11 +1019,11 @@ msgstr ""
 msgid "Rename…"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:219 src/gui/placespanel.cpp:463
+#: src/gui/contextmenu.cpp:219 src/gui/placespanel.cpp:519
 msgid "Remove"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:230 src/gui/preferences.cpp:1059
+#: src/gui/contextmenu.cpp:230 src/gui/preferences.cpp:1070
 msgid "Open in Split View"
 msgstr ""
 
@@ -1038,391 +1039,455 @@ msgstr ""
 msgid "Paste into Folder"
 msgstr ""
 
-#: src/gui/contextmenu.cpp:258 src/gui/mainwindow.cpp:559
+#: src/gui/contextmenu.cpp:258 src/gui/mainwindow.cpp:550
 msgid "Show Target"
 msgstr ""
 
-#: src/gui/dialogs.cpp:49 src/gui/mainwindow_actions.cpp:643
+#: src/gui/dialogs.cpp:53 src/gui/mainwindow_actions.cpp:656
 #: src/gui/searchbar.cpp:13
 msgid "Close"
 msgstr ""
 
-#: src/gui/dialogs.cpp:131 src/gui/dialogs.cpp:162 src/gui/dialogs.cpp:279
-#: src/gui/dialogs.cpp:535 src/gui/dialogs.cpp:763 src/gui/dialogs.cpp:884
-#: src/gui/dialogs.cpp:997 src/gui/dialogs.cpp:1130 src/gui/filechooser.cpp:524
-#: src/gui/openwith.cpp:248 src/gui/placespanel.cpp:339
-#: src/gui/preferences.cpp:375 src/gui/preferences.cpp:753
-#: src/gui/properties.cpp:556 src/gui/selftest.cpp:1256
-#: src/gui/selftest.cpp:1270 src/gui/toolbar.cpp:261
+#: src/gui/dialogs.cpp:135 src/gui/dialogs.cpp:166 src/gui/dialogs.cpp:426
+#: src/gui/dialogs.cpp:740 src/gui/dialogs.cpp:968 src/gui/dialogs.cpp:1089
+#: src/gui/dialogs.cpp:1202 src/gui/dialogs.cpp:1335
+#: src/gui/filechooser.cpp:507 src/gui/openwith.cpp:248
+#: src/gui/placespanel.cpp:395 src/gui/preferences.cpp:377
+#: src/gui/preferences.cpp:755 src/gui/properties.cpp:556
+#: src/gui/selftest.cpp:1379 src/gui/selftest.cpp:1393 src/gui/toolbar.cpp:257
 msgid "_Cancel"
 msgstr ""
 
-#: src/gui/dialogs.cpp:132 src/gui/placespanel.cpp:398
-#: src/gui/placespanel.cpp:454 src/gui/selftest_devices.cpp:517
+#: src/gui/dialogs.cpp:136 src/gui/placespanel.cpp:454
+#: src/gui/placespanel.cpp:510 src/gui/selftest_devices.cpp:517
 msgid "Unlock"
 msgstr ""
 
-#: src/gui/dialogs.cpp:179
+#: src/gui/dialogs.cpp:183
 msgid "The name cannot contain “/”."
 msgstr ""
 
-#: src/gui/dialogs.cpp:182
+#: src/gui/dialogs.cpp:186
 msgid "A name starting with a dot is hidden."
 msgstr ""
 
-#: src/gui/dialogs.cpp:220
+#: src/gui/dialogs.cpp:264
+msgid "Some new names are the same, already exist or are not valid."
+msgstr ""
+
+#: src/gui/dialogs.cpp:280
 msgid "Some items could not be renamed."
 msgstr ""
 
-#: src/gui/dialogs.cpp:231
-msgid "Rename Item"
+#: src/gui/dialogs.cpp:285
+msgid "Rename Items"
 msgstr ""
 
-#: src/gui/dialogs.cpp:231
-#, c-format
-msgid "Rename “%s” to:"
+#: src/gui/dialogs.cpp:356 src/gui/dialogs.cpp:952 src/gui/preferences.cpp:354
+msgid "Name:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:231 src/gui/dialogs.cpp:280 src/gui/dialogs.cpp:1001
+#: src/gui/dialogs.cpp:357
+msgid ""
+"[N] is the old name, [E] the extension, # or [C] a number, [D] the date "
+"modified. Extensions are kept."
+msgstr ""
+
+#: src/gui/dialogs.cpp:359
+msgid "Start numbering at:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:362
+msgid "Step:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:365
+msgid "Digits:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:368
+msgid "Find:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:369
+msgid "Replace with:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:370
+msgid "Regular expression"
+msgstr ""
+
+#: src/gui/dialogs.cpp:372
+msgid "Ignore case"
+msgstr ""
+
+#: src/gui/dialogs.cpp:376
+msgid "Remove characters:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:379 src/gui/dialogs.cpp:390
+msgid "At position:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:381 src/gui/dialogs.cpp:392
+msgid "Count from the end"
+msgstr ""
+
+#: src/gui/dialogs.cpp:387
+msgid "Insert text:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:395
+msgid "Unchanged"
+msgstr ""
+
+#: src/gui/dialogs.cpp:395
+msgid "lower case"
+msgstr ""
+
+#: src/gui/dialogs.cpp:395
+msgid "UPPER CASE"
+msgstr ""
+
+#: src/gui/dialogs.cpp:395
+msgid "Title Case"
+msgstr ""
+
+#: src/gui/dialogs.cpp:396
+msgid "Case:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:398
+msgid "Name and extension"
+msgstr ""
+
+#: src/gui/dialogs.cpp:399
+msgid "Apply to:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:427 src/gui/dialogs.cpp:473 src/gui/dialogs.cpp:1206
 #: src/gui/viewcontainer.cpp:92
 msgid "_Rename"
 msgstr ""
 
-#: src/gui/dialogs.cpp:241 src/gui/properties.cpp:478 src/gui/view.cpp:977
+#: src/gui/dialogs.cpp:473
+msgid "Rename Item"
+msgstr ""
+
+#: src/gui/dialogs.cpp:473
+#, c-format
+msgid "Rename “%s” to:"
+msgstr ""
+
+#: src/gui/dialogs.cpp:483 src/gui/properties.cpp:478 src/gui/view.cpp:977
 #, c-format
 msgid "Could not rename “%s”."
 msgstr ""
 
-#: src/gui/dialogs.cpp:252 src/gui/view.cpp:989
+#: src/gui/dialogs.cpp:494 src/gui/view.cpp:989
 msgid "Change the file type?"
 msgstr ""
 
-#: src/gui/dialogs.cpp:253
+#: src/gui/dialogs.cpp:495
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr ""
 
-#: src/gui/dialogs.cpp:260
-msgid "Rename Items"
-msgstr ""
-
-#: src/gui/dialogs.cpp:261
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr ""
-
-#: src/gui/dialogs.cpp:265
-msgid "New name #"
-msgstr ""
-
-#: src/gui/dialogs.cpp:268
-msgid ""
-"# is replaced by ascending numbers; use ## for leading zeros. Extensions are "
-"kept."
-msgstr ""
-
-#: src/gui/dialogs.cpp:274
-msgid "Start numbering at:"
-msgstr ""
-
-#: src/gui/dialogs.cpp:426
+#: src/gui/dialogs.cpp:631
 msgid "_Move Here"
 msgstr ""
 
-#: src/gui/dialogs.cpp:427
+#: src/gui/dialogs.cpp:632
 msgid "_Copy Here"
 msgstr ""
 
-#: src/gui/dialogs.cpp:428
+#: src/gui/dialogs.cpp:633
 msgid "_Link Here"
 msgstr ""
 
-#: src/gui/dialogs.cpp:429
+#: src/gui/dialogs.cpp:634
 msgid "C_ancel"
 msgstr ""
 
-#: src/gui/dialogs.cpp:476
+#: src/gui/dialogs.cpp:681
 msgid "Add Places Entry"
 msgstr ""
 
-#: src/gui/dialogs.cpp:476 src/gui/selftest.cpp:841
+#: src/gui/dialogs.cpp:681 src/gui/selftest.cpp:949
 msgid "Edit Places Entry"
 msgstr ""
 
-#: src/gui/dialogs.cpp:489
+#: src/gui/dialogs.cpp:694
 msgid "Label:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:495
+#: src/gui/dialogs.cpp:700
 msgid "Choose a folder"
 msgstr ""
 
-#: src/gui/dialogs.cpp:498 src/gui/infopanel.cpp:229
-#: src/gui/preferences.cpp:1096 src/gui/properties.cpp:268
+#: src/gui/dialogs.cpp:703 src/gui/infopanel.cpp:254
+#: src/gui/preferences.cpp:1107 src/gui/properties.cpp:268
 msgid "Location:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:507
+#: src/gui/dialogs.cpp:712
 msgid "C_hoose…"
 msgstr ""
 
-#: src/gui/dialogs.cpp:515 src/gui/preferences.cpp:353
+#: src/gui/dialogs.cpp:720 src/gui/preferences.cpp:355
 msgid "Icon name:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:524
+#: src/gui/dialogs.cpp:729
 msgid "Choose a Folder"
 msgstr ""
 
-#: src/gui/dialogs.cpp:536 src/gui/dialogs.cpp:764
+#: src/gui/dialogs.cpp:741 src/gui/dialogs.cpp:969
 msgid "_Add"
 msgstr ""
 
-#: src/gui/dialogs.cpp:536 src/gui/filechooser.cpp:527
+#: src/gui/dialogs.cpp:741 src/gui/filechooser.cpp:510
 msgid "_Save"
 msgstr ""
 
-#: src/gui/dialogs.cpp:582
+#: src/gui/dialogs.cpp:787
 msgid "Anonymous"
 msgstr ""
 
-#: src/gui/dialogs.cpp:583
+#: src/gui/dialogs.cpp:788
 msgid "Normal"
 msgstr ""
 
-#: src/gui/dialogs.cpp:584
+#: src/gui/dialogs.cpp:789
 msgid "Ask for password"
 msgstr ""
 
-#: src/gui/dialogs.cpp:585
+#: src/gui/dialogs.cpp:790
 msgid "Key file"
 msgstr ""
 
-#: src/gui/dialogs.cpp:689 src/gui/selftest.cpp:752
+#: src/gui/dialogs.cpp:894 src/gui/selftest.cpp:860
 msgid "Add Network Location"
 msgstr ""
 
-#: src/gui/dialogs.cpp:711
+#: src/gui/dialogs.cpp:916
 msgid "Protocol:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:717
+#: src/gui/dialogs.cpp:922
 msgid "Port:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:726
+#: src/gui/dialogs.cpp:931
 msgid "Host:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:729
+#: src/gui/dialogs.cpp:934
 msgid "Logon type:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:731 src/gui/properties.cpp:383
+#: src/gui/dialogs.cpp:936 src/gui/properties.cpp:383
 msgid "User:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:734 src/gui/placespanel.cpp:398
+#: src/gui/dialogs.cpp:939 src/gui/placespanel.cpp:454
 msgid "Password:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:741
+#: src/gui/dialogs.cpp:946
 msgid "Key file:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:745
+#: src/gui/dialogs.cpp:950
 msgid "Folder:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:747 src/gui/preferences.cpp:352
-msgid "Name:"
-msgstr ""
-
-#: src/gui/dialogs.cpp:750
+#: src/gui/dialogs.cpp:955
 msgid "Type or paste an address to fill in the fields above."
 msgstr ""
 
-#: src/gui/dialogs.cpp:751
+#: src/gui/dialogs.cpp:956
 msgid "Address:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:753
+#: src/gui/dialogs.cpp:958
 msgid ""
 "The SFTP connection uses ssh's settings, so Beluga adds a Host entry for "
 "this key to ~/.ssh/config."
 msgstr ""
 
-#: src/gui/dialogs.cpp:782
+#: src/gui/dialogs.cpp:987
 msgid "Choose a Key File"
 msgstr ""
 
-#: src/gui/dialogs.cpp:819
+#: src/gui/dialogs.cpp:1024
 msgid "View Display Style"
 msgstr ""
 
-#: src/gui/dialogs.cpp:829 src/gui/filechooser.cpp:428
-#: src/gui/mainwindow.cpp:517 src/gui/preferences.cpp:1000
+#: src/gui/dialogs.cpp:1034 src/gui/filechooser.cpp:411
+#: src/gui/mainwindow.cpp:508 src/gui/preferences.cpp:1011
 msgid "Icons"
 msgstr ""
 
-#: src/gui/dialogs.cpp:829 src/gui/filechooser.cpp:428
-#: src/gui/mainwindow.cpp:518 src/gui/preferences.cpp:1009
-#: src/gui/preferences.cpp:1011
+#: src/gui/dialogs.cpp:1034 src/gui/filechooser.cpp:411
+#: src/gui/mainwindow.cpp:509 src/gui/preferences.cpp:1020
+#: src/gui/preferences.cpp:1022
 msgid "Compact"
 msgstr ""
 
-#: src/gui/dialogs.cpp:829 src/gui/filechooser.cpp:428
-#: src/gui/mainwindow.cpp:519 src/gui/preferences.cpp:1018
+#: src/gui/dialogs.cpp:1034 src/gui/filechooser.cpp:411
+#: src/gui/mainwindow.cpp:510 src/gui/preferences.cpp:1029
 #: src/gui/properties.cpp:542
 msgid "Details"
 msgstr ""
 
-#: src/gui/dialogs.cpp:829 src/gui/mainwindow.cpp:520
+#: src/gui/dialogs.cpp:1034 src/gui/mainwindow.cpp:511
 msgid "Columns"
 msgstr ""
 
-#: src/gui/dialogs.cpp:832
+#: src/gui/dialogs.cpp:1037
 msgid "View mode:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:844
+#: src/gui/dialogs.cpp:1049
 msgid "Sorting:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:846
+#: src/gui/dialogs.cpp:1051
 msgid "Ascending"
 msgstr ""
 
-#: src/gui/dialogs.cpp:846 src/gui/mainwindow.cpp:506
+#: src/gui/dialogs.cpp:1051 src/gui/mainwindow.cpp:497
 msgid "Descending"
 msgstr ""
 
-#: src/gui/dialogs.cpp:856
+#: src/gui/dialogs.cpp:1061
 msgid "Show _folders first"
 msgstr ""
 
-#: src/gui/dialogs.cpp:857
+#: src/gui/dialogs.cpp:1062
 msgid "Show hidden files _last"
 msgstr ""
 
-#: src/gui/dialogs.cpp:858
+#: src/gui/dialogs.cpp:1063
 msgid "Show _previews"
 msgstr ""
 
-#: src/gui/dialogs.cpp:859
+#: src/gui/dialogs.cpp:1064
 msgid "Show in _groups"
 msgstr ""
 
-#: src/gui/dialogs.cpp:860
+#: src/gui/dialogs.cpp:1065
 msgid "Show _hidden files"
 msgstr ""
 
-#: src/gui/dialogs.cpp:863
+#: src/gui/dialogs.cpp:1068
 msgid "Apply to"
 msgstr ""
 
-#: src/gui/dialogs.cpp:869 src/gui/preferences.cpp:835
+#: src/gui/dialogs.cpp:1074 src/gui/preferences.cpp:837
 msgid "Current folder"
 msgstr ""
 
-#: src/gui/dialogs.cpp:870
+#: src/gui/dialogs.cpp:1075
 msgid "Current folder including all subfolders"
 msgstr ""
 
-#: src/gui/dialogs.cpp:871
+#: src/gui/dialogs.cpp:1076
 msgid "All folders"
 msgstr ""
 
-#: src/gui/dialogs.cpp:885 src/gui/dialogs.cpp:1131 src/gui/placespanel.cpp:340
-#: src/gui/preferences.cpp:376 src/gui/preferences.cpp:752
-#: src/gui/properties.cpp:557 src/gui/toolbar.cpp:260
+#: src/gui/dialogs.cpp:1090 src/gui/dialogs.cpp:1336
+#: src/gui/placespanel.cpp:396 src/gui/preferences.cpp:378
+#: src/gui/preferences.cpp:754 src/gui/properties.cpp:557
+#: src/gui/toolbar.cpp:256
 msgid "_OK"
 msgstr ""
 
-#: src/gui/dialogs.cpp:931
+#: src/gui/dialogs.cpp:1136
 #, c-format
 msgid "modified %s"
 msgstr ""
 
-#: src/gui/dialogs.cpp:950
+#: src/gui/dialogs.cpp:1155
 msgid "Folder Already Exists"
 msgstr ""
 
-#: src/gui/dialogs.cpp:950
+#: src/gui/dialogs.cpp:1155
 msgid "File Already Exists"
 msgstr ""
 
-#: src/gui/dialogs.cpp:953
+#: src/gui/dialogs.cpp:1158
 #, c-format
 msgid "A folder named “%s” already exists in “%s”."
 msgstr ""
 
-#: src/gui/dialogs.cpp:954
+#: src/gui/dialogs.cpp:1159
 #, c-format
 msgid "A file named “%s” already exists in “%s”."
 msgstr ""
 
-#: src/gui/dialogs.cpp:959
+#: src/gui/dialogs.cpp:1164
 msgid "Existing item"
 msgstr ""
 
-#: src/gui/dialogs.cpp:960
+#: src/gui/dialogs.cpp:1165
 msgid "New item"
 msgstr ""
 
-#: src/gui/dialogs.cpp:965
+#: src/gui/dialogs.cpp:1170
 msgid "_Suggest New Name"
 msgstr ""
 
-#: src/gui/dialogs.cpp:966
+#: src/gui/dialogs.cpp:1171
 msgid "New name:"
 msgstr ""
 
-#: src/gui/dialogs.cpp:976
+#: src/gui/dialogs.cpp:1181
 msgid "Apply to _all"
 msgstr ""
 
-#: src/gui/dialogs.cpp:998
+#: src/gui/dialogs.cpp:1203
 msgid "S_kip"
 msgstr ""
 
-#: src/gui/dialogs.cpp:999
+#: src/gui/dialogs.cpp:1204
 msgid "_Write Into"
 msgstr ""
 
-#: src/gui/dialogs.cpp:1000
+#: src/gui/dialogs.cpp:1205
 msgid "_Overwrite"
 msgstr ""
 
-#: src/gui/dialogs.cpp:1025
+#: src/gui/dialogs.cpp:1230
 msgid "Skip"
 msgstr ""
 
-#: src/gui/dialogs.cpp:1027
+#: src/gui/dialogs.cpp:1232
 msgid "Skip All"
 msgstr ""
 
-#: src/gui/dialogs.cpp:1030
+#: src/gui/dialogs.cpp:1235
 msgid "Retry"
 msgstr ""
 
-#: src/gui/dialogs.cpp:1050
+#: src/gui/dialogs.cpp:1255
 msgid "Choose an Icon"
 msgstr ""
 
-#: src/gui/dialogs.cpp:1062
+#: src/gui/dialogs.cpp:1267
 msgid "Search icons…"
 msgstr ""
 
-#: src/gui/dialogs.cpp:1126
+#: src/gui/dialogs.cpp:1331
 msgid "_Image File…"
 msgstr ""
 
-#: src/gui/dialogs.cpp:1127
+#: src/gui/dialogs.cpp:1332
 msgid "_Default Icon"
 msgstr ""
 
-#: src/gui/dialogs.cpp:1145
+#: src/gui/dialogs.cpp:1350
 msgid "Choose an Image"
 msgstr ""
 
@@ -1548,7 +1613,7 @@ msgstr ""
 msgid "Rescan"
 msgstr ""
 
-#: src/gui/diskusagewindow.cpp:432 src/gui/mainwindow.cpp:611
+#: src/gui/diskusagewindow.cpp:432 src/gui/mainwindow.cpp:602
 msgid "Stop"
 msgstr ""
 
@@ -1577,154 +1642,154 @@ msgstr ""
 msgid "Disk Usage – %s"
 msgstr ""
 
-#: src/gui/filechooser.cpp:256
+#: src/gui/filechooser.cpp:242
 #, c-format
 msgid "“%s” already exists. Replace it?"
 msgstr ""
 
-#: src/gui/filechooser.cpp:257
+#: src/gui/filechooser.cpp:243
 #, c-format
 msgid "%zu of these files already exist. Replace them?"
 msgstr ""
 
-#: src/gui/filechooser.cpp:258
+#: src/gui/filechooser.cpp:244
 msgid "The program you are saving from will write over the existing contents."
 msgstr ""
 
-#: src/gui/filechooser.cpp:258
+#: src/gui/filechooser.cpp:244
 msgid "Replace"
 msgstr ""
 
-#: src/gui/filechooser.cpp:321 src/gui/filechooser.cpp:342
+#: src/gui/filechooser.cpp:307 src/gui/filechooser.cpp:328
 msgid "Choose a folder to save in."
 msgstr ""
 
-#: src/gui/filechooser.cpp:399
+#: src/gui/filechooser.cpp:382
 msgid "Select Folder"
 msgstr ""
 
-#: src/gui/filechooser.cpp:399
+#: src/gui/filechooser.cpp:382
 msgid "Open Files"
 msgstr ""
 
-#: src/gui/filechooser.cpp:399
+#: src/gui/filechooser.cpp:382
 msgid "Open File"
 msgstr ""
 
-#: src/gui/filechooser.cpp:400
+#: src/gui/filechooser.cpp:383
 msgid "Save File"
 msgstr ""
 
-#: src/gui/filechooser.cpp:400
+#: src/gui/filechooser.cpp:383
 msgid "Save Files"
 msgstr ""
 
-#: src/gui/filechooser.cpp:489
+#: src/gui/filechooser.cpp:472
 msgid "_Folder:"
 msgstr ""
 
-#: src/gui/filechooser.cpp:489
+#: src/gui/filechooser.cpp:472
 msgid "_Name:"
 msgstr ""
 
-#: src/gui/filechooser.cpp:498
+#: src/gui/filechooser.cpp:481
 msgid "_Type:"
 msgstr ""
 
-#: src/gui/filechooser.cpp:527
+#: src/gui/filechooser.cpp:510
 msgid "_Select"
 msgstr ""
 
-#: src/gui/filechooser.cpp:527 src/gui/openwith.cpp:249
+#: src/gui/filechooser.cpp:510 src/gui/openwith.cpp:249
 msgid "_Open"
 msgstr ""
 
-#: src/gui/filechooser.cpp:587 src/gui/filechooser.cpp:588
-#: src/gui/mainwindow_actions.cpp:674 src/gui/mainwindow_actions.cpp:675
+#: src/gui/filechooser.cpp:570 src/gui/filechooser.cpp:571
+#: src/gui/mainwindow_actions.cpp:687 src/gui/mainwindow_actions.cpp:688
 msgid "New Folder"
 msgstr ""
 
-#: src/gui/filechooser.cpp:587 src/gui/mainwindow_actions.cpp:675
+#: src/gui/filechooser.cpp:570 src/gui/mainwindow_actions.cpp:688
 #, c-format
 msgid ""
 "Create new folder in:\n"
 "%s"
 msgstr ""
 
-#: src/gui/filechooser.cpp:588 src/gui/mainwindow_actions.cpp:676
-#: src/gui/mainwindow_actions.cpp:700 src/gui/mainwindow_actions.cpp:729
+#: src/gui/filechooser.cpp:571 src/gui/mainwindow_actions.cpp:689
+#: src/gui/mainwindow_actions.cpp:713 src/gui/mainwindow_actions.cpp:742
 msgid "C_reate"
 msgstr ""
 
-#: src/gui/filechooser.cpp:595 src/gui/mainwindow_actions.cpp:680
+#: src/gui/filechooser.cpp:578 src/gui/mainwindow_actions.cpp:693
 msgid "Could not create the folder."
 msgstr ""
 
-#: src/gui/infopanel.cpp:188
+#: src/gui/infopanel.cpp:190
 #, c-format
 msgid "%zu items selected"
 msgstr ""
 
-#: src/gui/infopanel.cpp:194 src/gui/properties.cpp:272
+#: src/gui/infopanel.cpp:196 src/gui/properties.cpp:272
 msgid "Contents:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:195 src/gui/infopanel.cpp:223
-#: src/gui/preferences.cpp:1087 src/gui/properties.cpp:269
+#: src/gui/infopanel.cpp:197 src/gui/infopanel.cpp:248
+#: src/gui/preferences.cpp:1098 src/gui/properties.cpp:269
 msgid "Size:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:213 src/gui/properties.cpp:265
+#: src/gui/infopanel.cpp:238 src/gui/properties.cpp:265
 msgid "Type:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:213 src/gui/item.cpp:122 src/gui/properties.cpp:265
+#: src/gui/infopanel.cpp:238 src/gui/item.cpp:122 src/gui/properties.cpp:265
 msgid "Folder"
 msgstr ""
 
-#: src/gui/infopanel.cpp:215
+#: src/gui/infopanel.cpp:240
 msgid "Contains:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:215
+#: src/gui/infopanel.cpp:240
 msgid "Counting…"
 msgstr ""
 
-#: src/gui/infopanel.cpp:219 src/gui/item.cpp:136 src/gui/view.cpp:312
+#: src/gui/infopanel.cpp:244 src/gui/item.cpp:136 src/gui/view.cpp:312
 #: src/gui/view.cpp:417
 msgid "Unknown"
 msgstr ""
 
-#: src/gui/infopanel.cpp:225 src/gui/properties.cpp:276
+#: src/gui/infopanel.cpp:250 src/gui/properties.cpp:276
 msgid "Modified:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:226 src/gui/properties.cpp:275
+#: src/gui/infopanel.cpp:251 src/gui/properties.cpp:275
 msgid "Created:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:227 src/gui/properties.cpp:277
+#: src/gui/infopanel.cpp:252 src/gui/properties.cpp:277
 msgid "Accessed:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:230 src/gui/properties.cpp:278
+#: src/gui/infopanel.cpp:255 src/gui/properties.cpp:278
 msgid "Points to:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:232
+#: src/gui/infopanel.cpp:257
 msgid "Permissions:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:233 src/gui/properties.cpp:365
+#: src/gui/infopanel.cpp:258 src/gui/properties.cpp:365
 msgid "Owner:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:234 src/gui/properties.cpp:365
+#: src/gui/infopanel.cpp:259 src/gui/properties.cpp:365
 #: src/gui/properties.cpp:384
 msgid "Group:"
 msgstr ""
 
-#: src/gui/infopanel.cpp:238 src/gui/properties.cpp:166
+#: src/gui/infopanel.cpp:265 src/gui/properties.cpp:166
 msgid "Dimensions:"
 msgstr ""
 
@@ -1760,53 +1825,53 @@ msgstr ""
 msgid "File operations in progress"
 msgstr ""
 
-#: src/gui/locationbar.cpp:331
+#: src/gui/locationbar.cpp:376
 msgid "No subfolders"
 msgstr ""
 
-#: src/gui/main.cpp:201
+#: src/gui/main.cpp:213
 msgid "Select the given files in their folders"
 msgstr ""
 
-#: src/gui/main.cpp:202
+#: src/gui/main.cpp:214
 msgid "Open the window in split view"
 msgstr ""
 
-#: src/gui/main.cpp:203
+#: src/gui/main.cpp:215
 msgid "Always open a new window"
 msgstr ""
 
-#: src/gui/main.cpp:204
+#: src/gui/main.cpp:216
 msgid "Keep running in the background for the FileManager1 D-Bus service"
 msgstr ""
 
-#: src/gui/main.cpp:205
+#: src/gui/main.cpp:217
 msgid "Detach from the terminal (without a location: open the current folder)"
 msgstr ""
 
-#: src/gui/main.cpp:206
+#: src/gui/main.cpp:218
 msgid "Run the file chooser for xdg-desktop-portal (started by D-Bus)"
 msgstr ""
 
-#: src/gui/main.cpp:207
+#: src/gui/main.cpp:219
 msgid "Show the version"
 msgstr ""
 
-#: src/gui/main.cpp:210
+#: src/gui/main.cpp:222
 msgid ""
 "Log to the terminal: 1 errors, 2 also actions (the default), 3 also details; "
 "runs a Beluga of its own"
 msgstr ""
 
-#: src/gui/main.cpp:211
+#: src/gui/main.cpp:223
 msgid "Also write the log to this file"
 msgstr ""
 
-#: src/gui/main.cpp:211
+#: src/gui/main.cpp:223
 msgid "FILE"
 msgstr ""
 
-#: src/gui/main.cpp:212
+#: src/gui/main.cpp:224
 msgid "[FILE or FOLDER…]"
 msgstr ""
 
@@ -1827,321 +1892,321 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:352
+#: src/gui/mainwindow.cpp:348
 msgid "Configure Toolbars…"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:353 src/gui/mainwindow.cpp:624
-#: src/gui/mainwindow.cpp:648
+#: src/gui/mainwindow.cpp:349 src/gui/mainwindow.cpp:615
+#: src/gui/mainwindow.cpp:639
 msgid "Show _Toolbar"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:421 src/gui/mainwindow_actions.cpp:643
+#: src/gui/mainwindow.cpp:412 src/gui/mainwindow_actions.cpp:656
 msgid "Split"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:508
+#: src/gui/mainwindow.cpp:499
 msgid "Folders First"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:509
+#: src/gui/mainwindow.cpp:500
 msgid "Hidden Files Last"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:510 src/gui/mainwindow.cpp:691
+#: src/gui/mainwindow.cpp:501 src/gui/mainwindow.cpp:682
 msgid "Show in Groups"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:539 src/gui/mainwindow.cpp:665
+#: src/gui/mainwindow.cpp:530 src/gui/mainwindow.cpp:656
 msgid "_File"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:541 src/gui/mainwindow.cpp:658
+#: src/gui/mainwindow.cpp:532 src/gui/mainwindow.cpp:649
 msgid "New _Window"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:542 src/gui/mainwindow.cpp:659
+#: src/gui/mainwindow.cpp:533 src/gui/mainwindow.cpp:650
 msgid "New _Tab"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:543
+#: src/gui/mainwindow.cpp:534
 msgid "_Close Tab"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:546
+#: src/gui/mainwindow.cpp:537
 msgid "Create _New"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:552
+#: src/gui/mainwindow.cpp:543
 msgid "_Rename…"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:553
+#: src/gui/mainwindow.cpp:544
 msgid "_Duplicate Here"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:554 src/gui/viewcontainer.cpp:94
+#: src/gui/mainwindow.cpp:545 src/gui/viewcontainer.cpp:94
 msgid "Move to _Trash"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:555
+#: src/gui/mainwindow.cpp:546
 msgid "_Delete"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:556
+#: src/gui/mainwindow.cpp:547
 msgid "Restore from Trash"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:560
+#: src/gui/mainwindow.cpp:551
 msgid "_Properties"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:562
+#: src/gui/mainwindow.cpp:553
 msgid "_Quit"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:564 src/gui/mainwindow.cpp:666
+#: src/gui/mainwindow.cpp:555 src/gui/mainwindow.cpp:657
 msgid "_Edit"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:566 src/gui/mainwindow.cpp:661
+#: src/gui/mainwindow.cpp:557 src/gui/mainwindow.cpp:652
 msgid "_Undo"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:567
+#: src/gui/mainwindow.cpp:558
 msgid "_Redo"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:569 src/gui/viewcontainer.cpp:89
+#: src/gui/mainwindow.cpp:560 src/gui/viewcontainer.cpp:89
 msgid "Cu_t"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:570 src/gui/viewcontainer.cpp:90
+#: src/gui/mainwindow.cpp:561 src/gui/viewcontainer.cpp:90
 msgid "_Copy"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:572 src/gui/mainwindow_actions.cpp:789
+#: src/gui/mainwindow.cpp:563 src/gui/mainwindow_actions.cpp:808
 #: src/gui/viewcontainer.cpp:91
 msgid "_Paste"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:574 src/gui/toolbar.cpp:239
+#: src/gui/mainwindow.cpp:565 src/gui/toolbar.cpp:235
 msgid "Filter…"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:575
+#: src/gui/mainwindow.cpp:566
 msgid "_Search…"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:580 src/gui/viewcontainer.cpp:88
+#: src/gui/mainwindow.cpp:571 src/gui/viewcontainer.cpp:88
 msgid "Select _All"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:583 src/gui/mainwindow.cpp:667
+#: src/gui/mainwindow.cpp:574 src/gui/mainwindow.cpp:658
 msgid "_View"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:585 src/gui/mainwindow.cpp:693
+#: src/gui/mainwindow.cpp:576 src/gui/mainwindow.cpp:684
 msgid "Zoom _In"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:586
+#: src/gui/mainwindow.cpp:577
 msgid "Reset Zoom Level"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:587 src/gui/mainwindow.cpp:694
+#: src/gui/mainwindow.cpp:578 src/gui/mainwindow.cpp:685
 msgid "Zoom _Out"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:596 src/gui/mainwindow.cpp:686
+#: src/gui/mainwindow.cpp:587 src/gui/mainwindow.cpp:677
 msgid "Show Additional Information"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:598 src/gui/mainwindow.cpp:689 src/gui/toolbar.cpp:71
+#: src/gui/mainwindow.cpp:589 src/gui/mainwindow.cpp:680 src/gui/toolbar.cpp:71
 msgid "Show Previews"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:603
+#: src/gui/mainwindow.cpp:594
 msgid "Restore to Defaults"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:604 src/gui/mainwindow.cpp:697
+#: src/gui/mainwindow.cpp:595 src/gui/mainwindow.cpp:688
 msgid "Adjust View Display Style…"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:610
+#: src/gui/mainwindow.cpp:601
 msgid "Re_load"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:613 src/gui/preferences.cpp:903
+#: src/gui/mainwindow.cpp:604 src/gui/preferences.cpp:905
 msgid "Panels"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:616
+#: src/gui/mainwindow.cpp:607
 msgid "Information"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:619 src/gui/toolbar.cpp:65
+#: src/gui/mainwindow.cpp:610 src/gui/toolbar.cpp:65
 msgid "Location Bar"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:623 src/gui/mainwindow.cpp:647
-#: src/gui/mainwindow.cpp:671
+#: src/gui/mainwindow.cpp:614 src/gui/mainwindow.cpp:638
+#: src/gui/mainwindow.cpp:662
 msgid "Show _Menubar"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:625 src/gui/mainwindow.cpp:649
+#: src/gui/mainwindow.cpp:616 src/gui/mainwindow.cpp:640
 msgid "Show _Statusbar"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:627 src/gui/mainwindow.cpp:668
+#: src/gui/mainwindow.cpp:618 src/gui/mainwindow.cpp:659
 msgid "_Go"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:629
+#: src/gui/mainwindow.cpp:620
 msgid "_Back"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:630
+#: src/gui/mainwindow.cpp:621
 msgid "_Forward"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:631
+#: src/gui/mainwindow.cpp:622
 msgid "_Up"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:632
+#: src/gui/mainwindow.cpp:623
 msgid "_Home"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:635
+#: src/gui/mainwindow.cpp:626
 msgid "Recently Closed Tabs"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:638 src/gui/mainwindow.cpp:669
+#: src/gui/mainwindow.cpp:629 src/gui/mainwindow.cpp:660
 msgid "_Tools"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:640
+#: src/gui/mainwindow.cpp:631
 msgid "Open _Terminal"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:641
+#: src/gui/mainwindow.cpp:632
 msgid "Open Terminal _Here"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:643
+#: src/gui/mainwindow.cpp:634
 msgid "_Disk Usage…"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:645
+#: src/gui/mainwindow.cpp:636
 msgid "_Settings"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:650 src/gui/mainwindow.cpp:672
+#: src/gui/mainwindow.cpp:641 src/gui/mainwindow.cpp:663
 msgid "Configure Tool_bars…"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:651 src/gui/mainwindow.cpp:673
+#: src/gui/mainwindow.cpp:642 src/gui/mainwindow.cpp:664
 msgid "_Configure Beluga…"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:719
+#: src/gui/mainwindow.cpp:710
 msgid "No recently closed tabs"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:942
+#: src/gui/mainwindow.cpp:933
 msgid "(Administrator)"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:1107
+#: src/gui/mainwindow.cpp:1098
 #, c-format
 msgid "Open %zu folders in new tabs?"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:1107
+#: src/gui/mainwindow.cpp:1098
 msgid "Open Folders"
 msgstr ""
 
-#: src/gui/mainwindow.cpp:1131
+#: src/gui/mainwindow.cpp:1122
 #, c-format
 msgid "Could not open “%s”."
 msgstr ""
 
-#: src/gui/mainwindow.cpp:1148
+#: src/gui/mainwindow.cpp:1139
 msgid "Could not open a terminal."
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:89
+#: src/gui/mainwindow_actions.cpp:92
 msgid "New Text File.txt"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:90 src/gui/mainwindow_actions.cpp:699
-#: src/gui/mainwindow_actions.cpp:786 src/gui/mainwindow_actions.cpp:788
+#: src/gui/mainwindow_actions.cpp:93 src/gui/mainwindow_actions.cpp:712
+#: src/gui/mainwindow_actions.cpp:805 src/gui/mainwindow_actions.cpp:807
 msgid "New File"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:185 src/gui/placespanel.cpp:567
-#: src/gui/preferences.cpp:1116
+#: src/gui/mainwindow_actions.cpp:188 src/gui/placespanel.cpp:623
+#: src/gui/preferences.cpp:1127
 msgid "Empty the trash?"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:185
+#: src/gui/mainwindow_actions.cpp:188
 msgid ""
 "All items in the trash will be deleted permanently. This cannot be undone."
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:403
+#: src/gui/mainwindow_actions.cpp:416
 #, c-format
 msgid "Open %zu terminals?"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:403
+#: src/gui/mainwindow_actions.cpp:416
 msgid "Open Terminals"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:699 src/gui/mainwindow_actions.cpp:788
+#: src/gui/mainwindow_actions.cpp:712 src/gui/mainwindow_actions.cpp:807
 #, c-format
 msgid ""
 "Create new file in:\n"
 "%s"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:712 src/gui/mainwindow_actions.cpp:813
+#: src/gui/mainwindow_actions.cpp:725 src/gui/mainwindow_actions.cpp:832
 msgid "Could not create the file."
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:729
+#: src/gui/mainwindow_actions.cpp:742
 msgid "Link to File or Folder"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:729
+#: src/gui/mainwindow_actions.cpp:742
 msgid "Path of the file or folder to link to:"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:737
+#: src/gui/mainwindow_actions.cpp:750
 msgid "Could not create the link."
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:763
+#: src/gui/mainwindow_actions.cpp:776
 #, c-format
 msgid "Permanently delete %s?"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:763
+#: src/gui/mainwindow_actions.cpp:776
 msgid "This cannot be undone."
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:766
+#: src/gui/mainwindow_actions.cpp:779
 #, c-format
 msgid "Move %s to the trash?"
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:903
+#: src/gui/mainwindow_actions.cpp:922
 msgid "Could not add the key to ~/.ssh/config."
 msgstr ""
 
-#: src/gui/mainwindow_actions.cpp:993 src/gui/openwith.cpp:83
+#: src/gui/mainwindow_actions.cpp:1012 src/gui/openwith.cpp:83
 #, c-format
 msgid "Could not run “%s”."
 msgstr ""
@@ -2189,325 +2254,325 @@ msgstr ""
 msgid "Remember application association for this type of file"
 msgstr ""
 
-#: src/gui/placespanel.cpp:210
+#: src/gui/placespanel.cpp:56
 #, c-format
 msgid "%s free of %s"
 msgstr ""
 
-#: src/gui/placespanel.cpp:218 src/gui/placespanel.cpp:455
+#: src/gui/placespanel.cpp:273 src/gui/placespanel.cpp:511
 msgid "Unmount"
 msgstr ""
 
-#: src/gui/placespanel.cpp:218 src/gui/placespanel.cpp:456
+#: src/gui/placespanel.cpp:273 src/gui/placespanel.cpp:512
 msgid "Safely Remove"
 msgstr ""
 
-#: src/gui/placespanel.cpp:277
+#: src/gui/placespanel.cpp:332
 msgid "Configure Sections"
 msgstr ""
 
-#: src/gui/placespanel.cpp:286
+#: src/gui/placespanel.cpp:341
 msgid "Ticked sections show in the Places panel, in this order."
 msgstr ""
 
-#: src/gui/placespanel.cpp:299
+#: src/gui/placespanel.cpp:355
 msgid "Move Up"
 msgstr ""
 
-#: src/gui/placespanel.cpp:300
+#: src/gui/placespanel.cpp:356
 msgid "Move Down"
 msgstr ""
 
-#: src/gui/placespanel.cpp:390
+#: src/gui/placespanel.cpp:446
 #, c-format
 msgid "Could not mount the device: %s"
 msgstr ""
 
-#: src/gui/placespanel.cpp:454
+#: src/gui/placespanel.cpp:510
 msgid "Mount"
 msgstr ""
 
-#: src/gui/placespanel.cpp:458 src/gui/placespanel.cpp:465
+#: src/gui/placespanel.cpp:514 src/gui/placespanel.cpp:521
 msgid "Show"
 msgstr ""
 
-#: src/gui/placespanel.cpp:458 src/gui/placespanel.cpp:465
+#: src/gui/placespanel.cpp:514 src/gui/placespanel.cpp:521
 msgid "Hide"
 msgstr ""
 
-#: src/gui/placespanel.cpp:462
+#: src/gui/placespanel.cpp:518
 msgid "Edit…"
 msgstr ""
 
-#: src/gui/placespanel.cpp:467
+#: src/gui/placespanel.cpp:523
 msgid "Hide Section"
 msgstr ""
 
-#: src/gui/placespanel.cpp:471
+#: src/gui/placespanel.cpp:527
 msgid "Add Entry…"
 msgstr ""
 
-#: src/gui/placespanel.cpp:472
+#: src/gui/placespanel.cpp:528
 msgid "Configure Sections…"
 msgstr ""
 
-#: src/gui/placespanel.cpp:473
+#: src/gui/placespanel.cpp:529
 msgid "Hide Hidden Entries"
 msgstr ""
 
-#: src/gui/placespanel.cpp:473
+#: src/gui/placespanel.cpp:529
 msgid "Show All Entries"
 msgstr ""
 
-#: src/gui/placespanel.cpp:567 src/gui/preferences.cpp:1116
+#: src/gui/placespanel.cpp:623 src/gui/preferences.cpp:1127
 msgid "All items in the trash will be deleted permanently."
 msgstr ""
 
-#: src/gui/placespanel.cpp:594
+#: src/gui/placespanel.cpp:650
 #, c-format
 msgid "Could not safely remove the device: %s"
 msgstr ""
 
-#: src/gui/placespanel.cpp:594
+#: src/gui/placespanel.cpp:650
 #, c-format
 msgid "Could not unmount the device: %s"
 msgstr ""
 
-#: src/gui/preferences.cpp:273
+#: src/gui/preferences.cpp:275
 #, c-format
 msgid "%d px"
 msgstr ""
 
-#: src/gui/preferences.cpp:289
+#: src/gui/preferences.cpp:291
 msgid "Use the system _font"
 msgstr ""
 
-#: src/gui/preferences.cpp:310
+#: src/gui/preferences.cpp:312
 msgid "Label font:"
 msgstr ""
 
-#: src/gui/preferences.cpp:316
+#: src/gui/preferences.cpp:318
 msgid "Default icon size:"
 msgstr ""
 
-#: src/gui/preferences.cpp:318
+#: src/gui/preferences.cpp:320
 msgid "Preview icon size:"
 msgstr ""
 
-#: src/gui/preferences.cpp:327
+#: src/gui/preferences.cpp:329
 msgid "Context Menu Action"
 msgstr ""
 
-#: src/gui/preferences.cpp:354
+#: src/gui/preferences.cpp:356
 msgid "Command:"
 msgstr ""
 
-#: src/gui/preferences.cpp:355
+#: src/gui/preferences.cpp:357
 msgid "File names:"
 msgstr ""
 
-#: src/gui/preferences.cpp:356
+#: src/gui/preferences.cpp:358
 msgid "Types:"
 msgstr ""
 
-#: src/gui/preferences.cpp:358
+#: src/gui/preferences.cpp:360
 msgid ""
 "%f first file, %F all files, %u / %U as URIs, %n / %N names, %d current "
 "folder."
 msgstr ""
 
-#: src/gui/preferences.cpp:369
+#: src/gui/preferences.cpp:371
 msgid "Show for _files"
 msgstr ""
 
-#: src/gui/preferences.cpp:370
+#: src/gui/preferences.cpp:372
 msgid "Show for f_olders"
 msgstr ""
 
-#: src/gui/preferences.cpp:371
+#: src/gui/preferences.cpp:373
 msgid "Show when _several items are selected"
 msgstr ""
 
-#: src/gui/preferences.cpp:372
+#: src/gui/preferences.cpp:374
 msgid "Run in a _terminal"
 msgstr ""
 
-#: src/gui/preferences.cpp:433
+#: src/gui/preferences.cpp:435
 msgid "Custom Actions"
 msgstr ""
 
-#: src/gui/preferences.cpp:434
+#: src/gui/preferences.cpp:436
 msgid "Your own entries for the context menu of files and folders."
 msgstr ""
 
-#: src/gui/preferences.cpp:445
+#: src/gui/preferences.cpp:447
 msgid "_Add…"
 msgstr ""
 
-#: src/gui/preferences.cpp:446
+#: src/gui/preferences.cpp:448
 msgid "_Edit…"
 msgstr ""
 
-#: src/gui/preferences.cpp:447
+#: src/gui/preferences.cpp:449
 msgid "_Remove"
 msgstr ""
 
-#: src/gui/preferences.cpp:487
+#: src/gui/preferences.cpp:489
 msgid ""
 "Accelerators are written like <Control>c or <Shift>Delete. Separate several "
 "with commas. Leave a field empty to use the default."
 msgstr ""
 
-#: src/gui/preferences.cpp:647 src/gui/preferences.cpp:658
+#: src/gui/preferences.cpp:649 src/gui/preferences.cpp:660
 msgid "no file"
 msgstr ""
 
-#: src/gui/preferences.cpp:647 src/gui/preferences.cpp:658
+#: src/gui/preferences.cpp:649 src/gui/preferences.cpp:660
 msgid "files of any size"
 msgstr ""
 
-#: src/gui/preferences.cpp:648
+#: src/gui/preferences.cpp:650
 #, c-format
 msgid "files below %d MiB"
 msgstr ""
 
-#: src/gui/preferences.cpp:723 src/gui/searchbar.cpp:89
+#: src/gui/preferences.cpp:725 src/gui/searchbar.cpp:89
 msgid "Search…"
 msgstr ""
 
-#: src/gui/preferences.cpp:749
+#: src/gui/preferences.cpp:751
 msgid "_Restore Defaults"
 msgstr ""
 
-#: src/gui/preferences.cpp:754 src/gui/selftest.cpp:1254
-#: src/gui/selftest.cpp:1269 src/gui/toolbar.cpp:262
+#: src/gui/preferences.cpp:756 src/gui/selftest.cpp:1377
+#: src/gui/selftest.cpp:1392 src/gui/toolbar.cpp:258
 msgid "_Apply"
 msgstr ""
 
-#: src/gui/preferences.cpp:789
+#: src/gui/preferences.cpp:791
 msgid "Folders & Tabs"
 msgstr ""
 
-#: src/gui/preferences.cpp:790
+#: src/gui/preferences.cpp:792
 msgid "Show on startup:"
 msgstr ""
 
-#: src/gui/preferences.cpp:791
+#: src/gui/preferences.cpp:793
 msgid "Folders, tabs, and window state from last time"
 msgstr ""
 
-#: src/gui/preferences.cpp:791
+#: src/gui/preferences.cpp:793
 msgid "This location:"
 msgstr ""
 
-#: src/gui/preferences.cpp:804
+#: src/gui/preferences.cpp:806
 msgid "Use Current Location"
 msgstr ""
 
-#: src/gui/preferences.cpp:805
+#: src/gui/preferences.cpp:807
 msgid "Use Default Location"
 msgstr ""
 
-#: src/gui/preferences.cpp:817
+#: src/gui/preferences.cpp:819
 msgid "Opening Folders:"
 msgstr ""
 
-#: src/gui/preferences.cpp:818
+#: src/gui/preferences.cpp:820
 msgid "Keep a single Beluga window, opening new folders in tabs"
 msgstr ""
 
-#: src/gui/preferences.cpp:819
+#: src/gui/preferences.cpp:821
 msgid "Window:"
 msgstr ""
 
-#: src/gui/preferences.cpp:820
+#: src/gui/preferences.cpp:822
 msgid "Show full path in title bar"
 msgstr ""
 
-#: src/gui/preferences.cpp:821 src/gui/selftest.cpp:1250
-#: src/gui/selftest.cpp:1266
+#: src/gui/preferences.cpp:823 src/gui/selftest.cpp:1373
+#: src/gui/selftest.cpp:1389
 msgid "Show filter bar"
 msgstr ""
 
-#: src/gui/preferences.cpp:823
+#: src/gui/preferences.cpp:825
 msgid "Tabs:"
 msgstr ""
 
-#: src/gui/preferences.cpp:824
+#: src/gui/preferences.cpp:826
 msgid "Always show tab bar"
 msgstr ""
 
-#: src/gui/preferences.cpp:825
+#: src/gui/preferences.cpp:827
 msgid "Show close button on tabs"
 msgstr ""
 
-#: src/gui/preferences.cpp:826
+#: src/gui/preferences.cpp:828
 msgid "Tab style:"
 msgstr ""
 
-#: src/gui/preferences.cpp:827
+#: src/gui/preferences.cpp:829
 msgid "Tab width adapts to folder name"
 msgstr ""
 
-#: src/gui/preferences.cpp:827
+#: src/gui/preferences.cpp:829
 msgid "Tabs all have the same fixed width"
 msgstr ""
 
-#: src/gui/preferences.cpp:829
+#: src/gui/preferences.cpp:831
 msgid ""
 "Fixed-width tabs get narrower, all by the same amount, when they don't fit."
 msgstr ""
 
-#: src/gui/preferences.cpp:830
+#: src/gui/preferences.cpp:832
 msgid "Open new tabs:"
 msgstr ""
 
-#: src/gui/preferences.cpp:831
+#: src/gui/preferences.cpp:833
 msgid "After current tab"
 msgstr ""
 
-#: src/gui/preferences.cpp:831
+#: src/gui/preferences.cpp:833
 msgid "At end of tab bar"
 msgstr ""
 
-#: src/gui/preferences.cpp:838
+#: src/gui/preferences.cpp:840
 msgid "Split view:"
 msgstr ""
 
-#: src/gui/preferences.cpp:839
+#: src/gui/preferences.cpp:841
 msgid "When closing a split view"
 msgstr ""
 
-#: src/gui/preferences.cpp:840
+#: src/gui/preferences.cpp:842
 msgid "Close the active pane"
 msgstr ""
 
-#: src/gui/preferences.cpp:840
+#: src/gui/preferences.cpp:842
 msgid "Close the inactive pane"
 msgstr ""
 
-#: src/gui/preferences.cpp:840
+#: src/gui/preferences.cpp:842
 msgid "Close the right pane"
 msgstr ""
 
-#: src/gui/preferences.cpp:842
+#: src/gui/preferences.cpp:844
 msgid "Open new windows in split view mode"
 msgstr ""
 
-#: src/gui/preferences.cpp:844
+#: src/gui/preferences.cpp:846
 msgid "Terminal:"
 msgstr ""
 
-#: src/gui/preferences.cpp:850
+#: src/gui/preferences.cpp:852
 msgid "No terminal found"
 msgstr ""
 
-#: src/gui/preferences.cpp:850
+#: src/gui/preferences.cpp:852
 #, c-format
 msgid "Detected: %s"
 msgstr ""
 
-#: src/gui/preferences.cpp:856
+#: src/gui/preferences.cpp:858
 #, c-format
 msgid ""
 "Used by F4 and Open Terminal Here. %d in the command is replaced by the "
@@ -2515,424 +2580,445 @@ msgid ""
 "setting."
 msgstr ""
 
-#: src/gui/preferences.cpp:859
+#: src/gui/preferences.cpp:861
 msgid "Previews"
 msgstr ""
 
-#: src/gui/preferences.cpp:860
+#: src/gui/preferences.cpp:862
 msgid "New folders:"
 msgstr ""
 
-#: src/gui/preferences.cpp:861
+#: src/gui/preferences.cpp:863
 msgid "Show _previews in new folders"
 msgstr ""
 
-#: src/gui/preferences.cpp:862
+#: src/gui/preferences.cpp:864
 msgid "Show previews in the view for:"
 msgstr ""
 
-#: src/gui/preferences.cpp:864
+#: src/gui/preferences.cpp:866
 msgid "Audio (cover art)"
 msgstr ""
 
-#: src/gui/preferences.cpp:865
+#: src/gui/preferences.cpp:867
 msgid "PDF documents"
 msgstr ""
 
-#: src/gui/preferences.cpp:865
+#: src/gui/preferences.cpp:867
 msgid "Text files"
 msgstr ""
 
-#: src/gui/preferences.cpp:865
+#: src/gui/preferences.cpp:867
 msgid "Fonts"
 msgstr ""
 
-#: src/gui/preferences.cpp:866
+#: src/gui/preferences.cpp:868
 msgid "Office documents"
 msgstr ""
 
-#: src/gui/preferences.cpp:883
+#: src/gui/preferences.cpp:885
 msgid "Local storage:"
 msgstr ""
 
-#: src/gui/preferences.cpp:884 src/gui/preferences.cpp:886
+#: src/gui/preferences.cpp:886 src/gui/preferences.cpp:888
 msgid "Show previews for"
 msgstr ""
 
-#: src/gui/preferences.cpp:885
+#: src/gui/preferences.cpp:887
 msgid "Remote storage:"
 msgstr ""
 
-#: src/gui/preferences.cpp:888
+#: src/gui/preferences.cpp:890
 msgid "Confirmations"
 msgstr ""
 
-#: src/gui/preferences.cpp:889
+#: src/gui/preferences.cpp:891
 msgid "Ask for confirmation when:"
 msgstr ""
 
-#: src/gui/preferences.cpp:890
+#: src/gui/preferences.cpp:892
 msgid "Moving files or folders to trash"
 msgstr ""
 
-#: src/gui/preferences.cpp:891
+#: src/gui/preferences.cpp:893
 msgid "Emptying trash"
 msgstr ""
 
-#: src/gui/preferences.cpp:892
+#: src/gui/preferences.cpp:894
 msgid "Deleting files or folders"
 msgstr ""
 
-#: src/gui/preferences.cpp:893
+#: src/gui/preferences.cpp:895
 msgid "Renaming a file will change its type"
 msgstr ""
 
-#: src/gui/preferences.cpp:894
+#: src/gui/preferences.cpp:896
 msgid "Ask for confirmation in Beluga when:"
 msgstr ""
 
-#: src/gui/preferences.cpp:895
+#: src/gui/preferences.cpp:897
 msgid "Closing windows with multiple tabs"
 msgstr ""
 
-#: src/gui/preferences.cpp:896
+#: src/gui/preferences.cpp:898
 msgid "Opening many folders at once"
 msgstr ""
 
-#: src/gui/preferences.cpp:897
+#: src/gui/preferences.cpp:899
 msgid "Opening many terminals at once"
 msgstr ""
 
-#: src/gui/preferences.cpp:898
+#: src/gui/preferences.cpp:900
 msgid "Switching to act as an administrator"
 msgstr ""
 
-#: src/gui/preferences.cpp:899
+#: src/gui/preferences.cpp:901
 msgid "When opening an executable file:"
 msgstr ""
 
-#: src/gui/preferences.cpp:900
+#: src/gui/preferences.cpp:902
 msgid "Always ask"
 msgstr ""
 
-#: src/gui/preferences.cpp:900
+#: src/gui/preferences.cpp:902
 msgid "Open in application"
 msgstr ""
 
-#: src/gui/preferences.cpp:900
+#: src/gui/preferences.cpp:902
 msgid "Run script"
 msgstr ""
 
-#: src/gui/preferences.cpp:904
+#: src/gui/preferences.cpp:906
 msgid "Information Panel:"
 msgstr ""
 
-#: src/gui/preferences.cpp:905
+#: src/gui/preferences.cpp:907
 msgid "Show previews"
 msgstr ""
 
-#: src/gui/preferences.cpp:906
+#: src/gui/preferences.cpp:908
 msgid "Auto-play media files"
 msgstr ""
 
-#: src/gui/preferences.cpp:907
+#: src/gui/preferences.cpp:909
 msgid "Show item on hover"
 msgstr ""
 
-#: src/gui/preferences.cpp:908
+#: src/gui/preferences.cpp:910
 msgid "Use _long date format"
 msgstr ""
 
-#: src/gui/preferences.cpp:910
+#: src/gui/preferences.cpp:912
 msgid "Folders Panel:"
 msgstr ""
 
-#: src/gui/preferences.cpp:911
+#: src/gui/preferences.cpp:913
 msgid "Limit to home directory when inside it"
 msgstr ""
 
-#: src/gui/preferences.cpp:912
+#: src/gui/preferences.cpp:914
 msgid "Show _hidden folders"
 msgstr ""
 
-#: src/gui/preferences.cpp:913
+#: src/gui/preferences.cpp:915
 msgid "Scroll to the current folder _automatically"
 msgstr ""
 
-#: src/gui/preferences.cpp:915
+#: src/gui/preferences.cpp:917
 msgid "Places Panel:"
 msgstr ""
 
-#: src/gui/preferences.cpp:916
+#: src/gui/preferences.cpp:918
 msgid "Icon size:"
 msgstr ""
 
-#: src/gui/preferences.cpp:921
-msgid "Status & Location bars"
+#: src/gui/preferences.cpp:924
+msgid "Mount removable devices when they are plugged in"
 msgstr ""
 
-#: src/gui/preferences.cpp:922
-msgid "Status Bar:"
+#: src/gui/preferences.cpp:925
+msgid "Also connect phones and cameras"
 msgstr ""
 
-#: src/gui/preferences.cpp:923 src/gui/preferences.cpp:1004
-#: src/gui/preferences.cpp:1015 src/gui/view.cpp:382
-msgid "Small"
-msgstr ""
-
-#: src/gui/preferences.cpp:923
-msgid "Full width"
-msgstr ""
-
-#: src/gui/preferences.cpp:923
-msgid "Disabled"
+#: src/gui/preferences.cpp:926
+msgid "Show the device in a new tab"
 msgstr ""
 
 #: src/gui/preferences.cpp:927
-msgid "Show zoom slider"
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
 msgstr ""
 
-#: src/gui/preferences.cpp:928
-msgid "Show free _space"
-msgstr ""
-
-#: src/gui/preferences.cpp:930
-msgid "Location bar:"
-msgstr ""
-
-#: src/gui/preferences.cpp:931
-msgid "Make location bar editable"
+#: src/gui/preferences.cpp:929
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
 msgstr ""
 
 #: src/gui/preferences.cpp:932
+msgid "Status & Location bars"
+msgstr ""
+
+#: src/gui/preferences.cpp:933
+msgid "Status Bar:"
+msgstr ""
+
+#: src/gui/preferences.cpp:934 src/gui/preferences.cpp:1015
+#: src/gui/preferences.cpp:1026 src/gui/view.cpp:382
+msgid "Small"
+msgstr ""
+
+#: src/gui/preferences.cpp:934
+msgid "Full width"
+msgstr ""
+
+#: src/gui/preferences.cpp:934
+msgid "Disabled"
+msgstr ""
+
+#: src/gui/preferences.cpp:938
+msgid "Show zoom slider"
+msgstr ""
+
+#: src/gui/preferences.cpp:939
+msgid "Show free _space"
+msgstr ""
+
+#: src/gui/preferences.cpp:941
+msgid "Location bar:"
+msgstr ""
+
+#: src/gui/preferences.cpp:942
+msgid "Make location bar editable"
+msgstr ""
+
+#: src/gui/preferences.cpp:943
 msgid "Show full path inside location bar"
 msgstr ""
 
-#: src/gui/preferences.cpp:935
+#: src/gui/preferences.cpp:946
 msgid "Interface"
 msgstr ""
 
-#: src/gui/preferences.cpp:944 src/gui/properties.cpp:536
+#: src/gui/preferences.cpp:955 src/gui/properties.cpp:536
 msgid "General"
 msgstr ""
 
-#: src/gui/preferences.cpp:945
+#: src/gui/preferences.cpp:956
 msgid "Display style:"
 msgstr ""
 
-#: src/gui/preferences.cpp:946
+#: src/gui/preferences.cpp:957
 msgid "Use common display style for all folders"
 msgstr ""
 
-#: src/gui/preferences.cpp:946
+#: src/gui/preferences.cpp:957
 msgid "Remember display style for each folder"
 msgstr ""
 
-#: src/gui/preferences.cpp:948
+#: src/gui/preferences.cpp:959
 msgid ""
 "Either way, View › Remember View for This Folder gives one folder its own "
 "style. Some special views like search, recent files, or trash still use a "
 "style of their own."
 msgstr ""
 
-#: src/gui/preferences.cpp:951
+#: src/gui/preferences.cpp:962
 msgid "Browsing:"
 msgstr ""
 
-#: src/gui/preferences.cpp:952
+#: src/gui/preferences.cpp:963
 msgid "Browse compressed files as folders"
 msgstr ""
 
-#: src/gui/preferences.cpp:953
+#: src/gui/preferences.cpp:964
 msgid "Open folders during drag operations"
 msgstr ""
 
-#: src/gui/preferences.cpp:954
+#: src/gui/preferences.cpp:965
 msgid "Open files and folders with a single click"
 msgstr ""
 
-#: src/gui/preferences.cpp:955
+#: src/gui/preferences.cpp:966
 msgid "Keep an _index of the home folder for instant search"
 msgstr ""
 
-#: src/gui/preferences.cpp:957
+#: src/gui/preferences.cpp:968
 msgid "Miscellaneous:"
 msgstr ""
 
-#: src/gui/preferences.cpp:958
+#: src/gui/preferences.cpp:969
 msgid "Show item information on hover"
 msgstr ""
 
-#: src/gui/preferences.cpp:959
+#: src/gui/preferences.cpp:970
 msgid "Show selection marker"
 msgstr ""
 
-#: src/gui/preferences.cpp:960
+#: src/gui/preferences.cpp:971
 msgid "Rename single items inline"
 msgstr ""
 
-#: src/gui/preferences.cpp:961
+#: src/gui/preferences.cpp:972
 msgid "Also hide backup files while hiding hidden files"
 msgstr ""
 
-#: src/gui/preferences.cpp:963
+#: src/gui/preferences.cpp:974
 msgid "Background:"
 msgstr ""
 
-#: src/gui/preferences.cpp:964
+#: src/gui/preferences.cpp:975
 msgid "Double-click triggers"
 msgstr ""
 
-#: src/gui/preferences.cpp:965
+#: src/gui/preferences.cpp:976
 msgid "Nothing"
 msgstr ""
 
-#: src/gui/preferences.cpp:965
+#: src/gui/preferences.cpp:976
 msgid "Go Up"
 msgstr ""
 
-#: src/gui/preferences.cpp:968
+#: src/gui/preferences.cpp:979
 msgid "Content Display"
 msgstr ""
 
-#: src/gui/preferences.cpp:969
+#: src/gui/preferences.cpp:980
 msgid "Sorting mode:"
 msgstr ""
 
-#: src/gui/preferences.cpp:970
+#: src/gui/preferences.cpp:981
 msgid "Natural"
 msgstr ""
 
-#: src/gui/preferences.cpp:970
+#: src/gui/preferences.cpp:981
 msgid "Alphabetical, case insensitive"
 msgstr ""
 
-#: src/gui/preferences.cpp:970
+#: src/gui/preferences.cpp:981
 msgid "Alphabetical, case sensitive"
 msgstr ""
 
-#: src/gui/preferences.cpp:973
+#: src/gui/preferences.cpp:984
 msgid "Folder size:"
 msgstr ""
 
-#: src/gui/preferences.cpp:974
+#: src/gui/preferences.cpp:985
 msgid "Show number of items"
 msgstr ""
 
-#: src/gui/preferences.cpp:974
+#: src/gui/preferences.cpp:985
 msgid "Show size of contents, up to "
 msgstr ""
 
-#: src/gui/preferences.cpp:974
+#: src/gui/preferences.cpp:985
 msgid "Show no size"
 msgstr ""
 
-#: src/gui/preferences.cpp:984
+#: src/gui/preferences.cpp:995
 msgid "levels deep"
 msgstr ""
 
-#: src/gui/preferences.cpp:988
+#: src/gui/preferences.cpp:999
 msgid "Date style:"
 msgstr ""
 
-#: src/gui/preferences.cpp:989
+#: src/gui/preferences.cpp:1000
 msgid "Relative (Today, Yesterday…)"
 msgstr ""
 
-#: src/gui/preferences.cpp:989
+#: src/gui/preferences.cpp:1000
 msgid "Absolute"
 msgstr ""
 
-#: src/gui/preferences.cpp:992
+#: src/gui/preferences.cpp:1003
 msgid "Permissions style:"
 msgstr ""
 
-#: src/gui/preferences.cpp:993
+#: src/gui/preferences.cpp:1004
 msgid "Symbolic (rwxr-xr-x)"
 msgstr ""
 
-#: src/gui/preferences.cpp:993
+#: src/gui/preferences.cpp:1004
 msgid "Numeric (0755)"
 msgstr ""
 
-#: src/gui/preferences.cpp:993
+#: src/gui/preferences.cpp:1004
 msgid "Combined"
 msgstr ""
 
-#: src/gui/preferences.cpp:996
+#: src/gui/preferences.cpp:1007
 msgid "Long file names:"
 msgstr ""
 
-#: src/gui/preferences.cpp:997
+#: src/gui/preferences.cpp:1008
 msgid "Elide in the middle"
 msgstr ""
 
-#: src/gui/preferences.cpp:997
+#: src/gui/preferences.cpp:1008
 msgid "Elide at the end"
 msgstr ""
 
-#: src/gui/preferences.cpp:1003
+#: src/gui/preferences.cpp:1014
 msgid "Label width:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1004 src/gui/preferences.cpp:1015
+#: src/gui/preferences.cpp:1015 src/gui/preferences.cpp:1026
 #: src/gui/view.cpp:385
 msgid "Medium"
 msgstr ""
 
-#: src/gui/preferences.cpp:1004 src/gui/preferences.cpp:1015
+#: src/gui/preferences.cpp:1015 src/gui/preferences.cpp:1026
 msgid "Large"
 msgstr ""
 
-#: src/gui/preferences.cpp:1004
+#: src/gui/preferences.cpp:1015
 msgid "Huge"
 msgstr ""
 
-#: src/gui/preferences.cpp:1005
+#: src/gui/preferences.cpp:1016
 msgid "Maximum lines:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1006 src/gui/preferences.cpp:1015
+#: src/gui/preferences.cpp:1017 src/gui/preferences.cpp:1026
 msgid "Unlimited"
 msgstr ""
 
-#: src/gui/preferences.cpp:1008
+#: src/gui/preferences.cpp:1019
 msgid "Spacing:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1014
+#: src/gui/preferences.cpp:1025
 msgid "Maximum width:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1021
+#: src/gui/preferences.cpp:1032
 msgid "Folders:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1022
+#: src/gui/preferences.cpp:1033
 msgid "Expandable"
 msgstr ""
 
-#: src/gui/preferences.cpp:1023
+#: src/gui/preferences.cpp:1034
 msgid "Open files and folders:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1024
+#: src/gui/preferences.cpp:1035
 msgid "By clicking anywhere on the row"
 msgstr ""
 
-#: src/gui/preferences.cpp:1024
+#: src/gui/preferences.cpp:1035
 msgid "By clicking on icon or name"
 msgstr ""
 
-#: src/gui/preferences.cpp:1026
+#: src/gui/preferences.cpp:1037
 msgid "Disk usage:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1027
+#: src/gui/preferences.cpp:1038
 msgid "Show a Disk _Usage column"
 msgstr ""
 
-#: src/gui/preferences.cpp:1028
+#: src/gui/preferences.cpp:1039
 msgid ""
 "The space each file and each whole folder takes up on disk, with a bar for "
 "its share of the folder, like Tools › Disk Usage. Folders are read in full "
@@ -2940,113 +3026,113 @@ msgid ""
 "this drive\" in the Disk Usage window applies here too."
 msgstr ""
 
-#: src/gui/preferences.cpp:1033
+#: src/gui/preferences.cpp:1044
 msgid "View"
 msgstr ""
 
-#: src/gui/preferences.cpp:1040
+#: src/gui/preferences.cpp:1051
 msgid "Show in the context menu"
 msgstr ""
 
-#: src/gui/preferences.cpp:1053
+#: src/gui/preferences.cpp:1064
 msgid "'Copy To' and 'Move To'"
 msgstr ""
 
-#: src/gui/preferences.cpp:1065
+#: src/gui/preferences.cpp:1076
 msgid "Delete (in addition to Move to Trash)"
 msgstr ""
 
-#: src/gui/preferences.cpp:1071
+#: src/gui/preferences.cpp:1082
 msgid "Context Menu"
 msgstr ""
 
-#: src/gui/preferences.cpp:1078
+#: src/gui/preferences.cpp:1089
 msgid "Cleanup:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1079
+#: src/gui/preferences.cpp:1090
 msgid "Delete files older than"
 msgstr ""
 
-#: src/gui/preferences.cpp:1086
+#: src/gui/preferences.cpp:1097
 msgid "days"
 msgstr ""
 
-#: src/gui/preferences.cpp:1088
+#: src/gui/preferences.cpp:1099
 msgid "Limit to"
 msgstr ""
 
-#: src/gui/preferences.cpp:1095
+#: src/gui/preferences.cpp:1106
 msgid "percent of the disk"
 msgstr ""
 
-#: src/gui/preferences.cpp:1097
+#: src/gui/preferences.cpp:1108
 msgid "Keep the trash on the home drive"
 msgstr ""
 
-#: src/gui/preferences.cpp:1098
+#: src/gui/preferences.cpp:1109
 msgid ""
 "Files moved to the trash from other drives are copied into the trash in your "
 "home folder, so those drives get no .Trash-1000 folder. Moving large files "
 "to the trash then takes longer."
 msgstr ""
 
-#: src/gui/preferences.cpp:1100
+#: src/gui/preferences.cpp:1111
 msgid "Full trash:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1101
+#: src/gui/preferences.cpp:1112
 msgid "When the limit is reached:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1102
+#: src/gui/preferences.cpp:1113
 msgid "Show a warning"
 msgstr ""
 
-#: src/gui/preferences.cpp:1102
+#: src/gui/preferences.cpp:1113
 msgid "Delete the oldest items"
 msgstr ""
 
-#: src/gui/preferences.cpp:1102
+#: src/gui/preferences.cpp:1113
 msgid "Delete the largest items"
 msgstr ""
 
-#: src/gui/preferences.cpp:1105
+#: src/gui/preferences.cpp:1116
 msgid ""
 "These used to be KDE system settings. Limits are applied when Beluga starts "
 "and after moving items to the trash."
 msgstr ""
 
-#: src/gui/preferences.cpp:1106
+#: src/gui/preferences.cpp:1117
 msgid "Calculating trash size…"
 msgstr ""
 
-#: src/gui/preferences.cpp:1107
+#: src/gui/preferences.cpp:1118
 msgid "Trash:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1112
+#: src/gui/preferences.cpp:1123
 #, c-format
 msgid "The trash currently uses %s."
 msgstr ""
 
-#: src/gui/preferences.cpp:1114
+#: src/gui/preferences.cpp:1125
 msgid "_Empty Trash Now"
 msgstr ""
 
-#: src/gui/preferences.cpp:1127 src/gui/preferences.cpp:1194
+#: src/gui/preferences.cpp:1138 src/gui/preferences.cpp:1205
 msgid "Vim Mode"
 msgstr ""
 
-#: src/gui/preferences.cpp:1128
+#: src/gui/preferences.cpp:1139
 msgid "Vim mode:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1129
+#: src/gui/preferences.cpp:1140
 msgid "Use Vim-like keys in the views"
 msgstr ""
 
-#: src/gui/preferences.cpp:1130
+#: src/gui/preferences.cpp:1141
 msgid ""
 "Normal mode moves with h j k l and runs the keys below; v, V and Ctrl+V "
 "select; i and a rename (insert mode); Esc goes back to normal mode; : opens "
@@ -3054,37 +3140,37 @@ msgid ""
 "usual meaning."
 msgstr ""
 
-#: src/gui/preferences.cpp:1133
+#: src/gui/preferences.cpp:1144
 msgid "Leader key:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1147
+#: src/gui/preferences.cpp:1158
 msgid "<leader> in the keys below, e.g. <Space> or ,"
 msgstr ""
 
-#: src/gui/preferences.cpp:1148
+#: src/gui/preferences.cpp:1159
 msgid "Wait for more keys:"
 msgstr ""
 
-#: src/gui/preferences.cpp:1150
+#: src/gui/preferences.cpp:1161
 msgid "ms (dd after d, gg after g)"
 msgstr ""
 
-#: src/gui/preferences.cpp:1151
+#: src/gui/preferences.cpp:1162
 msgid "Keys"
 msgstr ""
 
-#: src/gui/preferences.cpp:1152
+#: src/gui/preferences.cpp:1163
 msgid ""
 "Vim notation, several separated by spaces: h, gg, <C-v>, <CR>, <Esc>, "
 "<leader>t. Leave a field empty for the default."
 msgstr ""
 
-#: src/gui/preferences.cpp:1186 src/gui/vimmode.cpp:56
+#: src/gui/preferences.cpp:1197 src/gui/vimmode.cpp:56
 msgid "Command line"
 msgstr ""
 
-#: src/gui/preferences.cpp:1187
+#: src/gui/preferences.cpp:1198
 msgid ""
 ":q closes the window (:q! without asking about its tabs), :qa quits "
 "Beluga, :e or :cd PATH opens a folder, :tabnew "
@@ -3094,7 +3180,7 @@ msgid ""
 "type, :pwd, :term, :du, :help, :!COMMAND runs a shell command in the folder."
 msgstr ""
 
-#: src/gui/preferences.cpp:1204
+#: src/gui/preferences.cpp:1215
 msgid "Keyboard Shortcuts"
 msgstr ""
 
@@ -3327,37 +3413,37 @@ msgstr ""
 msgid "--- separator ---"
 msgstr ""
 
-#: src/gui/toolbar.cpp:229
+#: src/gui/toolbar.cpp:225
 msgid ""
 "Actions above the location bar in the list sit left of it, the others right "
 "of it. * marks actions that aren't where the default tool bar has them."
 msgstr ""
 
-#: src/gui/toolbar.cpp:240
+#: src/gui/toolbar.cpp:236
 msgid "A_vailable actions:"
 msgstr ""
 
-#: src/gui/toolbar.cpp:247
+#: src/gui/toolbar.cpp:243
 msgid "Add to the tool bar"
 msgstr ""
 
-#: src/gui/toolbar.cpp:248
+#: src/gui/toolbar.cpp:244
 msgid "Remove from the tool bar"
 msgstr ""
 
-#: src/gui/toolbar.cpp:249
+#: src/gui/toolbar.cpp:245
 msgid "Move up (left on the tool bar)"
 msgstr ""
 
-#: src/gui/toolbar.cpp:250
+#: src/gui/toolbar.cpp:246
 msgid "Move down (right on the tool bar)"
 msgstr ""
 
-#: src/gui/toolbar.cpp:253
+#: src/gui/toolbar.cpp:249
 msgid "C_urrent actions:"
 msgstr ""
 
-#: src/gui/toolbar.cpp:257
+#: src/gui/toolbar.cpp:253
 msgid "_Defaults"
 msgstr ""
 
@@ -3432,7 +3518,7 @@ msgstr ""
 msgid "Not counted yet"
 msgstr ""
 
-#: src/gui/view.cpp:829 src/gui/viewcontainer.cpp:581
+#: src/gui/view.cpp:829 src/gui/viewcontainer.cpp:584
 msgid "Searching…"
 msgstr ""
 
@@ -3483,26 +3569,26 @@ msgstr ""
 msgid "Pr_operties"
 msgstr ""
 
-#: src/gui/viewcontainer.cpp:453
+#: src/gui/viewcontainer.cpp:456
 #, c-format
 msgid "The folder “%s” no longer exists."
 msgstr ""
 
-#: src/gui/viewcontainer.cpp:564
+#: src/gui/viewcontainer.cpp:567
 #, c-format
 msgid "“%s” selected (%s%s)"
 msgstr ""
 
-#: src/gui/viewcontainer.cpp:577
+#: src/gui/viewcontainer.cpp:580
 #, c-format
 msgid "%s selected"
 msgstr ""
 
-#: src/gui/viewcontainer.cpp:583
+#: src/gui/viewcontainer.cpp:586
 msgid "Loading folder…"
 msgstr ""
 
-#: src/gui/viewcontainer.cpp:594
+#: src/gui/viewcontainer.cpp:597
 #, c-format
 msgid "%d selected"
 msgid_plural "%d selected"

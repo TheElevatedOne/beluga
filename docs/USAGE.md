@@ -136,6 +136,24 @@ all folders. "All folders" also makes every folder's own view older than that mo
 With **Configure Beluga → View → General → Display style → Remember display style for each folder**, every folder
 you change remembers its own view, as in Dolphin.
 
+## Renaming several items
+
+<kbd>F2</kbd> with more than one item selected opens **Rename Items**. The list on the right shows every old and
+new name while you type; **Rename** stays disabled while two names would be the same, a name is already taken in
+the folder, is empty or contains `/`. The steps are applied in this order, each one optional:
+
+| Step | What it does |
+| --- | --- |
+| **Name** | a template: `[N]` the old name, `[E]` the extension, `#` or `[C]` a number, `[D]` the date modified (`2026-12-26`). `Holiday ###` gives `Holiday 001`, `Holiday 002`, …; a text without `[N]` and without a number gets the number appended |
+| **Start numbering at**, **Step**, **Digits** | the first number, the distance to the next, and the least number of digits (`#` repeated does the same) |
+| **Find** / **Replace with** | replaces every occurrence; optionally ignoring case, or as a regular expression (`\1` in the replacement is the first group) |
+| **Remove characters** | so many characters from a position, counted from the start or from the end |
+| **Insert** | a text at a position: `0` is the start, or the end with **Count from the end** |
+| **Case** | lower case, UPPER CASE or Title Case, for the name, the extension or both |
+
+Extensions are kept (`.tar.gz` counts as one); only **Case** can change them. Names may be swapped (`a` ↔ `b`).
+The whole rename is one step for **Undo**.
+
 ## Search and Disk Usage
 
 Name and type searches in your home folder answer from Beluga's own index of names, hidden folders included. Measured
@@ -166,9 +184,40 @@ The **Devices** section of the Places panel lists what is plugged in. It updates
 | Network and FUSE mounts (NFS, CIFS, sshfs, rclone) | the mount table | opens it |
 
 A phone opens like a drive: the path starts with its name (**Pixel 8 › Internal storage › DCIM**), and the
-editable location shows the folder it is mounted at, not an `mtp://` address. The path of a drive starts with
+editable location shows a folder, not an `mtp://` address. The path of a drive starts with
 its name too when **Show full path inside location bar** is off. On a phone, pick **File transfer**
 in the USB notification first; a locked phone shows up empty.
+
+### A path that stays the same for phones and cameras
+
+gvfs names the folder of a phone after what the phone reports (`/run/user/1000/gvfs/mtp:host=…`), so the path can
+differ from one connection to the next. While a phone or camera is mounted, Beluga keeps a link to that folder
+under a fixed name:
+
+```
+/run/user/1000/beluga/Pixel_8/Internal storage/DCIM
+```
+
+- The name is the device's name with everything but letters, digits, `.` and `-` turned into `_`.
+- It is remembered per device (USB vendor, product and serial number) in `~/.config/beluga/devices.conf`. Two
+  devices with the same name that are connected together get `Pixel_8` and `Pixel_8-2`.
+- This is the path the location bar shows and **Copy Location** copies. Typed, bookmarked or given on the command
+  line, it opens the phone.
+- The link exists while the device is mounted and a Beluga (a window or `beluga --daemon`) runs. It needs
+  `gvfs-fuse`, as the gvfs folder does.
+
+### Mounting automatically
+
+**Configure Beluga → Interface → Devices** (all off by default):
+
+| Setting | What it does |
+| --- | --- |
+| **Mount removable devices when they are plugged in** | USB sticks, card readers and external drives are mounted as soon as they appear |
+| **Also connect phones and cameras** | the same for MTP, PTP and iOS devices |
+| **Show the device in a new tab** | the mounted device opens in a new tab of the window you used last |
+
+It works while Beluga runs (a window, or `beluga --daemon`). Devices that were already plugged in when Beluga
+started, devices you unmounted yourself, hidden devices and encrypted volumes are left alone.
 
 The context menu of a device has **Mount** or **Unlock**, **Unmount**, **Safely Remove** and **Hide**.
 **Safely Remove** unmounts every volume of the drive, locks encrypted ones, ejects and powers the drive off.

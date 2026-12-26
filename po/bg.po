@@ -759,8 +759,77 @@ msgstr "Името не може да съдържа „/“."
 msgid "A name starting with a dot is hidden."
 msgstr "Име, започващо с точка, е скрито."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Някои нови имена са еднакви, вече съществуват или са невалидни."
+
 msgid "Some items could not be renamed."
 msgstr "Някои елементи не могат да бъдат преименувани."
+
+msgid "Rename Items"
+msgstr "Преименуване на елементи"
+
+msgid "Name:"
+msgstr "Име:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] е старото име, [E] разширението, # или [C] число, [D] датата на промяна. Разширенията се запазват."
+
+msgid "Start numbering at:"
+msgstr "Начало на номерирането от:"
+
+msgid "Step:"
+msgstr "Стъпка:"
+
+msgid "Digits:"
+msgstr "Цифри:"
+
+msgid "Find:"
+msgstr "Търсене:"
+
+msgid "Replace with:"
+msgstr "Замяна с:"
+
+msgid "Regular expression"
+msgstr "Регулярен израз"
+
+msgid "Ignore case"
+msgstr "Без значение от регистъра"
+
+msgid "Remove characters:"
+msgstr "Премахване на знаци:"
+
+msgid "At position:"
+msgstr "На позиция:"
+
+msgid "Count from the end"
+msgstr "Броене от края"
+
+msgid "Insert text:"
+msgstr "Вмъкване на текст:"
+
+msgid "Unchanged"
+msgstr "Непроменен"
+
+msgid "lower case"
+msgstr "малки букви"
+
+msgid "UPPER CASE"
+msgstr "ГЛАВНИ БУКВИ"
+
+msgid "Title Case"
+msgstr "Главни Начални Букви"
+
+msgid "Case:"
+msgstr "Регистър:"
+
+msgid "Name and extension"
+msgstr "Име и разширение"
+
+msgid "Apply to:"
+msgstr "Прилагане към:"
+
+msgid "_Rename"
+msgstr "_Преименуване"
 
 msgid "Rename Item"
 msgstr "Преименуване на елемент"
@@ -768,9 +837,6 @@ msgstr "Преименуване на елемент"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "Преименуване на „%s“ на:"
-
-msgid "_Rename"
-msgstr "_Преименуване"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -782,22 +848,6 @@ msgstr "Да се промени ли типът на файла?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "Преименуването на „%s“ на „%s“ променя разширението му."
-
-msgid "Rename Items"
-msgstr "Преименуване на елементи"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Преименуване на %zu избрани елемента на:"
-
-msgid "New name #"
-msgstr "Ново име #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# се заменя с възходящи числа; използвайте ## за водещи нули. Разширенията се запазват."
-
-msgid "Start numbering at:"
-msgstr "Начало на номерирането от:"
 
 msgid "_Move Here"
 msgstr "_Преместване тук"
@@ -879,9 +929,6 @@ msgstr "Ключов файл:"
 
 msgid "Folder:"
 msgstr "Папка:"
-
-msgid "Name:"
-msgstr "Име:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Въведете или поставете адрес, за да попълните полетата отгоре."
@@ -1936,6 +1983,22 @@ msgstr "Панел „Места“:"
 
 msgid "Icon size:"
 msgstr "Размер на икона:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Монтиране на преносимите устройства при включването им"
+
+msgid "Also connect phones and cameras"
+msgstr "Свързване и на телефони и фотоапарати"
+
+msgid "Show the device in a new tab"
+msgstr "Показване на устройството в нов раздел"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Само докато Beluga работи. Шифрованите устройства не се отключват."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "Телефон или фотоапарат получава и папка, чийто път остава един и същ: %s"
 
 msgid "Status & Location bars"
 msgstr "Ленти на състоянието и местоположението"

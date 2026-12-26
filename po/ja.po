@@ -766,8 +766,77 @@ msgstr "名前に「/」は使えません。"
 msgid "A name starting with a dot is hidden."
 msgstr "ドットで始まる名前は隠しファイルになります。"
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "新しい名前の一部が重複しているか、既に存在するか、無効です。"
+
 msgid "Some items could not be renamed."
 msgstr "名前を変更できなかった項目があります。"
+
+msgid "Rename Items"
+msgstr "複数のアイテムの名前を変更"
+
+msgid "Name:"
+msgstr "名前(N):"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] は元の名前、[E] は拡張子、# または [C] は番号、[D] は更新日です。拡張子は保持されます。"
+
+msgid "Start numbering at:"
+msgstr "番号の開始値:"
+
+msgid "Step:"
+msgstr "増分:"
+
+msgid "Digits:"
+msgstr "桁数:"
+
+msgid "Find:"
+msgstr "検索:"
+
+msgid "Replace with:"
+msgstr "置換後の文字列:"
+
+msgid "Regular expression"
+msgstr "正規表現"
+
+msgid "Ignore case"
+msgstr "大文字と小文字を区別しない"
+
+msgid "Remove characters:"
+msgstr "文字を削除:"
+
+msgid "At position:"
+msgstr "位置:"
+
+msgid "Count from the end"
+msgstr "末尾から数える"
+
+msgid "Insert text:"
+msgstr "テキストを挿入:"
+
+msgid "Unchanged"
+msgstr "未変更"
+
+msgid "lower case"
+msgstr "小文字"
+
+msgid "UPPER CASE"
+msgstr "大文字"
+
+msgid "Title Case"
+msgstr "単語の先頭を大文字"
+
+msgid "Case:"
+msgstr "大文字/小文字:"
+
+msgid "Name and extension"
+msgstr "名前と拡張子"
+
+msgid "Apply to:"
+msgstr "適用する:"
+
+msgid "_Rename"
+msgstr "名前を変更(_R)"
 
 msgid "Rename Item"
 msgstr "アイテムの名前を変更"
@@ -775,9 +844,6 @@ msgstr "アイテムの名前を変更"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "「%s」の新しい名前:"
-
-msgid "_Rename"
-msgstr "名前を変更(_R)"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -789,22 +855,6 @@ msgstr "ファイルの種類を変更しますか?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "「%s」を「%s」に変更すると拡張子が変わります。"
-
-msgid "Rename Items"
-msgstr "複数のアイテムの名前を変更"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "選択した %zu 個の項目の新しい名前:"
-
-msgid "New name #"
-msgstr "新しい名前 #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# は昇順の番号に置き換えられます。先頭をゼロで埋めるには ## を使います。拡張子は保持されます。"
-
-msgid "Start numbering at:"
-msgstr "番号の開始値:"
 
 msgid "_Move Here"
 msgstr "ここに移動(_M)"
@@ -886,9 +936,6 @@ msgstr "鍵ファイル:"
 
 msgid "Folder:"
 msgstr "フォルダ:"
-
-msgid "Name:"
-msgstr "名前(N):"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "アドレスを入力または貼り付けると上の欄が埋まります。"
@@ -1939,6 +1986,22 @@ msgstr "場所パネル:"
 
 msgid "Icon size:"
 msgstr "アイコンサイズ:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "リムーバブルデバイスを接続時にマウントする"
+
+msgid "Also connect phones and cameras"
+msgstr "スマートフォンとカメラも接続する"
+
+msgid "Show the device in a new tab"
+msgstr "デバイスを新しいタブで表示する"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Beluga の実行中のみ有効です。暗号化されたデバイスのロックは解除されません。"
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "スマートフォンやカメラには、パスが変わらないフォルダも用意されます: %s"
 
 msgid "Status & Location bars"
 msgstr "ステータスバーと場所バー"

@@ -784,8 +784,77 @@ msgstr "لا يمكن أن يحتوي الاسم على ”/“."
 msgid "A name starting with a dot is hidden."
 msgstr "الاسم الذي يبدأ بنقطة يكون مخفيًا."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "بعض الأسماء الجديدة متطابقة أو موجودة مسبقًا أو غير صالحة."
+
 msgid "Some items could not be renamed."
 msgstr "تعذّر تغيير اسم بعض العناصر."
+
+msgid "Rename Items"
+msgstr "تغيير التّسمية"
+
+msgid "Name:"
+msgstr "الاسم:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] هو الاسم القديم، [E] الامتداد، # أو [C] رقم، [D] تاريخ التعديل. يُحتفظ بالامتدادات."
+
+msgid "Start numbering at:"
+msgstr "ابدأ الترقيم من:"
+
+msgid "Step:"
+msgstr "الخطوة:"
+
+msgid "Digits:"
+msgstr "الخانات:"
+
+msgid "Find:"
+msgstr "ابحث:"
+
+msgid "Replace with:"
+msgstr "استبدل بـ:"
+
+msgid "Regular expression"
+msgstr "تعبير نمطيّ"
+
+msgid "Ignore case"
+msgstr "تجاهل حالة الأحرف"
+
+msgid "Remove characters:"
+msgstr "أزل محارف:"
+
+msgid "At position:"
+msgstr "عند الموضع:"
+
+msgid "Count from the end"
+msgstr "عُدّ من النهاية"
+
+msgid "Insert text:"
+msgstr "أدرج نصًا:"
+
+msgid "Unchanged"
+msgstr "غير معدل"
+
+msgid "lower case"
+msgstr "أحرف صغيرة"
+
+msgid "UPPER CASE"
+msgstr "أحرف كبيرة"
+
+msgid "Title Case"
+msgstr "بداية كل كلمة كبيرة"
+
+msgid "Case:"
+msgstr "حالة الأحرف:"
+
+msgid "Name and extension"
+msgstr "الاسم والامتداد"
+
+msgid "Apply to:"
+msgstr "طبّق على:"
+
+msgid "_Rename"
+msgstr "_غيّر الاسم"
 
 msgid "Rename Item"
 msgstr "تغيير التّسمية"
@@ -793,9 +862,6 @@ msgstr "تغيير التّسمية"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "غيّر اسم ”%s“ إلى:"
-
-msgid "_Rename"
-msgstr "_غيّر الاسم"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -807,22 +873,6 @@ msgstr "أتريد تغيير نوع الملف؟"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "تغيير اسم ”%s“ إلى ”%s“ يغيّر امتداده."
-
-msgid "Rename Items"
-msgstr "تغيير التّسمية"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "غيّر أسماء العناصر المحددة (%zu) إلى:"
-
-msgid "New name #"
-msgstr "الاسم الجديد #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "يُستبدل # بأرقام متصاعدة؛ استخدم ## للأصفار البادئة. تبقى الامتدادات كما هي."
-
-msgid "Start numbering at:"
-msgstr "ابدأ الترقيم من:"
 
 msgid "_Move Here"
 msgstr "ا_نقل إلى هنا"
@@ -904,9 +954,6 @@ msgstr "ملف مفتاح:"
 
 msgid "Folder:"
 msgstr "مجلد:"
-
-msgid "Name:"
-msgstr "الاسم:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "اكتب عنوانًا أو الصقه لملء الحقول أعلاه."
@@ -1977,6 +2024,22 @@ msgstr "لوحة الأماكن:"
 
 msgid "Icon size:"
 msgstr "حجم الأيقونة:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "ضمّ الأجهزة القابلة للإزالة عند وصلها"
+
+msgid "Also connect phones and cameras"
+msgstr "صِل الهواتف والكاميرات أيضًا"
+
+msgid "Show the device in a new tab"
+msgstr "أظهر الجهاز في لسان جديد"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "فقط أثناء عمل Beluga. لا تُفتح الأجهزة المعمّاة."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "يحصل الهاتف أو الكاميرا أيضًا على مجلد يبقى مساره ثابتًا: %s"
 
 msgid "Status & Location bars"
 msgstr "شريطا الحالة والمكان"

@@ -753,8 +753,77 @@ msgstr "名称不能包含“/”。"
 msgid "A name starting with a dot is hidden."
 msgstr "以点开头的名称是隐藏的。"
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "部分新名称相同、已存在或无效。"
+
 msgid "Some items could not be renamed."
 msgstr "有些项目无法重命名。"
+
+msgid "Rename Items"
+msgstr "重命名项目"
+
+msgid "Name:"
+msgstr "名称(N)："
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] 是原名称，[E] 是扩展名，# 或 [C] 是编号，[D] 是修改日期。扩展名保持不变。"
+
+msgid "Start numbering at:"
+msgstr "编号起始值："
+
+msgid "Step:"
+msgstr "步长："
+
+msgid "Digits:"
+msgstr "位数："
+
+msgid "Find:"
+msgstr "查找："
+
+msgid "Replace with:"
+msgstr "替换为："
+
+msgid "Regular expression"
+msgstr "正则表达式"
+
+msgid "Ignore case"
+msgstr "忽略大小写"
+
+msgid "Remove characters:"
+msgstr "删除字符："
+
+msgid "At position:"
+msgstr "位置："
+
+msgid "Count from the end"
+msgstr "从末尾计数"
+
+msgid "Insert text:"
+msgstr "插入文本："
+
+msgid "Unchanged"
+msgstr "不改变"
+
+msgid "lower case"
+msgstr "小写"
+
+msgid "UPPER CASE"
+msgstr "大写"
+
+msgid "Title Case"
+msgstr "单词首字母大写"
+
+msgid "Case:"
+msgstr "大小写："
+
+msgid "Name and extension"
+msgstr "名称和扩展名"
+
+msgid "Apply to:"
+msgstr "应用到："
+
+msgid "_Rename"
+msgstr "重命名(_R)"
 
 msgid "Rename Item"
 msgstr "重命名项目"
@@ -762,9 +831,6 @@ msgstr "重命名项目"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "将“%s”重命名为："
-
-msgid "_Rename"
-msgstr "重命名(_R)"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -776,22 +842,6 @@ msgstr "更改文件类型？"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "将“%s”重命名为“%s”会改变其扩展名。"
-
-msgid "Rename Items"
-msgstr "重命名项目"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "将选中的 %zu 个项目重命名为："
-
-msgid "New name #"
-msgstr "新文件名 #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# 会被替换为递增的数字；使用 ## 补前导零。扩展名保持不变。"
-
-msgid "Start numbering at:"
-msgstr "编号起始值："
 
 msgid "_Move Here"
 msgstr "移动到此处(_M)"
@@ -873,9 +923,6 @@ msgstr "密钥文件："
 
 msgid "Folder:"
 msgstr "文件夹:"
-
-msgid "Name:"
-msgstr "名称(N)："
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "输入或粘贴地址以填写上面的字段。"
@@ -1926,6 +1973,22 @@ msgstr "位置面板："
 
 msgid "Icon size:"
 msgstr "图标大小:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "插入可移动设备时自动挂载"
+
+msgid "Also connect phones and cameras"
+msgstr "同时连接手机和相机"
+
+msgid "Show the device in a new tab"
+msgstr "在新标签页中显示设备"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "仅在 Beluga 运行时有效。加密设备不会被解锁。"
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "手机或相机还会获得一个路径保持不变的文件夹：%s"
 
 msgid "Status & Location bars"
 msgstr "状态栏和位置栏"

@@ -15,13 +15,15 @@ panels, tabs, split view and shortcuts, without Qt, KDE Frameworks or libadwaita
   view per folder saved in the folder's `.directory` file, so it moves with the folder.
 - **Tabs and split view**, with copy and move to the other view.
 - **Panels**: Places, Folders tree, Information (previews, audio/video details through FFmpeg).
-- **File operations** in the background with conflict dialogs, batch rename and undo/redo.
+- **File operations** in the background with conflict dialogs and undo/redo. Batch rename with a live preview:
+  templates, numbering, find and replace (also regular expressions), insert, remove, change case.
 - **Trash without gvfs**, with age and size limits, optionally kept on the home drive.
 - **Search without Baloo**: an index of your home folder answers name searches in about 10 ms.
 - **Disk Usage**: a dust-like tree of what takes the space, and an optional Details column.
 - **Archives as folders** (zip, tar, 7z, rar, ISO) through libarchive, read only.
 - **Devices**: USB drives, encrypted (LUKS) volumes, phones and cameras (MTP, PTP, iOS through gvfs) and network
-  mounts, with mount, unlock, unmount and Safely Remove.
+  mounts, with mount, unlock, unmount and Safely Remove; optional automount, and a path for phones that stays the
+  same between connections.
 - **Folder icons**, **custom context menu actions**, **Act as Administrator** (polkit).
 - **File chooser** for other programs through xdg-desktop-portal.
 - **Vim mode** (off by default).

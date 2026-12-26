@@ -764,8 +764,77 @@ msgstr "El nom no pot contenir «/»."
 msgid "A name starting with a dot is hidden."
 msgstr "Un nom que comença amb un punt queda ocult."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Alguns noms nous són iguals, ja existeixen o no són vàlids."
+
 msgid "Some items could not be renamed."
 msgstr "No s'han pogut reanomenar alguns elements."
+
+msgid "Rename Items"
+msgstr "Reanomenar els elements"
+
+msgid "Name:"
+msgstr "Nom:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] és el nom antic, [E] l'extensió, # o [C] un número, [D] la data de modificació. Les extensions es conserven."
+
+msgid "Start numbering at:"
+msgstr "Comença la numeració a:"
+
+msgid "Step:"
+msgstr "Pas:"
+
+msgid "Digits:"
+msgstr "Dígits:"
+
+msgid "Find:"
+msgstr "Cerca:"
+
+msgid "Replace with:"
+msgstr "Substitueix per:"
+
+msgid "Regular expression"
+msgstr "Expressió regular"
+
+msgid "Ignore case"
+msgstr "Ignora majúscules i minúscules"
+
+msgid "Remove characters:"
+msgstr "Elimina caràcters:"
+
+msgid "At position:"
+msgstr "A la posició:"
+
+msgid "Count from the end"
+msgstr "Compta des del final"
+
+msgid "Insert text:"
+msgstr "Insereix text:"
+
+msgid "Unchanged"
+msgstr "Sense canvis"
+
+msgid "lower case"
+msgstr "minúscules"
+
+msgid "UPPER CASE"
+msgstr "MAJÚSCULES"
+
+msgid "Title Case"
+msgstr "Inicials En Majúscula"
+
+msgid "Case:"
+msgstr "Majúscules:"
+
+msgid "Name and extension"
+msgstr "Nom i extensió"
+
+msgid "Apply to:"
+msgstr "Aplica a:"
+
+msgid "_Rename"
+msgstr "_Reanomena"
 
 msgid "Rename Item"
 msgstr "Reanomena l'element"
@@ -773,9 +842,6 @@ msgstr "Reanomena l'element"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "Reanomena «%s» a:"
-
-msgid "_Rename"
-msgstr "_Reanomena"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -787,22 +853,6 @@ msgstr "Voleu canviar el tipus del fitxer?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "Reanomenar «%s» a «%s» canvia la seva extensió."
-
-msgid "Rename Items"
-msgstr "Reanomenar els elements"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Reanomena els %zu elements seleccionats a:"
-
-msgid "New name #"
-msgstr "Nom nou #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# se substitueix per números ascendents; useu ## per a zeros a l'esquerra. Les extensions es mantenen."
-
-msgid "Start numbering at:"
-msgstr "Comença la numeració a:"
 
 msgid "_Move Here"
 msgstr "_Mou aquí"
@@ -884,9 +934,6 @@ msgstr "Fitxer de clau:"
 
 msgid "Folder:"
 msgstr "Carpeta:"
-
-msgid "Name:"
-msgstr "Nom:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Escriviu o enganxeu una adreça per a omplir els camps de dalt."
@@ -1941,6 +1988,22 @@ msgstr "Plafó de llocs:"
 
 msgid "Icon size:"
 msgstr "Mida de la icona:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Munta els dispositius extraïbles quan es connectin"
+
+msgid "Also connect phones and cameras"
+msgstr "Connecta també telèfons i càmeres"
+
+msgid "Show the device in a new tab"
+msgstr "Mostra el dispositiu en una pestanya nova"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Només mentre el Beluga s'està executant. Els dispositius encriptats no es desbloquegen."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "Un telèfon o una càmera rep també una carpeta amb un camí que no canvia: %s"
 
 msgid "Status & Location bars"
 msgstr "Barres d'estat i d'ubicació"

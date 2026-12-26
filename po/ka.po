@@ -759,8 +759,77 @@ msgstr "სახელი „/“-ს ვერ შეიცავს."
 msgid "A name starting with a dot is hidden."
 msgstr "წერტილით დაწყებული სახელი დამალულია."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "ზოგიერთი ახალი სახელი ერთნაირია, უკვე არსებობს ან არასწორია."
+
 msgid "Some items could not be renamed."
 msgstr "ზოგიერთი ელემენტის სახელის გადარქმევა ვერ მოხერხდა."
+
+msgid "Rename Items"
+msgstr "ჩანაწერების სახელის გადარქმევა"
+
+msgid "Name:"
+msgstr "სახელი:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] ძველი სახელია, [E] გაფართოება, # ან [C] რიცხვი, [D] ცვლილების თარიღი. გაფართოებები შენარჩუნდება."
+
+msgid "Start numbering at:"
+msgstr "დანომვრის დაწყება:"
+
+msgid "Step:"
+msgstr "ბიჯი:"
+
+msgid "Digits:"
+msgstr "ციფრები:"
+
+msgid "Find:"
+msgstr "ძებნა:"
+
+msgid "Replace with:"
+msgstr "ჩანაცვლება:"
+
+msgid "Regular expression"
+msgstr "რეგულარული გამოსახულება"
+
+msgid "Ignore case"
+msgstr "რეგისტრის იგნორირება"
+
+msgid "Remove characters:"
+msgstr "სიმბოლოების წაშლა:"
+
+msgid "At position:"
+msgstr "პოზიციაზე:"
+
+msgid "Count from the end"
+msgstr "ათვლა ბოლოდან"
+
+msgid "Insert text:"
+msgstr "ტექსტის ჩასმა:"
+
+msgid "Unchanged"
+msgstr "შეუცვლელი"
+
+msgid "lower case"
+msgstr "პატარა ასოები"
+
+msgid "UPPER CASE"
+msgstr "დიდი ასოები"
+
+msgid "Title Case"
+msgstr "სიტყვები დიდი ასოთი"
+
+msgid "Case:"
+msgstr "რეგისტრი:"
+
+msgid "Name and extension"
+msgstr "სახელი და გაფართოება"
+
+msgid "Apply to:"
+msgstr "გადატარება:"
+
+msgid "_Rename"
+msgstr "_სახელის გადარქმევა"
 
 msgid "Rename Item"
 msgstr "ჩანაწერის სახელის გადარქმევა"
@@ -768,9 +837,6 @@ msgstr "ჩანაწერის სახელის გადარქმ�
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "„%s“-ის სახელის გადარქმევა:"
-
-msgid "_Rename"
-msgstr "_სახელის გადარქმევა"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -782,22 +848,6 @@ msgstr "შევცვალო ფაილის ტიპი?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "„%s“-ის „%s“-ად გადარქმევა მის გაფართოებას ცვლის."
-
-msgid "Rename Items"
-msgstr "ჩანაწერების სახელის გადარქმევა"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "%zu მონიშნული ელემენტის სახელის გადარქმევა:"
-
-msgid "New name #"
-msgstr "ახალი სახელი #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# იცვლება ზრდადი რიცხვებით; წინა ნულებისთვის გამოიყენეთ ##. გაფართოებები ნარჩუნდება."
-
-msgid "Start numbering at:"
-msgstr "დანომვრის დაწყება:"
 
 msgid "_Move Here"
 msgstr "აქ _გადატანა"
@@ -879,9 +929,6 @@ msgstr "გასაღების ფაილი:"
 
 msgid "Folder:"
 msgstr "საქაღალდე:"
-
-msgid "Name:"
-msgstr "სახელი:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "ზემოთ ველების შესავსებად აკრიფეთ ან ჩასვით მისამართი."
@@ -1936,6 +1983,22 @@ msgstr "ადგილების პანელი:"
 
 msgid "Icon size:"
 msgstr "ხატულების ზომა:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "მოხსნადი მოწყობილობების მიმაგრება შეერთებისას"
+
+msgid "Also connect phones and cameras"
+msgstr "ტელეფონებისა და კამერების დაკავშირებაც"
+
+msgid "Show the device in a new tab"
+msgstr "მოწყობილობის ჩვენება ახალ ჩანართში"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "მხოლოდ მაშინ, როცა Beluga გაშვებულია. დაშიფრული მოწყობილობები არ განიბლოკება."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "ტელეფონი ან კამერა ასევე იღებს საქაღალდეს, რომლის ბილიკი უცვლელი რჩება: %s"
 
 msgid "Status & Location bars"
 msgstr "მდგომარეობის და მდებარეობის ზოლები"

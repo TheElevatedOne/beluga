@@ -774,8 +774,77 @@ msgstr "השם לא יכול להכיל „/”."
 msgid "A name starting with a dot is hidden."
 msgstr "שם שמתחיל בנקודה מוסתר."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "חלק מהשמות החדשים זהים, כבר קיימים או אינם תקינים."
+
 msgid "Some items could not be renamed."
 msgstr "לא ניתן היה לשנות את שמם של חלק מהפריטים."
+
+msgid "Rename Items"
+msgstr "שינוי שמות פריטים"
+
+msgid "Name:"
+msgstr "שם:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] הוא השם הישן, [E] הסיומת, # או [C] מספר, [D] תאריך השינוי. הסיומות נשמרות."
+
+msgid "Start numbering at:"
+msgstr "התחלת המספור מ:"
+
+msgid "Step:"
+msgstr "צעד:"
+
+msgid "Digits:"
+msgstr "ספרות:"
+
+msgid "Find:"
+msgstr "חיפוש:"
+
+msgid "Replace with:"
+msgstr "החלפה ב־:"
+
+msgid "Regular expression"
+msgstr "ביטוי רגולרי"
+
+msgid "Ignore case"
+msgstr "התעלמות מרישיות"
+
+msgid "Remove characters:"
+msgstr "הסרת תווים:"
+
+msgid "At position:"
+msgstr "במיקום:"
+
+msgid "Count from the end"
+msgstr "ספירה מהסוף"
+
+msgid "Insert text:"
+msgstr "הוספת טקסט:"
+
+msgid "Unchanged"
+msgstr "ללא שינוי"
+
+msgid "lower case"
+msgstr "אותיות קטנות"
+
+msgid "UPPER CASE"
+msgstr "אותיות גדולות"
+
+msgid "Title Case"
+msgstr "אות ראשונה גדולה"
+
+msgid "Case:"
+msgstr "רישיות:"
+
+msgid "Name and extension"
+msgstr "שם וסיומת"
+
+msgid "Apply to:"
+msgstr "החלה על:"
+
+msgid "_Rename"
+msgstr "_שינוי שם"
 
 msgid "Rename Item"
 msgstr "שינוי שם פריט"
@@ -783,9 +852,6 @@ msgstr "שינוי שם פריט"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "שינוי השם של „%s” ל:"
-
-msgid "_Rename"
-msgstr "_שינוי שם"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -797,22 +863,6 @@ msgstr "לשנות את סוג הקובץ?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "שינוי השם של „%s” ל־„%s” משנה את הסיומת שלו."
-
-msgid "Rename Items"
-msgstr "שינוי שמות פריטים"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "שינוי השם של %zu הפריטים הנבחרים ל:"
-
-msgid "New name #"
-msgstr "שם חדש #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# מוחלף במספרים עולים; יש להשתמש ב־## לאפסים מובילים. הסיומות נשמרות."
-
-msgid "Start numbering at:"
-msgstr "התחלת המספור מ:"
 
 msgid "_Move Here"
 msgstr "ה_עברה לכאן"
@@ -894,9 +944,6 @@ msgstr "קובץ מפתח:"
 
 msgid "Folder:"
 msgstr "תיקייה:"
-
-msgid "Name:"
-msgstr "שם:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "יש להקליד או להדביק כתובת כדי למלא את השדות שלמעלה."
@@ -1959,6 +2006,22 @@ msgstr "לוח מקומות:"
 
 msgid "Icon size:"
 msgstr "גודל סמלים:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "עיגון התקנים נשלפים עם חיבורם"
+
+msgid "Also connect phones and cameras"
+msgstr "חיבור גם של טלפונים ומצלמות"
+
+msgid "Show the device in a new tab"
+msgstr "הצגת ההתקן בלשונית חדשה"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "רק כאשר Beluga פועל. התקנים מוצפנים אינם נפתחים."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "טלפון או מצלמה מקבלים גם תיקייה שהנתיב שלה נשאר קבוע: %s"
 
 msgid "Status & Location bars"
 msgstr "שורות מצב ומיקום"

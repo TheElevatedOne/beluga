@@ -755,8 +755,77 @@ msgstr "ຊື່ບໍ່ສາມາດມີ “/” ໄດ້."
 msgid "A name starting with a dot is hidden."
 msgstr "ຊື່ທີ່ຂຶ້ນຕົ້ນດ້ວຍຈຸດຈະຖືກເຊື່ອງ."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "ຊື່ໃຫມ່ບາງຊື່ຄືກັນ, ມີຢູ່ແລ້ວ ຫຼື ບໍ່ຖືກຕ້ອງ."
+
 msgid "Some items could not be renamed."
 msgstr "ບໍ່ສາມາດປ່ຽນຊື່ບາງລາຍການໄດ້."
+
+msgid "Rename Items"
+msgstr "ປ່ຽນຊື່ລາຍການ"
+
+msgid "Name:"
+msgstr "ຊື່:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] ແມ່ນຊື່ເກົ່າ, [E] ນາມສະກຸນໄຟລ໌, # ຫຼື [C] ຕົວເລກ, [D] ວັນທີແກ້ໄຂ. ນາມສະກຸນໄຟລ໌ຈະຖືກຮັກສາໄວ້."
+
+msgid "Start numbering at:"
+msgstr "ເລີ່ມນັບຈາກ:"
+
+msgid "Step:"
+msgstr "ຂັ້ນ:"
+
+msgid "Digits:"
+msgstr "ຈຳນວນຫຼັກ:"
+
+msgid "Find:"
+msgstr "ຊອກຫາ:"
+
+msgid "Replace with:"
+msgstr "ແທນທີ່ດ້ວຍ:"
+
+msgid "Regular expression"
+msgstr "ນິພົດປົກກະຕິ"
+
+msgid "Ignore case"
+msgstr "ບໍ່ສົນຕົວພິມໃຫຍ່-ນ້ອຍ"
+
+msgid "Remove characters:"
+msgstr "ລຶບຕົວອັກສອນ:"
+
+msgid "At position:"
+msgstr "ທີ່ຕຳແໜ່ງ:"
+
+msgid "Count from the end"
+msgstr "ນັບຈາກທ້າຍ"
+
+msgid "Insert text:"
+msgstr "ແຊກຂໍ້ຄວາມ:"
+
+msgid "Unchanged"
+msgstr "ບໍ່ປ່ຽນແປງ"
+
+msgid "lower case"
+msgstr "ຕົວພິມນ້ອຍ"
+
+msgid "UPPER CASE"
+msgstr "ຕົວພິມໃຫຍ່"
+
+msgid "Title Case"
+msgstr "ຕົວທຳອິດຂອງຄຳເປັນຕົວພິມໃຫຍ່"
+
+msgid "Case:"
+msgstr "ຕົວພິມ:"
+
+msgid "Name and extension"
+msgstr "ຊື່ ແລະ ນາມສະກຸນໄຟລ໌"
+
+msgid "Apply to:"
+msgstr "ນຳໃຊ້ກັບ:"
+
+msgid "_Rename"
+msgstr "ປ່ຽນຊື່ (_R)"
 
 msgid "Rename Item"
 msgstr "ປ່ຽນຊື່ລາຍການ"
@@ -764,9 +833,6 @@ msgstr "ປ່ຽນຊື່ລາຍການ"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "ປ່ຽນຊື່ “%s” ເປັນ:"
-
-msgid "_Rename"
-msgstr "ປ່ຽນຊື່ (_R)"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -778,22 +844,6 @@ msgstr "ປ່ຽນປະເພດໄຟລ໌ບໍ?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "ການປ່ຽນຊື່ “%s” ເປັນ “%s” ຈະປ່ຽນນາມສະກຸນຂອງມັນ."
-
-msgid "Rename Items"
-msgstr "ປ່ຽນຊື່ລາຍການ"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "ປ່ຽນຊື່ %zu ລາຍການທີ່ເລືອກເປັນ:"
-
-msgid "New name #"
-msgstr "ຊື່ໃໝ່ #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# ຈະຖືກແທນດ້ວຍຕົວເລກທີ່ເພີ່ມຂຶ້ນ; ໃຊ້ ## ສຳລັບເລກສູນນຳໜ້າ. ນາມສະກຸນຈະຖືກຮັກສາໄວ້."
-
-msgid "Start numbering at:"
-msgstr "ເລີ່ມນັບຈາກ:"
 
 msgid "_Move Here"
 msgstr "ຍ້າຍມາທີ່ນີ້ (_M)"
@@ -875,9 +925,6 @@ msgstr "ໄຟລ໌ກະແຈ:"
 
 msgid "Folder:"
 msgstr "ໂຟນເດີ:"
-
-msgid "Name:"
-msgstr "ຊື່:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "ພິມ ຫຼື ວາງທີ່ຢູ່ເພື່ອຕື່ມຊ່ອງຂ້າງເທິງ."
@@ -1928,6 +1975,22 @@ msgstr "ແຜງສະຖານທີ່:"
 
 msgid "Icon size:"
 msgstr "ຂະໜາດໄອຄອນ:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "ເມົາອຸປະກອນຖອດໄດ້ເມື່ອສຽບເຂົ້າ"
+
+msgid "Also connect phones and cameras"
+msgstr "ເຊື່ອມຕໍ່ໂທລະສັບ ແລະ ກ້ອງຖ່າຍຮູບນຳ"
+
+msgid "Show the device in a new tab"
+msgstr "ສະແດງອຸປະກອນໃນແຖບໃຫມ່"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "ສະເພາະເວລາທີ່ Beluga ກຳລັງເຮັດວຽກ. ອຸປະກອນທີ່ເຂົ້າລະຫັດຈະບໍ່ຖືກປົດລັອກ."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "ໂທລະສັບ ຫຼື ກ້ອງຖ່າຍຮູບຍັງໄດ້ຮັບໂຟນເດີທີ່ເສັ້ນທາງບໍ່ປ່ຽນ: %s"
 
 msgid "Status & Location bars"
 msgstr "ແຖບສະຖານະ ແລະ ແຖບບ່ອນ"

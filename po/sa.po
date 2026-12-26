@@ -761,8 +761,77 @@ msgstr "नाम्नि “/” न भवितुम् अर्हति�
 msgid "A name starting with a dot is hidden."
 msgstr "बिन्दुना आरभमाणं नाम गुप्तं भवति।"
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "केचन नूतननामानि समानानि सन्ति, पूर्वमेव विद्यन्ते अथवा अमान्यानि सन्ति।"
+
 msgid "Some items could not be renamed."
 msgstr "केषाञ्चित् वस्तूनां नामान्तरं कर्तुं न शक्तम्।"
+
+msgid "Rename Items"
+msgstr "द्रव्याणां नामकरणं कुर्वन्तु"
+
+msgid "Name:"
+msgstr "नामः:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] पुरातनं नाम, [E] विस्तारः, # अथवा [C] सङ्ख्या, [D] परिवर्तनस्य दिनाङ्कः। विस्ताराः रक्ष्यन्ते।"
+
+msgid "Start numbering at:"
+msgstr "अङ्कनम् अतः आरभताम्:"
+
+msgid "Step:"
+msgstr "सोपानम्:"
+
+msgid "Digits:"
+msgstr "अङ्काः:"
+
+msgid "Find:"
+msgstr "अन्वेषणम्:"
+
+msgid "Replace with:"
+msgstr "अनेन प्रतिस्थापयतु:"
+
+msgid "Regular expression"
+msgstr "नियमित-अभिव्यक्तिः"
+
+msgid "Ignore case"
+msgstr "अक्षराकारं उपेक्षताम्"
+
+msgid "Remove characters:"
+msgstr "अक्षराणि निष्कासयतु:"
+
+msgid "At position:"
+msgstr "स्थाने:"
+
+msgid "Count from the end"
+msgstr "अन्ततः गणयतु"
+
+msgid "Insert text:"
+msgstr "पाठं निवेशयतु:"
+
+msgid "Unchanged"
+msgstr "अपरिवर्तितः"
+
+msgid "lower case"
+msgstr "लघु-अक्षराणि"
+
+msgid "UPPER CASE"
+msgstr "बृहद्-अक्षराणि"
+
+msgid "Title Case"
+msgstr "प्रतिशब्दं प्रथमाक्षरं बृहत्"
+
+msgid "Case:"
+msgstr "अक्षराकारः:"
+
+msgid "Name and extension"
+msgstr "नाम विस्तारः च"
+
+msgid "Apply to:"
+msgstr "आवेदनं कुर्वन्तु :"
+
+msgid "_Rename"
+msgstr "नामान्तरं करोतु (_R)"
 
 msgid "Rename Item"
 msgstr "द्रव्यस्य नाम परिवर्तनं कुर्वन्तु"
@@ -770,9 +839,6 @@ msgstr "द्रव्यस्य नाम परिवर्तनं कु
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "“%s” इत्यस्य नूतनं नाम:"
-
-msgid "_Rename"
-msgstr "नामान्तरं करोतु (_R)"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -784,22 +850,6 @@ msgstr "सञ्चिकाप्रकारं परिवर्तयत�
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "“%s” इत्यस्य “%s” इति नामान्तरेण तस्य विस्तारः परिवर्तते।"
-
-msgid "Rename Items"
-msgstr "द्रव्याणां नामकरणं कुर्वन्तु"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "चितानां %zu वस्तूनां नूतनं नाम:"
-
-msgid "New name #"
-msgstr "नव नाम #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# वर्धमानैः अङ्कैः प्रतिस्थाप्यते; आदौ शून्यानां कृते ## प्रयुङ्क्ताम्। विस्ताराः रक्ष्यन्ते।"
-
-msgid "Start numbering at:"
-msgstr "अङ्कनम् अतः आरभताम्:"
 
 msgid "_Move Here"
 msgstr "अत्र स्थानान्तरयतु (_M)"
@@ -881,9 +931,6 @@ msgstr "कुञ्चिकासञ्चिका :"
 
 msgid "Folder:"
 msgstr "समुच्चय:"
-
-msgid "Name:"
-msgstr "नामः:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "उपरि क्षेत्राणि पूरयितुं सङ्केतं लिखतु अथवा संलग्नयतु।"
@@ -1938,6 +1985,22 @@ msgstr "स्थानपटलम्:"
 
 msgid "Icon size:"
 msgstr "चिह्न आकार:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "निष्कासनीय-यन्त्राणि संयोजने सति माउण्ट् करोतु"
+
+msgid "Also connect phones and cameras"
+msgstr "दूरवाणीः छायाचित्रयन्त्राणि च अपि संयोजयतु"
+
+msgid "Show the device in a new tab"
+msgstr "यन्त्रं नवीने ट्याब् मध्ये दर्शयतु"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "केवलं यावत् Beluga चलति। गूढीकृत-यन्त्राणि न उद्घाट्यन्ते।"
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "दूरवाणी अथवा छायाचित्रयन्त्रं तादृशं सञ्चिकाकोशम् अपि प्राप्नोति यस्य मार्गः समानः तिष्ठति: %s"
 
 msgid "Status & Location bars"
 msgstr "स्थिति-स्थानपट्टिके"

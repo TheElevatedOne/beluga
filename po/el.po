@@ -773,8 +773,77 @@ msgstr "Το όνομα δεν μπορεί να περιέχει «/»."
 msgid "A name starting with a dot is hidden."
 msgstr "Ένα όνομα που ξεκινά με τελεία είναι κρυφό."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Ορισμένα νέα ονόματα είναι ίδια, υπάρχουν ήδη ή δεν είναι έγκυρα."
+
 msgid "Some items could not be renamed."
 msgstr "Δεν ήταν δυνατή η μετονομασία ορισμένων στοιχείων."
+
+msgid "Rename Items"
+msgstr "Μετονομασία αντικειμένων"
+
+msgid "Name:"
+msgstr "Όνομα:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] είναι το παλιό όνομα, [E] η επέκταση, # ή [C] ένας αριθμός, [D] η ημερομηνία τροποποίησης. Οι επεκτάσεις διατηρούνται."
+
+msgid "Start numbering at:"
+msgstr "Έναρξη αρίθμησης από:"
+
+msgid "Step:"
+msgstr "Βήμα:"
+
+msgid "Digits:"
+msgstr "Ψηφία:"
+
+msgid "Find:"
+msgstr "Εύρεση:"
+
+msgid "Replace with:"
+msgstr "Αντικατάσταση με:"
+
+msgid "Regular expression"
+msgstr "Κανονική έκφραση"
+
+msgid "Ignore case"
+msgstr "Χωρίς διάκριση πεζών/κεφαλαίων"
+
+msgid "Remove characters:"
+msgstr "Αφαίρεση χαρακτήρων:"
+
+msgid "At position:"
+msgstr "Στη θέση:"
+
+msgid "Count from the end"
+msgstr "Μέτρηση από το τέλος"
+
+msgid "Insert text:"
+msgstr "Εισαγωγή κειμένου:"
+
+msgid "Unchanged"
+msgstr "Χωρίς αλλαγή"
+
+msgid "lower case"
+msgstr "πεζά"
+
+msgid "UPPER CASE"
+msgstr "ΚΕΦΑΛΑΙΑ"
+
+msgid "Title Case"
+msgstr "Κεφαλαία Αρχικά"
+
+msgid "Case:"
+msgstr "Πεζά/κεφαλαία:"
+
+msgid "Name and extension"
+msgstr "Όνομα και επέκταση"
+
+msgid "Apply to:"
+msgstr "Εφαρμόζεται σε:"
+
+msgid "_Rename"
+msgstr "_Μετονομασία"
 
 msgid "Rename Item"
 msgstr "Μετονομασία αντικειμένου"
@@ -782,9 +851,6 @@ msgstr "Μετονομασία αντικειμένου"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "Μετονομασία του «%s» σε:"
-
-msgid "_Rename"
-msgstr "_Μετονομασία"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -796,22 +862,6 @@ msgstr "Αλλαγή του τύπου αρχείου;"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "Η μετονομασία του «%s» σε «%s» αλλάζει την επέκτασή του."
-
-msgid "Rename Items"
-msgstr "Μετονομασία αντικειμένων"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Μετονομασία των %zu επιλεγμένων στοιχείων σε:"
-
-msgid "New name #"
-msgstr "Νέο όνομα #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "Το # αντικαθίσταται από αύξουσους αριθμούς· χρησιμοποιήστε ## για αρχικά μηδενικά. Οι επεκτάσεις διατηρούνται."
-
-msgid "Start numbering at:"
-msgstr "Έναρξη αρίθμησης από:"
 
 msgid "_Move Here"
 msgstr "_Μετακίνηση εδώ"
@@ -893,9 +943,6 @@ msgstr "Αρχείο κλειδιού:"
 
 msgid "Folder:"
 msgstr "Φάκελος:"
-
-msgid "Name:"
-msgstr "Όνομα:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Πληκτρολογήστε ή επικολλήστε μια διεύθυνση για να συμπληρωθούν τα παραπάνω πεδία."
@@ -1950,6 +1997,22 @@ msgstr "Πίνακας τοποθεσιών:"
 
 msgid "Icon size:"
 msgstr "Μέγεθος εικονιδίου:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Προσάρτηση αφαιρούμενων συσκευών όταν συνδέονται"
+
+msgid "Also connect phones and cameras"
+msgstr "Σύνδεση επίσης τηλεφώνων και φωτογραφικών μηχανών"
+
+msgid "Show the device in a new tab"
+msgstr "Εμφάνιση της συσκευής σε νέα καρτέλα"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Μόνο όσο εκτελείται το Beluga. Οι κρυπτογραφημένες συσκευές δεν ξεκλειδώνονται."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "Ένα τηλέφωνο ή μια φωτογραφική μηχανή αποκτά επίσης έναν φάκελο με διαδρομή που παραμένει ίδια: %s"
 
 msgid "Status & Location bars"
 msgstr "Γραμμές κατάστασης και τοποθεσίας"

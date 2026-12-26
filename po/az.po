@@ -760,8 +760,77 @@ msgstr "Ad “/” ehtiva edə bilməz."
 msgid "A name starting with a dot is hidden."
 msgstr "Nöqtə ilə başlayan ad gizlidir."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Bəzi yeni adlar eynidir, artıq mövcuddur və ya yararsızdır."
+
 msgid "Some items could not be renamed."
 msgstr "Bəzi elementlərin adı dəyişdirilə bilmədi."
+
+msgid "Rename Items"
+msgstr "Adlarını dəyişin"
+
+msgid "Name:"
+msgstr "Ad:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] köhnə ad, [E] genişlənmə, # və ya [C] rəqəm, [D] dəyişdirilmə tarixidir. Genişlənmələr saxlanılır."
+
+msgid "Start numbering at:"
+msgstr "Nömrələməni bundan başla:"
+
+msgid "Step:"
+msgstr "Addım:"
+
+msgid "Digits:"
+msgstr "Rəqəmlər:"
+
+msgid "Find:"
+msgstr "Tap:"
+
+msgid "Replace with:"
+msgstr "Bununla əvəz et:"
+
+msgid "Regular expression"
+msgstr "Müntəzəm ifadə"
+
+msgid "Ignore case"
+msgstr "Hərf ölçüsünü nəzərə alma"
+
+msgid "Remove characters:"
+msgstr "Simvolları sil:"
+
+msgid "At position:"
+msgstr "Mövqedə:"
+
+msgid "Count from the end"
+msgstr "Sondan say"
+
+msgid "Insert text:"
+msgstr "Mətn əlavə et:"
+
+msgid "Unchanged"
+msgstr "Dəyişdirilməmiş"
+
+msgid "lower case"
+msgstr "kiçik hərflər"
+
+msgid "UPPER CASE"
+msgstr "BÖYÜK HƏRFLƏR"
+
+msgid "Title Case"
+msgstr "Baş Hərflər Böyük"
+
+msgid "Case:"
+msgstr "Hərf ölçüsü:"
+
+msgid "Name and extension"
+msgstr "Ad və genişlənmə"
+
+msgid "Apply to:"
+msgstr "Tətbiq etmək:"
+
+msgid "_Rename"
+msgstr "_Adını dəyiş"
 
 msgid "Rename Item"
 msgstr "Adını dəyişin"
@@ -769,9 +838,6 @@ msgstr "Adını dəyişin"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "“%s” üçün yeni ad:"
-
-msgid "_Rename"
-msgstr "_Adını dəyiş"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -783,22 +849,6 @@ msgstr "Fayl növü dəyişdirilsin?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "“%s” adının “%s” olaraq dəyişdirilməsi onun genişlənməsini dəyişir."
-
-msgid "Rename Items"
-msgstr "Adlarını dəyişin"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Seçilmiş %zu elementin yeni adı:"
-
-msgid "New name #"
-msgstr "Yeni Ad #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# artan rəqəmlərlə əvəz olunur; öndəki sıfırlar üçün ## istifadə edin. Genişlənmələr saxlanılır."
-
-msgid "Start numbering at:"
-msgstr "Nömrələməni bundan başla:"
 
 msgid "_Move Here"
 msgstr "Buraya _köçür"
@@ -880,9 +930,6 @@ msgstr "Açar faylı:"
 
 msgid "Folder:"
 msgstr "Qovluq:"
-
-msgid "Name:"
-msgstr "Ad:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Yuxarıdakı sahələri doldurmaq üçün ünvanı yazın və ya yapışdırın."
@@ -1937,6 +1984,22 @@ msgstr "Yerlər paneli:"
 
 msgid "Icon size:"
 msgstr "İkonun ölçüsü:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Çıxarıla bilən cihazları qoşulduqda bağla"
+
+msgid "Also connect phones and cameras"
+msgstr "Telefonları və kameraları da qoş"
+
+msgid "Show the device in a new tab"
+msgstr "Cihazı yeni vərəqdə göstər"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Yalnız Beluga işləyərkən. Şifrələnmiş cihazların kilidi açılmır."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "Telefon və ya kamera həm də yolu eyni qalan qovluq alır: %s"
 
 msgid "Status & Location bars"
 msgstr "Vəziyyət və yer panelləri"

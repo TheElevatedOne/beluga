@@ -763,8 +763,77 @@ msgstr "Heitið má ekki innihalda „/“."
 msgid "A name starting with a dot is hidden."
 msgstr "Heiti sem byrjar á punkti er falið."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Sum ný nöfn eru eins, eru þegar til eða eru ógild."
+
 msgid "Some items could not be renamed."
 msgstr "Ekki tókst að endurnefna sum atriði."
+
+msgid "Rename Items"
+msgstr "Endurnefna atriði"
+
+msgid "Name:"
+msgstr "Heiti:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] er gamla nafnið, [E] skráarendingin, # eða [C] tala, [D] breytingardagurinn. Skráarendingar haldast."
+
+msgid "Start numbering at:"
+msgstr "Byrja tölusetningu á:"
+
+msgid "Step:"
+msgstr "Skref:"
+
+msgid "Digits:"
+msgstr "Tölustafir:"
+
+msgid "Find:"
+msgstr "Finna:"
+
+msgid "Replace with:"
+msgstr "Skipta út með:"
+
+msgid "Regular expression"
+msgstr "Regluleg segð"
+
+msgid "Ignore case"
+msgstr "Hunsa há- og lágstafi"
+
+msgid "Remove characters:"
+msgstr "Fjarlægja stafi:"
+
+msgid "At position:"
+msgstr "Á staðsetningu:"
+
+msgid "Count from the end"
+msgstr "Telja frá enda"
+
+msgid "Insert text:"
+msgstr "Setja inn texta:"
+
+msgid "Unchanged"
+msgstr "Óbreytt"
+
+msgid "lower case"
+msgstr "lágstafir"
+
+msgid "UPPER CASE"
+msgstr "HÁSTAFIR"
+
+msgid "Title Case"
+msgstr "Stór Upphafsstafur"
+
+msgid "Case:"
+msgstr "Há-/lágstafir:"
+
+msgid "Name and extension"
+msgstr "Nafn og skráarending"
+
+msgid "Apply to:"
+msgstr "Nota á:"
+
+msgid "_Rename"
+msgstr "_Endurnefna"
 
 msgid "Rename Item"
 msgstr "Endurnefna atriði"
@@ -772,9 +841,6 @@ msgstr "Endurnefna atriði"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "Endurnefna „%s“ sem:"
-
-msgid "_Rename"
-msgstr "_Endurnefna"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -786,22 +852,6 @@ msgstr "Breyta skráartegund?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "Að endurnefna „%s“ sem „%s“ breytir skráarendingunni."
-
-msgid "Rename Items"
-msgstr "Endurnefna atriði"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Endurnefna %zu valin atriði sem:"
-
-msgid "New name #"
-msgstr "Nýtt heiti #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# er skipt út fyrir hækkandi tölur; notaðu ## fyrir núll í upphafi. Skráarendingum er haldið."
-
-msgid "Start numbering at:"
-msgstr "Byrja tölusetningu á:"
 
 msgid "_Move Here"
 msgstr "_Færa hingað"
@@ -883,9 +933,6 @@ msgstr "Lykilskrá:"
 
 msgid "Folder:"
 msgstr "Mappa:"
-
-msgid "Name:"
-msgstr "Heiti:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Skrifaðu eða límdu vistfang til að fylla út reitina hér fyrir ofan."
@@ -1940,6 +1987,22 @@ msgstr "Staðaspjald:"
 
 msgid "Icon size:"
 msgstr "Táknastærð:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Tengja útskiptanleg tæki þegar þeim er stungið í samband"
+
+msgid "Also connect phones and cameras"
+msgstr "Tengja einnig síma og myndavélar"
+
+msgid "Show the device in a new tab"
+msgstr "Sýna tækið í nýjum flipa"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Aðeins á meðan Beluga er í gangi. Dulrituð tæki eru ekki aflæst."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "Sími eða myndavél fær einnig möppu með slóð sem helst óbreytt: %s"
 
 msgid "Status & Location bars"
 msgstr "Stöðu- og staðsetningarstikur"

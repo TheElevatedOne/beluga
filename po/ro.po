@@ -768,8 +768,77 @@ msgstr "Numele nu poate conține „/”."
 msgid "A name starting with a dot is hidden."
 msgstr "Un nume care începe cu punct este ascuns."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Unele denumiri noi sunt identice, există deja sau nu sunt valide."
+
 msgid "Some items could not be renamed."
 msgstr "Unele elemente nu au putut fi redenumite."
+
+msgid "Rename Items"
+msgstr "Redenumește elemente"
+
+msgid "Name:"
+msgstr "Denumire:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] este denumirea veche, [E] extensia, # sau [C] un număr, [D] data modificării. Extensiile sunt păstrate."
+
+msgid "Start numbering at:"
+msgstr "Începe numerotarea de la:"
+
+msgid "Step:"
+msgstr "Pas:"
+
+msgid "Digits:"
+msgstr "Cifre:"
+
+msgid "Find:"
+msgstr "Caută:"
+
+msgid "Replace with:"
+msgstr "Înlocuiește cu:"
+
+msgid "Regular expression"
+msgstr "Expresie regulată"
+
+msgid "Ignore case"
+msgstr "Ignoră majusculele"
+
+msgid "Remove characters:"
+msgstr "Elimină caractere:"
+
+msgid "At position:"
+msgstr "La poziția:"
+
+msgid "Count from the end"
+msgstr "Numără de la sfârșit"
+
+msgid "Insert text:"
+msgstr "Inserează text:"
+
+msgid "Unchanged"
+msgstr "Neschimbată"
+
+msgid "lower case"
+msgstr "minuscule"
+
+msgid "UPPER CASE"
+msgstr "MAJUSCULE"
+
+msgid "Title Case"
+msgstr "Inițiale Majuscule"
+
+msgid "Case:"
+msgstr "Majuscule:"
+
+msgid "Name and extension"
+msgstr "Denumire și extensie"
+
+msgid "Apply to:"
+msgstr "Aplică la:"
+
+msgid "_Rename"
+msgstr "_Redenumește"
 
 msgid "Rename Item"
 msgstr "Redenumește element"
@@ -777,9 +846,6 @@ msgstr "Redenumește element"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "Redenumește „%s” în:"
-
-msgid "_Rename"
-msgstr "_Redenumește"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -791,22 +857,6 @@ msgstr "Schimbați tipul fișierului?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "Redenumirea „%s” în „%s” îi schimbă extensia."
-
-msgid "Rename Items"
-msgstr "Redenumește elemente"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Redenumește cele %zu elemente selectate în:"
-
-msgid "New name #"
-msgstr "Denumire nouă #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# se înlocuiește cu numere crescătoare; folosiți ## pentru zerouri în față. Extensiile se păstrează."
-
-msgid "Start numbering at:"
-msgstr "Începe numerotarea de la:"
 
 msgid "_Move Here"
 msgstr "_Mută aici"
@@ -888,9 +938,6 @@ msgstr "Fișier cheie:"
 
 msgid "Folder:"
 msgstr "Dosar:"
-
-msgid "Name:"
-msgstr "Denumire:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Scrieți sau lipiți o adresă pentru a completa câmpurile de mai sus."
@@ -1949,6 +1996,22 @@ msgstr "Panou de locuri:"
 
 msgid "Icon size:"
 msgstr "Dimensiune pictogramă:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Montează dispozitivele amovibile când sunt conectate"
+
+msgid "Also connect phones and cameras"
+msgstr "Conectează și telefoanele și aparatele foto"
+
+msgid "Show the device in a new tab"
+msgstr "Arată dispozitivul într-o filă nouă"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Doar cât timp rulează Beluga. Dispozitivele criptate nu sunt deblocate."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "Un telefon sau un aparat foto primește și un dosar a cărui cale rămâne aceeași: %s"
 
 msgid "Status & Location bars"
 msgstr "Bare de stare și de locație"

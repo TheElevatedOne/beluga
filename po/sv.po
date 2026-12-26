@@ -762,8 +762,77 @@ msgstr "Namnet får inte innehålla ”/”."
 msgid "A name starting with a dot is hidden."
 msgstr "Ett namn som börjar med en punkt är dolt."
 
+msgid "Some new names are the same, already exist or are not valid."
+msgstr "Några nya namn är lika, finns redan eller är ogiltiga."
+
 msgid "Some items could not be renamed."
 msgstr "Vissa objekt kunde inte byta namn."
+
+msgid "Rename Items"
+msgstr "Byt namn på objekt"
+
+msgid "Name:"
+msgstr "Namn:"
+
+msgid "[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."
+msgstr "[N] är det gamla namnet, [E] filändelsen, # eller [C] ett tal, [D] ändringsdatumet. Filändelser behålls."
+
+msgid "Start numbering at:"
+msgstr "Börja numrera på:"
+
+msgid "Step:"
+msgstr "Steg:"
+
+msgid "Digits:"
+msgstr "Siffror:"
+
+msgid "Find:"
+msgstr "Sök:"
+
+msgid "Replace with:"
+msgstr "Ersätt med:"
+
+msgid "Regular expression"
+msgstr "Reguljärt uttryck"
+
+msgid "Ignore case"
+msgstr "Ignorera skiftläge"
+
+msgid "Remove characters:"
+msgstr "Ta bort tecken:"
+
+msgid "At position:"
+msgstr "På position:"
+
+msgid "Count from the end"
+msgstr "Räkna från slutet"
+
+msgid "Insert text:"
+msgstr "Infoga text:"
+
+msgid "Unchanged"
+msgstr "Oförändrad"
+
+msgid "lower case"
+msgstr "små bokstäver"
+
+msgid "UPPER CASE"
+msgstr "STORA BOKSTÄVER"
+
+msgid "Title Case"
+msgstr "Inledande Versal"
+
+msgid "Case:"
+msgstr "Skiftläge:"
+
+msgid "Name and extension"
+msgstr "Namn och filändelse"
+
+msgid "Apply to:"
+msgstr "Verkställ för:"
+
+msgid "_Rename"
+msgstr "_Byt namn"
 
 msgid "Rename Item"
 msgstr "Byt namn på objekt"
@@ -771,9 +840,6 @@ msgstr "Byt namn på objekt"
 #, c-format
 msgid "Rename “%s” to:"
 msgstr "Byt namn på ”%s” till:"
-
-msgid "_Rename"
-msgstr "_Byt namn"
 
 #, c-format
 msgid "Could not rename “%s”."
@@ -785,22 +851,6 @@ msgstr "Ändra filtypen?"
 #, c-format
 msgid "Renaming “%s” to “%s” changes its extension."
 msgstr "Om ”%s” byter namn till ”%s” ändras dess filändelse."
-
-msgid "Rename Items"
-msgstr "Byt namn på objekt"
-
-#, c-format
-msgid "Rename the %zu selected items to:"
-msgstr "Byt namn på de %zu markerade objekten till:"
-
-msgid "New name #"
-msgstr "Nytt namn #"
-
-msgid "# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."
-msgstr "# ersätts med stigande nummer; använd ## för inledande nollor. Filändelser behålls."
-
-msgid "Start numbering at:"
-msgstr "Börja numrera på:"
 
 msgid "_Move Here"
 msgstr "_Flytta hit"
@@ -882,9 +932,6 @@ msgstr "Nyckelfil:"
 
 msgid "Folder:"
 msgstr "Katalog:"
-
-msgid "Name:"
-msgstr "Namn:"
 
 msgid "Type or paste an address to fill in the fields above."
 msgstr "Skriv eller klistra in en adress för att fylla i fälten ovan."
@@ -1939,6 +1986,22 @@ msgstr "Platspanel:"
 
 msgid "Icon size:"
 msgstr "Ikonstorlek:"
+
+msgid "Mount removable devices when they are plugged in"
+msgstr "Montera flyttbara enheter när de ansluts"
+
+msgid "Also connect phones and cameras"
+msgstr "Anslut även telefoner och kameror"
+
+msgid "Show the device in a new tab"
+msgstr "Visa enheten under en ny flik"
+
+msgid "Only while Beluga is running. Encrypted devices are not unlocked."
+msgstr "Bara medan Beluga kör. Krypterade enheter låses inte upp."
+
+#, c-format
+msgid "A phone or camera also gets a folder whose path stays the same: %s"
+msgstr "En telefon eller kamera får också en katalog vars sökväg förblir densamma: %s"
 
 msgid "Status & Location bars"
 msgstr "Status- och platsrader"
