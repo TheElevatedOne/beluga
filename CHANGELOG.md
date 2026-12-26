@@ -7,6 +7,8 @@
 - Fixed: pixels of letters that reach below the line (g, j, p, q, y) stayed on screen after a file was gone, or
   were missing in a name that had just appeared. GTK repaints only the parts of a window it thinks changed and
   misses a row of text pixels with hinted fonts; Beluga's windows are now repainted whole.
+- Fixed: deleting thousands of selected files froze the window (and the progress throbber) for seconds at a time
+  while the folder was open. Files that go away together now leave the view in one step.
 - Tool bar icons of KDE-style icon themes (Breeze, Tela, Papirus) are drawn in the theme's text colour, as in
   Dolphin. GTK showed them in the icon file's fixed grey, so Back, Forward and Up looked disabled on dark themes.
 - `--log=3` reports when Beluga's window was blocked ("stall: main loop blocked 820 ms") and where.

@@ -661,13 +661,35 @@ void DirLister::flush()
     }
     if (!pendingRemove_.empty()) {
         guint n = g_list_model_get_n_items(G_LIST_MODEL(store_));
-        for (guint i = n; i-- > 0 && !pendingRemove_.empty();) {
-            BelugaItem *it = item_at(G_LIST_MODEL(store_), i);
-            auto f = pendingRemove_.find(item_data(it).uri);
-            if (f != pendingRemove_.end()) {
-                byUri_.erase(item_data(it).uri);
-                pendingRemove_.erase(f);
-                g_list_store_remove(store_, i);
+        if (pendingRemove_.size() < 24) {
+            for (guint i = n; i-- > 0 && !pendingRemove_.empty();) {
+                BelugaItem *it = item_at(G_LIST_MODEL(store_), i);
+                auto f = pendingRemove_.find(item_data(it).uri);
+                if (f != pendingRemove_.end()) {
+                    byUri_.erase(item_data(it).uri);
+                    pendingRemove_.erase(f);
+                    g_list_store_remove(store_, i);
+                }
+            }
+        } else {
+            // Many at once (a big delete): one change for the whole stretch between the first and the last of them.
+            // Each single removal makes GTK's selection model walk every selected item, which blocked the window
+            // for seconds when thousands of selected files were deleted. The selection of the others survives.
+            guint first = G_MAXUINT, last = 0;
+            for (guint i = 0; i < n; ++i)
+                if (pendingRemove_.count(item_data(item_at(G_LIST_MODEL(store_), i)).uri)) {
+                    if (first == G_MAXUINT) first = i;
+                    last = i;
+                }
+            if (first != G_MAXUINT) {
+                std::vector<gpointer> kept;
+                for (guint i = first; i <= last; ++i) {
+                    BelugaItem *it = item_at(G_LIST_MODEL(store_), i);
+                    if (pendingRemove_.count(item_data(it).uri)) byUri_.erase(item_data(it).uri);
+                    else kept.push_back(g_object_ref(it));
+                }
+                g_list_store_splice(store_, first, last - first + 1, kept.data(), (guint)kept.size());
+                for (gpointer k : kept) g_object_unref(k);
             }
         }
         pendingRemove_.clear();
