@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
 
 - Fixed: the file chooser showed no files for most filters of other programs. GTK and Chromium programs send
   patterns such as `*.[gG][iI][fF]`, which weren't understood; `*/*` and files of unknown type now match too.

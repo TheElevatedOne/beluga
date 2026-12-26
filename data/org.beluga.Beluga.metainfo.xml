@@ -44,6 +44,11 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.5.0" date="2026-12-27">
+      <description>
+        <p>Batch rename has a name template, find and replace, inserting and removing text, changing case and numbering, with a live preview. Phones and cameras get a path that stays the same between connections. Removable devices can be mounted automatically (Configure Beluga, Interface, Devices). Fixed: file chooser filters of other programs showed no files, leftover pixels under file names, the window freezing while many files are deleted or when Network is opened, and tool bar icons that looked disabled on dark themes.</p>
+      </description>
+    </release>
     <release version="1.4.4" date="2026-12-18">
       <description>
         <p>Phones, cameras, encrypted volumes and network mounts show under Devices and open like a USB drive. New Tab opens the start location. Text or a picture on the clipboard is pasted as a new file. Fixes a crash while quitting.</p>
