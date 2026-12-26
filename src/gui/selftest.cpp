@@ -1061,6 +1061,21 @@ void gui_tests(GtkApplication *app)
             gint64 until = g_get_monotonic_time() + 3 * G_USEC_PER_SEC;
             while (!done && g_get_monotonic_time() < until) wait_ms(50);
         };
+        // Filters as programs really send them: GTK and Chromium write "*.[pP][nN][gG]", some send "*/*".
+        {
+            using Rules = std::vector<std::pair<guint32, std::string>>;
+            bool ci = chooser_filter_matches(Rules{{0, "*.[gG][iI][fF]"}}, "cat.GIF", "image/gif")
+                      && chooser_filter_matches(Rules{{0, "*.[gG][iI][fF]"}}, "cat.gif", "")
+                      && !chooser_filter_matches(Rules{{0, "*.[gG][iI][fF]"}}, "cat.mp4", "video/mp4");
+            bool any = chooser_filter_matches(Rules{{0, "*"}}, "x", "") && chooser_filter_matches(Rules{{1, "*/*"}}, "x.bin", "")
+                       && chooser_filter_matches(Rules{}, "x", "") && chooser_filter_matches(Rules{{0, "*.*"}}, "a.b", "");
+            bool types = chooser_filter_matches(Rules{{1, "image/*"}}, "p.png", "image/png")
+                         && chooser_filter_matches(Rules{{1, "video/mp4"}}, "clip.MP4", "")   // type unknown: by name
+                         && chooser_filter_matches(Rules{{1, "image/*"}}, "p.jpg", "application/octet-stream")
+                         && !chooser_filter_matches(Rules{{1, "image/*"}}, "notes.txt", "text/plain")
+                         && chooser_filter_matches(Rules{{1, "text/plain"}, {0, "*.md"}}, "README.md", "text/markdown");
+            check(ci && any && types, printf_str("file chooser filters: [gG] globs %d, match-all %d, MIME types %d", ci, any, types));
+        }
         ChooserRequest open;
         open.multiple = true;
         open.filters = {{"Text", {{0, "*.TXT"}}}, {"Images", {{1, "image/png"}}}};

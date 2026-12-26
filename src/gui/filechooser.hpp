@@ -57,6 +57,11 @@ View *file_chooser_view(GtkWidget *chooser);
 void file_chooser_set_name(GtkWidget *chooser, const std::string &name);
 void file_chooser_navigate(GtkWidget *chooser, const std::string &uri);
 void file_chooser_set_filter(GtkWidget *chooser, int index);
+// Whether a file passes a portal filter: rules are (0, glob) or (1, MIME type); no rules lets everything through.
+// Globs are matched like fnmatch without regard to case (GTK and Chromium send "*.[pP][nN][gG]"); "*/*" and
+// "image/*" are understood as MIME types.
+bool chooser_filter_matches(const std::vector<std::pair<guint32, std::string>> &rules, const std::string &name,
+                            const std::string &mime);
 void file_chooser_accept(GtkWidget *chooser);
 
 } // namespace beluga

@@ -15,6 +15,7 @@
 #endif
 
 #include <algorithm>
+#include <fnmatch.h>
 #include <memory>
 
 namespace beluga {
@@ -76,19 +77,12 @@ struct Chooser {
     std::vector<std::string> history;
     int index = -1;
     int filter = -1;
-    std::vector<std::pair<GPatternSpec *, std::string>> rules;   // the current filter: glob (casefolded) or MIME type
+    std::vector<std::pair<guint32, std::string>> rules;   // the current filter: (0, glob) or (1, MIME type)
     bool settingName = false, settingWidgets = false;
 
     ~Chooser()
     {
-        clearRules();
         if (!finished && done) done({});   // closed some other way: cancelled
-    }
-    void clearRules()
-    {
-        for (auto &r : rules)
-            if (r.first) g_pattern_spec_free(r.first);
-        rules.clear();
     }
     bool folderMode() const { return (req.mode == ChooserRequest::Mode::Open && req.directory) || req.mode == ChooserRequest::Mode::SaveFiles; }
 };
@@ -172,22 +166,14 @@ void navigate(Chooser *c, std::string uri, bool addHistory = true)
 void apply_filter(Chooser *c, int index)
 {
     c->filter = index;
-    c->clearRules();
-    if (index >= 0 && index < (int)c->req.filters.size())
-        for (auto &[type, rule] : c->req.filters[index].rules)
-            c->rules.push_back({type == 0 ? g_pattern_spec_new(casefold(rule).c_str()) : nullptr, rule});
+    c->rules.clear();
+    if (index >= 0 && index < (int)c->req.filters.size()) c->rules = c->req.filters[index].rules;
     bool folders = c->folderMode();
     c->view->setItemFilter([c, folders](BelugaItem *it) {
         const ItemData &d = item_data(it);
         if (d.isDir) return true;
         if (folders) return false;
-        if (c->rules.empty()) return true;
-        std::string name = casefold(d.name);
-        for (auto &[spec, rule] : c->rules) {
-            if (spec ? (bool)g_pattern_spec_match_string(spec, name.c_str()) : (d.mime == rule || g_content_type_is_a(d.mime.c_str(), rule.c_str())))
-                return true;
-        }
-        return false;
+        return chooser_filter_matches(c->rules, d.name, d.mime);
     });
 }
 
@@ -679,6 +665,31 @@ void file_chooser_set_name(GtkWidget *chooser, const std::string &name)
 void file_chooser_navigate(GtkWidget *chooser, const std::string &uri)
 {
     if (Chooser *c = chooser_of(chooser)) navigate(c, uri);
+}
+
+bool chooser_filter_matches(const std::vector<std::pair<guint32, std::string>> &rules, const std::string &name,
+                            const std::string &mime)
+{
+    if (rules.empty()) return true;
+    std::string guessed;   // the type by name, for files whose type the folder listing didn't tell
+    auto type_matches = [](const std::string &type, const std::string &rule) {
+        if (type.empty()) return false;
+        if (ends_with(rule, "/*")) return starts_with(type, rule.substr(0, rule.size() - 1));
+        return type == rule || g_content_type_is_a(type.c_str(), rule.c_str());
+    };
+    for (auto &[kind, rule] : rules) {
+        if (kind == 0) {
+            if (fnmatch(rule.c_str(), name.c_str(), FNM_CASEFOLD) == 0) return true;
+            continue;
+        }
+        if (rule == "*/*" || rule == "*") return true;
+        if (type_matches(mime, rule)) return true;
+        if (mime.empty() || mime == "application/octet-stream") {
+            if (guessed.empty()) guessed = take(g_content_type_guess(name.c_str(), nullptr, 0, nullptr));
+            if (type_matches(guessed, rule)) return true;
+        }
+    }
+    return false;
 }
 
 void file_chooser_set_filter(GtkWidget *chooser, int index)

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: the file chooser showed no files for most filters of other programs. GTK and Chromium programs send
+  patterns such as `*.[gG][iI][fF]`, which weren't understood; `*/*` and files of unknown type now match too.
+- `--log=3` reports when Beluga's window was blocked ("stall: main loop blocked 820 ms") and where.
+
 ## 1.4.4
 
 - Devices: phones, cameras and players (MTP, PTP, iOS) and audio CDs show under Devices and open like a USB drive.

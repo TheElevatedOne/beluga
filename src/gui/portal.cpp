@@ -150,6 +150,12 @@ ChooserRequest parse_request(const std::string &method, const char *parent, cons
         g_variant_unref(v);
     }
     g_variant_dict_clear(&d);
+    if (log_level() >= LogDebug)
+        for (size_t i = 0; i < req.filters.size(); ++i) {
+            std::string rules;
+            for (auto &[kind, rule] : req.filters[i].rules) rules += (rules.empty() ? "" : ", ") + std::string(kind == 0 ? "glob " : "type ") + rule;
+            BLOG_DEBUG("portal", "filter %zu%s \"%s\": %s", i, (int)i == req.currentFilter ? " (current)" : "", req.filters[i].name.c_str(), rules.c_str());
+        }
     return req;
 }
 

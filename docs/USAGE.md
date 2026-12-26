@@ -33,7 +33,8 @@ Application Options:
 
 `beluga --log` writes what Beluga does to the terminal, for bug reports: `--log=1` only errors, `--log=2` (the
 default) also actions such as folders opened, file operations, searches, mounts and portal requests, `--log=3` also
-details (timings, item counts, every file of a copy). `--log-file=FILE` also writes it to a file, with GLib's and
+details (timings, item counts, every file of a copy, and "stall" lines when the window was blocked for 150 ms or
+more). `--log-file=FILE` also writes it to a file, with GLib's and
 GTK's warnings. A logging Beluga runs on its own instead of handing the call to a Beluga that is already running.
 Beluga started by D-Bus (the file chooser, FileManager1) logs with `BELUGA_LOG=1|2|3` and `BELUGA_LOG_FILE=FILE` in
 its environment, for example `systemctl --user set-environment BELUGA_LOG=3`.
