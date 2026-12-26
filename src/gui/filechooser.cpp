@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "filechooser.hpp"
 
+#include "log.hpp"
+
 #include "archive.hpp"
 #include "dialogs.hpp"
 #include "fileops.hpp"
@@ -623,6 +625,8 @@ GtkWidget *show_file_chooser(GtkApplication *app, const ChooserRequest &req, std
     if (start.empty() && !req.currentFile.empty()) start = dirname_of(req.currentFile);
     if (start.empty() || !g_file_test(start.c_str(), G_FILE_TEST_IS_DIR)) start = c->state.folder;
     if (start.empty() || !g_file_test(start.c_str(), G_FILE_TEST_IS_DIR)) start = home_dir();
+    BLOG_DEBUG("chooser", "asked for folder \"%s\", file \"%s\"; last used \"%s\"; starts in %s", req.currentFolder.c_str(),
+               req.currentFile.c_str(), c->state.folder.c_str(), start.c_str());
     apply_filter(c, req.filters.empty() ? -1 : std::clamp(req.currentFilter, 0, (int)req.filters.size() - 1));
     if (c->filterDrop && c->filter >= 0) gtk_drop_down_set_selected(GTK_DROP_DOWN(c->filterDrop), (guint)c->filter);
     navigate(c, uri_of_path(start));

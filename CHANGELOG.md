@@ -20,6 +20,8 @@
   now also holds when it reconnects (a phone hidden before has to be hidden once more).
 - New settings under **Configure Beluga → Interface → Devices** (off by default): mount removable devices when
   they are plugged in, also phones and cameras, and show the device in a new tab.
+- **Adjust View Display Style… → apply to subfolders** looks for the subfolders in the background instead of
+  blocking the window.
 - Fixed: clicking **Network** froze the window for seconds while gvfs started its network browsing. The window no
   longer waits for gvfs or the disk in several places: the Disk Usage button, the trash state, the free space of
   devices in Places, folder names of remote paths in the location bar, a remote root in the Folders panel, and the
