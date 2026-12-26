@@ -52,6 +52,7 @@ add_library(belugacore STATIC
   src/core/trash.cpp
   src/core/fileops.cpp
   src/core/undo.cpp
+  src/core/batchrename.cpp
   src/core/search.cpp
   src/core/thumbnails.cpp
   src/core/terminal.cpp

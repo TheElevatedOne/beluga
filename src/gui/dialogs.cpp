@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "dialogs.hpp"
+#include "batchrename.hpp"
 #include "log.hpp"
 
 #include "netlocation.hpp"
@@ -11,6 +12,9 @@
 #include <algorithm>
 #include <functional>
 #include <memory>
+#include <thread>
+#include <set>
+#include <map>
 
 namespace beluga {
 
@@ -191,34 +195,272 @@ void ask_name(GtkWidget *parent, const std::string &title, const std::string &la
 
 // ---- rename --------------------------------------------------------------------------------
 
-static void rename_many(GtkWidget *parent, std::vector<Ref<GFile>> files, std::vector<bool> dirs, const std::string &pattern, int start)
+namespace {
+
+struct BatchUi {
+    std::vector<Ref<GFile>> files;
+    std::vector<BatchEntry> entries;
+    std::vector<std::pair<std::string, std::string>> others;
+    GtkWidget *nameTemplate = nullptr, *find = nullptr, *replace = nullptr, *regex = nullptr, *ignoreCase = nullptr;
+    GtkWidget *removeCount = nullptr, *removeAt = nullptr, *removeEnd = nullptr;
+    GtkWidget *insert = nullptr, *insertAt = nullptr, *insertEnd = nullptr;
+    GtkWidget *letterCase = nullptr, *casePart = nullptr, *start = nullptr, *step = nullptr, *digits = nullptr;
+    GtkWidget *preview = nullptr, *warn = nullptr, *ok = nullptr;
+    Ref<GtkWidget> parent;
+    std::shared_ptr<int> alive = std::make_shared<int>(0);
+};
+
+BatchOptions batch_options(BatchUi *u)
 {
-    int hashes = 0;
-    size_t hpos = pattern.find('#');
-    if (hpos != std::string::npos)
-        while (hpos + hashes < pattern.size() && pattern[hpos + hashes] == '#') hashes++;
+    auto text = [](GtkWidget *e) { return std::string(gtk_editable_get_text(GTK_EDITABLE(e))); };
+    auto num = [](GtkWidget *s) { return gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(s)); };
+    auto on = [](GtkWidget *c) { return (bool)gtk_check_button_get_active(GTK_CHECK_BUTTON(c)); };
+    BatchOptions o;
+    o.nameTemplate = text(u->nameTemplate);
+    o.find = text(u->find);
+    o.replace = text(u->replace);
+    o.regex = on(u->regex);
+    o.ignoreCase = on(u->ignoreCase);
+    o.removeCount = num(u->removeCount);
+    o.removeAt = num(u->removeAt);
+    o.removeFromEnd = on(u->removeEnd);
+    o.insert = text(u->insert);
+    o.insertAt = num(u->insertAt);
+    o.insertFromEnd = on(u->insertEnd);
+    o.letterCase = BatchCase(gtk_drop_down_get_selected(GTK_DROP_DOWN(u->letterCase)));
+    o.casePart = BatchPart(gtk_drop_down_get_selected(GTK_DROP_DOWN(u->casePart)));
+    o.start = num(u->start);
+    o.step = num(u->step);
+    o.digits = num(u->digits);
+    return o;
+}
+
+// The list of old and new names, and whether Rename can be pressed.
+void batch_refresh(BatchUi *u)
+{
+    BatchResult r = batch_names(u->entries, batch_options(u), u->others);
+    while (GtkWidget *c = gtk_widget_get_first_child(u->preview)) gtk_grid_remove(GTK_GRID(u->preview), c);
+    const size_t kShown = 400;   // of a long list, the first ones show what happens
+    for (size_t i = 0; i < u->entries.size() && i < kShown; ++i) {
+        GtkWidget *from = gtk_label_new(u->entries[i].name.c_str());
+        gtk_label_set_xalign(GTK_LABEL(from), 0);
+        gtk_label_set_ellipsize(GTK_LABEL(from), PANGO_ELLIPSIZE_MIDDLE);
+        gtk_widget_set_hexpand(from, TRUE);
+        gtk_widget_add_css_class(from, "dim-label");
+        GtkWidget *to = gtk_label_new(r.names[i].c_str());
+        gtk_label_set_xalign(GTK_LABEL(to), 0);
+        gtk_label_set_ellipsize(GTK_LABEL(to), PANGO_ELLIPSIZE_MIDDLE);
+        gtk_widget_set_hexpand(to, TRUE);
+        if (r.problems[i] != BatchProblem::None) gtk_widget_add_css_class(to, "error");
+        gtk_widget_set_tooltip_text(from, u->entries[i].name.c_str());   // a long name is cut short in the middle
+        gtk_widget_set_tooltip_text(to, r.names[i].c_str());
+        gtk_grid_attach(GTK_GRID(u->preview), from, 0, (int)i, 1, 1);
+        gtk_grid_attach(GTK_GRID(u->preview), gtk_label_new("→"), 1, (int)i, 1, 1);
+        gtk_grid_attach(GTK_GRID(u->preview), to, 2, (int)i, 1, 1);
+    }
+    if (u->entries.size() > kShown) gtk_grid_attach(GTK_GRID(u->preview), gtk_label_new("…"), 0, (int)kShown, 3, 1);
+    bool problems = !r.error.empty() || !r.ok();
+    gtk_label_set_text(GTK_LABEL(u->warn), !r.error.empty() ? r.error.c_str()
+                                           : problems ? _("Some new names are the same, already exist or are not valid.") : "");
+    gtk_widget_set_visible(u->warn, problems);
+    gtk_widget_set_sensitive(u->ok, !problems && r.changed(u->entries) > 0);
+}
+
+void batch_apply(BatchUi *u)
+{
+    BatchResult r = batch_names(u->entries, batch_options(u), u->others);
+    if (!r.ok()) return;
+    std::vector<GFile *> files;
+    for (auto &f : u->files) files.push_back(f.get());
     UndoCommand cmd;
     cmd.type = UndoCommand::Rename;
-    std::vector<std::string> errors;
-    int digits = std::max(hashes, (int)std::to_string(start + (int)files.size() - 1).size());
-    for (size_t i = 0; i < files.size(); ++i) {
-        std::string num = printf_str("%0*d", hashes > 0 ? hashes : 1, start + (int)i);
-        if (hashes == 0) num = printf_str("%0*d", digits, start + (int)i);
-        std::string base = hpos == std::string::npos ? pattern + " " + num : pattern.substr(0, hpos) + num + pattern.substr(hpos + hashes);
-        std::string oldName = take(g_file_get_basename(files[i].get()));
-        std::string name = base + split_extension(oldName, dirs[i]).second;
-        Ref<GFile> renamed;
-        GError *err = nullptr;
-        if (rename_file(files[i].get(), name, renamed, &err)) {
-            cmd.pairs.emplace_back(file_uri(files[i].get()), file_uri(renamed.get()));
-        } else {
-            errors.push_back(oldName + ": " + err->message);
-            g_error_free(err);
-        }
-    }
-    UndoManager::instance().push(cmd);
-    if (!errors.empty()) show_error(parent, _("Some items could not be renamed."), join(errors, "\n"));
+    std::vector<std::string> errors = batch_rename(files, u->entries, r.names, cmd.pairs);
+    BLOG_INFO("rename", "%zu renames for %zu items, %zu errors", cmd.pairs.size(), u->entries.size(), errors.size());
+    if (!cmd.pairs.empty()) UndoManager::instance().push(cmd);
+    if (!errors.empty()) show_error(u->parent.get(), _("Some items could not be renamed."), join(errors, "\n"));
 }
+
+void show_batch_rename_dialog(GtkWidget *parent, const std::vector<BelugaItem *> &items)
+{
+    DialogParts p = make_dialog(parent, _("Rename Items"), 880);
+    auto *u = new BatchUi;
+    u->parent = Ref<GtkWidget>::share(parent);
+    std::vector<Ref<GFile>> dirs;
+    for (BelugaItem *it : items) {
+        const ItemData &d = item_data(it);
+        u->files.push_back(d.file);
+        Ref<GFile> dir(g_file_get_parent(d.file.get()));
+        std::string dirUri = file_uri(dir.get());
+        u->entries.push_back({take(g_file_get_basename(d.file.get())), dirUri, d.isDir, d.mtime});
+        if (dir && std::none_of(dirs.begin(), dirs.end(), [&](const Ref<GFile> &o) { return file_uri(o.get()) == dirUri; })) dirs.push_back(dir);
+    }
+    g_object_set_data_full(G_OBJECT(p.window), "beluga-batch", u, [](gpointer d) { delete static_cast<BatchUi *>(d); });
+
+    GtkWidget *columns = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 16);
+    gtk_box_append(GTK_BOX(p.content), columns);
+    GtkWidget *grid = gtk_grid_new();
+    gtk_grid_set_row_spacing(GTK_GRID(grid), 6);
+    gtk_grid_set_column_spacing(GTK_GRID(grid), 8);
+    gtk_box_append(GTK_BOX(columns), grid);
+    int row = 0;
+    auto changed = G_CALLBACK(+[](gpointer d) { batch_refresh(static_cast<BatchUi *>(d)); });
+    auto label = [&](const char *text, GtkWidget *w, int col = 0) {
+        GtkWidget *l = gtk_label_new_with_mnemonic(text);
+        gtk_label_set_xalign(GTK_LABEL(l), col == 0 ? 1 : 0);
+        gtk_label_set_mnemonic_widget(GTK_LABEL(l), w);
+        gtk_grid_attach(GTK_GRID(grid), l, col, row, 1, 1);
+    };
+    auto entry = [&](const char *text, const char *value) {
+        GtkWidget *e = gtk_entry_new();
+        gtk_editable_set_text(GTK_EDITABLE(e), value);
+        gtk_widget_set_hexpand(e, TRUE);
+        gtk_entry_set_activates_default(GTK_ENTRY(e), TRUE);
+        g_signal_connect_swapped(e, "changed", changed, u);
+        label(text, e);
+        gtk_grid_attach(GTK_GRID(grid), e, 1, row++, 3, 1);
+        return e;
+    };
+    auto spin = [&](int lo, int hi, int value) {
+        GtkWidget *s = gtk_spin_button_new_with_range(lo, hi, 1);
+        gtk_spin_button_set_value(GTK_SPIN_BUTTON(s), value);
+        g_signal_connect_swapped(s, "value-changed", changed, u);
+        return s;
+    };
+    auto check = [&](const char *text) {
+        GtkWidget *c = gtk_check_button_new_with_mnemonic(text);
+        g_signal_connect_swapped(c, "toggled", changed, u);
+        return c;
+    };
+    auto drop = [&](std::initializer_list<const char *> names) {
+        std::vector<const char *> v(names);
+        v.push_back(nullptr);
+        GtkWidget *d = gtk_drop_down_new_from_strings(v.data());
+        g_signal_connect_swapped(d, "notify::selected", changed, u);
+        return d;
+    };
+    auto hint = [&](const char *text) {
+        GtkWidget *h = gtk_label_new(text);
+        gtk_widget_add_css_class(h, "dim-label");
+        gtk_label_set_wrap(GTK_LABEL(h), TRUE);
+        gtk_label_set_xalign(GTK_LABEL(h), 0);
+        gtk_label_set_max_width_chars(GTK_LABEL(h), 44);
+        gtk_grid_attach(GTK_GRID(grid), h, 1, row++, 3, 1);
+    };
+    auto separator = [&] {
+        GtkWidget *s = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
+        gtk_widget_set_margin_top(s, 4);
+        gtk_widget_set_margin_bottom(s, 4);
+        gtk_grid_attach(GTK_GRID(grid), s, 0, row++, 4, 1);
+    };
+
+    u->nameTemplate = entry(_("Name:"), "[N]");
+    hint(_("[N] is the old name, [E] the extension, # or [C] a number, [D] the date modified. Extensions are kept."));
+    u->start = spin(-1000000, 1000000, 1);
+    label(_("Start numbering at:"), u->start);
+    gtk_grid_attach(GTK_GRID(grid), u->start, 1, row++, 1, 1);
+    u->step = spin(-1000, 1000, 1);
+    label(_("Step:"), u->step);
+    gtk_grid_attach(GTK_GRID(grid), u->step, 1, row, 1, 1);
+    u->digits = spin(0, 12, 0);
+    label(_("Digits:"), u->digits, 2);
+    gtk_grid_attach(GTK_GRID(grid), u->digits, 3, row++, 1, 1);
+    separator();
+    u->find = entry(_("Find:"), "");
+    u->replace = entry(_("Replace with:"), "");
+    u->regex = check(_("Regular expression"));
+    gtk_grid_attach(GTK_GRID(grid), u->regex, 1, row, 1, 1);
+    u->ignoreCase = check(_("Ignore case"));
+    gtk_grid_attach(GTK_GRID(grid), u->ignoreCase, 2, row++, 2, 1);
+    separator();
+    u->removeCount = spin(0, 255, 0);
+    label(_("Remove characters:"), u->removeCount);
+    gtk_grid_attach(GTK_GRID(grid), u->removeCount, 1, row, 1, 1);
+    u->removeAt = spin(0, 255, 0);
+    label(_("At position:"), u->removeAt, 2);
+    gtk_grid_attach(GTK_GRID(grid), u->removeAt, 3, row++, 1, 1);
+    u->removeEnd = check(_("Count from the end"));
+    gtk_grid_attach(GTK_GRID(grid), u->removeEnd, 1, row++, 3, 1);
+    separator();
+    u->insert = gtk_entry_new();
+    gtk_entry_set_activates_default(GTK_ENTRY(u->insert), TRUE);
+    g_signal_connect_swapped(u->insert, "changed", changed, u);
+    label(_("Insert text:"), u->insert);
+    gtk_grid_attach(GTK_GRID(grid), u->insert, 1, row, 1, 1);
+    u->insertAt = spin(0, 255, 0);
+    label(_("At position:"), u->insertAt, 2);
+    gtk_grid_attach(GTK_GRID(grid), u->insertAt, 3, row++, 1, 1);
+    u->insertEnd = check(_("Count from the end"));
+    gtk_grid_attach(GTK_GRID(grid), u->insertEnd, 1, row++, 3, 1);
+    separator();
+    u->letterCase = drop({_("Unchanged"), _("lower case"), _("UPPER CASE"), _("Title Case")});
+    label(_("Case:"), u->letterCase);
+    gtk_grid_attach(GTK_GRID(grid), u->letterCase, 1, row, 1, 1);
+    u->casePart = drop({_("Name"), _("Extension"), _("Name and extension")});
+    label(_("Apply to:"), u->casePart, 2);
+    gtk_grid_attach(GTK_GRID(grid), u->casePart, 3, row++, 1, 1);
+
+    GtkWidget *right = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+    gtk_widget_set_hexpand(right, TRUE);
+    gtk_box_append(GTK_BOX(columns), right);
+    GtkWidget *scroll = gtk_scrolled_window_new();
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    gtk_widget_set_size_request(scroll, 380, 320);
+    gtk_widget_set_vexpand(scroll, TRUE);
+    gtk_scrolled_window_set_has_frame(GTK_SCROLLED_WINDOW(scroll), TRUE);
+    u->preview = gtk_grid_new();   // old name → new name, in columns
+    gtk_grid_set_column_spacing(GTK_GRID(u->preview), 8);
+    gtk_grid_set_row_spacing(GTK_GRID(u->preview), 3);
+    gtk_widget_set_margin_start(u->preview, 6);
+    gtk_widget_set_margin_end(u->preview, 6);
+    gtk_widget_set_margin_top(u->preview, 6);
+    gtk_widget_set_margin_bottom(u->preview, 6);
+    gtk_widget_set_valign(u->preview, GTK_ALIGN_START);
+    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(scroll), u->preview);
+    gtk_box_append(GTK_BOX(right), scroll);
+    u->warn = gtk_label_new(nullptr);
+    gtk_widget_add_css_class(u->warn, "error");
+    gtk_label_set_wrap(GTK_LABEL(u->warn), TRUE);
+    gtk_label_set_xalign(GTK_LABEL(u->warn), 0);
+    gtk_box_append(GTK_BOX(right), u->warn);
+
+    GtkWidget *cancel = add_button(p, _("_Cancel"));
+    u->ok = add_button(p, _("_Rename"), true);
+    gtk_window_set_default_widget(GTK_WINDOW(p.window), u->ok);
+    on_click_close(cancel, p.window, nullptr);
+    on_click_close(u->ok, p.window, [u] { batch_apply(u); });
+    batch_refresh(u);
+
+    // What else is in the folders, so that a new name can't be one that exists. Read off the main thread.
+    std::weak_ptr<int> alive = u->alive;
+    std::vector<std::pair<std::string, std::string>> mine;
+    for (auto &e : u->entries) mine.push_back({e.dir, e.name});
+    std::thread([alive, u, dirs, mine] {
+        auto found = std::make_shared<std::vector<std::pair<std::string, std::string>>>();
+        std::set<std::pair<std::string, std::string>> skip(mine.begin(), mine.end());
+        for (auto &dir : dirs) {
+            std::string dirUri = file_uri(dir.get());
+            GFileEnumerator *en = g_file_enumerate_children(dir.get(), G_FILE_ATTRIBUTE_STANDARD_NAME, G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, nullptr);
+            if (!en) continue;
+            while (GFileInfo *info = g_file_enumerator_next_file(en, nullptr, nullptr)) {
+                std::pair<std::string, std::string> key{dirUri, g_file_info_get_name(info)};
+                if (!skip.count(key)) found->push_back(key);
+                g_object_unref(info);
+            }
+            g_object_unref(en);
+        }
+        run_on_main([alive, u, found] {
+            if (alive.expired()) return;
+            u->others = *found;
+            batch_refresh(u);
+        });
+    }).detach();
+
+    gtk_window_present(GTK_WINDOW(p.window));
+    gtk_widget_grab_focus(u->nameTemplate);
+    gtk_editable_select_region(GTK_EDITABLE(u->nameTemplate), 0, -1);
+}
+
+} // namespace
 
 void show_rename_dialog(GtkWidget *parent, const std::vector<BelugaItem *> &items)
 {
@@ -257,44 +499,7 @@ void show_rename_dialog(GtkWidget *parent, const std::vector<BelugaItem *> &item
         });
         return;
     }
-    DialogParts p = make_dialog(parent, _("Rename Items"));
-    GtkWidget *l = gtk_label_new(printf_str(_("Rename the %zu selected items to:"), items.size()).c_str());
-    gtk_label_set_xalign(GTK_LABEL(l), 0);
-    gtk_box_append(GTK_BOX(p.content), l);
-    GtkWidget *entry = gtk_entry_new();
-    gtk_editable_set_text(GTK_EDITABLE(entry), _("New name #"));
-    gtk_entry_set_activates_default(GTK_ENTRY(entry), TRUE);
-    gtk_box_append(GTK_BOX(p.content), entry);
-    GtkWidget *hint = gtk_label_new(_("# is replaced by ascending numbers; use ## for leading zeros. Extensions are kept."));
-    gtk_widget_add_css_class(hint, "dim-label");
-    gtk_label_set_wrap(GTK_LABEL(hint), TRUE);
-    gtk_label_set_xalign(GTK_LABEL(hint), 0);
-    gtk_box_append(GTK_BOX(p.content), hint);
-    GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_box_append(GTK_BOX(row), gtk_label_new(_("Start numbering at:")));
-    GtkWidget *spin = gtk_spin_button_new_with_range(0, 1000000, 1);
-    gtk_spin_button_set_value(GTK_SPIN_BUTTON(spin), 1);
-    gtk_box_append(GTK_BOX(row), spin);
-    gtk_box_append(GTK_BOX(p.content), row);
-    GtkWidget *cancel = add_button(p, _("_Cancel"));
-    GtkWidget *ok = add_button(p, _("_Rename"), true);
-    gtk_window_set_default_widget(GTK_WINDOW(p.window), ok);
-    on_click_close(cancel, p.window, nullptr);
-    std::vector<Ref<GFile>> files;
-    std::vector<bool> dirs;
-    for (BelugaItem *it : items) {
-        files.push_back(item_data(it).file);
-        dirs.push_back(item_data(it).isDir);
-    }
-    Ref<GtkWidget> par = Ref<GtkWidget>::share(parent);
-    Ref<GtkWidget> e = Ref<GtkWidget>::share(entry), s = Ref<GtkWidget>::share(spin);
-    on_click_close(ok, p.window, [par, e, s, files, dirs] {
-        rename_many(par.get(), files, dirs, gtk_editable_get_text(GTK_EDITABLE(e.get())),
-                    gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(s.get())));
-    });
-    gtk_window_present(GTK_WINDOW(p.window));
-    gtk_widget_grab_focus(entry);
-    gtk_editable_select_region(GTK_EDITABLE(entry), 0, -1);
+    show_batch_rename_dialog(parent, items);
 }
 
 // ---- popups -----------------------------------------------------------------------------------

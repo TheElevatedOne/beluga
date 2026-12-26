@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "undo.hpp"
 
+#include <algorithm>
+
 namespace beluga {
 
 UndoManager &UndoManager::instance()
@@ -137,8 +139,11 @@ void UndoManager::run(UndoCommand c, bool isUndo)
         job = FileJob::movePairs(items);
         break;
     }
-    case UndoCommand::Rename:
-        for (auto &[from, to] : c.pairs) {
+    case UndoCommand::Rename: {
+        // Undo goes backwards: a batch rename may have passed through temporary names to swap two names.
+        std::vector<std::pair<std::string, std::string>> pairs = c.pairs;
+        if (isUndo) std::reverse(pairs.begin(), pairs.end());
+        for (auto &[from, to] : pairs) {
             Ref<GFile> f = F(isUndo ? to : from);
             Ref<GFile> target = F(isUndo ? from : to);
             Ref<GFile> renamed;
@@ -151,6 +156,7 @@ void UndoManager::run(UndoCommand c, bool isUndo)
         }
         finish(c);
         return;
+    }
     case UndoCommand::Trash:
         if (isUndo) {
             job = FileJob::restore(c.trashed);

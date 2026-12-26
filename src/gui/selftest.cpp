@@ -5,6 +5,7 @@
 // the user's settings, places and trash are never touched.
 #include "app.hpp"
 #include "archive.hpp"
+#include "batchrename.hpp"
 #include "diskusage.hpp"
 #include "fileindex.hpp"
 #include "filechooser.hpp"
@@ -200,6 +201,117 @@ void core_tests()
     check(exists("renamed.txt"), "rename");
     UndoManager::instance().undo();
     check(exists("file10.txt") && !exists("renamed.txt"), "undo rename");
+
+    // Renaming several items: the names every option gives, what can't be done, swaps and undo.
+    {
+        std::vector<BatchEntry> es = {{"IMG_0001.JPG", "d", false, 1700000000}, {"notes.tar.gz", "d", false, 0}, {"Folder.v2", "d", true, 0}};
+        using V = std::vector<std::string>;
+        auto names = [&](const BatchOptions &o) { return batch_names(es, o).names; };
+        BatchOptions o;
+        bool keep = names(o) == V{"IMG_0001.JPG", "notes.tar.gz", "Folder.v2"} && batch_names(es, o).changed(es) == 0;
+        o.nameTemplate = "Photo #";
+        bool hash = names(o) == V{"Photo 1.JPG", "Photo 2.tar.gz", "Photo 3"};
+        o.nameTemplate = "New name";
+        bool plain = names(o) == V{"New name 1.JPG", "New name 2.tar.gz", "New name 3"};
+        o.nameTemplate = "[N]_[C]";
+        o.start = 8, o.step = 2, o.digits = 3;
+        bool counter = names(o) == V{"IMG_0001_008.JPG", "notes_010.tar.gz", "Folder.v2_012"};
+        o = BatchOptions();
+        o.nameTemplate = "###-[n] ([e])";   // typed in lower case too
+        bool parts = names(o) == V{"001-IMG_0001 (JPG).JPG", "002-notes (tar.gz).tar.gz", "003-Folder.v2 ()"};
+        o = BatchOptions();
+        o.nameTemplate = "[D] [N]";
+        GDateTime *dt = g_date_time_new_from_unix_local(1700000000);
+        std::string day = take(g_date_time_format(dt, "%Y-%m-%d"));
+        g_date_time_unref(dt);
+        bool date = names(o)[0] == day + " IMG_0001.JPG";
+        check(keep && hash && plain && counter && parts && date,
+              printf_str("batch rename: template (kept %d, # %d, plain %d, counter %d, parts %d, date %d)", keep, hash, plain, counter, parts, date));
+        o = BatchOptions();
+        o.find = "img", o.replace = "pic", o.ignoreCase = true;
+        bool find = names(o)[0] == "pic_0001.JPG";
+        o.ignoreCase = false;
+        bool findCase = names(o)[0] == "IMG_0001.JPG";
+        o = BatchOptions();
+        o.find = "(\\w+)_(\\d+)", o.replace = "\\2-\\1", o.regex = true;
+        bool regex = names(o)[0] == "0001-IMG.JPG";
+        o.find = "(";
+        bool badRegex = !batch_names(es, o).error.empty() && !batch_names(es, o).ok();
+        o = BatchOptions();
+        o.removeCount = 4;
+        bool remove = names(o) == V{"0001.JPG", "s.tar.gz", "er.v2"};
+        o.removeFromEnd = true;
+        o.removeAt = 1;
+        bool removeEnd = names(o)[0] == "IMG1.JPG";
+        o = BatchOptions();
+        o.insert = "x-";
+        bool insert = names(o)[0] == "x-IMG_0001.JPG";
+        o.insert = "-x", o.insertFromEnd = true;
+        bool insertEnd = names(o)[0] == "IMG_0001-x.JPG";
+        o.insertFromEnd = false, o.insertAt = 3;
+        bool insertAt = names(o)[0] == "IMG-x_0001.JPG";
+        o = BatchOptions();
+        o.letterCase = BatchCase::Lower, o.casePart = BatchPart::Both;
+        bool lower = names(o)[0] == "img_0001.jpg";
+        o.letterCase = BatchCase::Upper, o.casePart = BatchPart::Name;
+        bool upper = names(o)[1] == "NOTES.tar.gz";
+        o.letterCase = BatchCase::Title;
+        es.push_back({"my summer trip.txt", "d", false, 0});
+        bool title = names(o)[3] == "My Summer Trip.txt";
+        es.pop_back();
+        check(find && findCase && regex && badRegex && remove && removeEnd && insert && insertEnd && insertAt && lower && upper && title,
+              printf_str("batch rename: find %d/%d, regex %d/%d, remove %d/%d, insert %d/%d/%d, case %d/%d/%d", find, findCase, regex, badRegex,
+                         remove, removeEnd, insert, insertEnd, insertAt, lower, upper, title));
+
+        std::vector<BatchEntry> two = {{"a.txt", "d", false, 0}, {"b.txt", "d", false, 0}};
+        o = BatchOptions();
+        o.find = "a", o.replace = "b";
+        BatchResult dup = batch_names(two, o);
+        bool duplicate = dup.problems[0] == BatchProblem::Duplicate && dup.problems[1] == BatchProblem::Duplicate && !dup.ok();
+        o.replace = "c";
+        bool taken = batch_names(two, o, {{"d", "c.txt"}}).problems[0] == BatchProblem::Exists
+                     && batch_names(two, o, {{"elsewhere", "c.txt"}}).ok();
+        o = BatchOptions();
+        o.insert = "/";
+        bool slash = batch_names(two, o).problems[0] == BatchProblem::Slash;
+        std::vector<BatchEntry> bare = {{"abc", "d", false, 0}};
+        o = BatchOptions();
+        o.removeCount = 10;
+        bool empty = batch_names(bare, o).problems[0] == BatchProblem::Empty;
+        check(duplicate && taken && slash && empty, printf_str("batch rename: clashes are found (same %d, exists %d, slash %d, empty %d)", duplicate, taken, slash, empty));
+
+        // a.txt <-> b.txt, and a chain c -> d -> e, on disk; then undone in one step.
+        write("batch/one.txt", "one");
+        write("batch/two.txt", "two");
+        write("batch/c", "c");
+        write("batch/d", "d");
+        auto text = [](const std::string &rel) {
+            char *t = nullptr;
+            g_file_get_contents((g_root + "/files/" + rel).c_str(), &t, nullptr, nullptr);
+            return t ? take(t) : std::string("?");
+        };
+        std::string dir = file_uri(F("batch").get());
+        std::vector<BatchEntry> onDisk = {{"one.txt", dir, false, 0}, {"two.txt", dir, false, 0}, {"c", dir, false, 0}, {"d", dir, false, 0}};
+        std::vector<Ref<GFile>> refs = {F("batch/one.txt"), F("batch/two.txt"), F("batch/c"), F("batch/d")};
+        std::vector<GFile *> files;
+        for (auto &r : refs) files.push_back(r.get());
+        UndoCommand cmd;
+        cmd.type = UndoCommand::Rename;
+        auto errors = batch_rename(files, onDisk, {"two.txt", "one.txt", "d", "e"}, cmd.pairs);
+        bool swapped = errors.empty() && text("batch/one.txt") == "two" && text("batch/two.txt") == "one" && text("batch/d") == "c"
+                       && text("batch/e") == "d" && !exists("batch/c");
+        UndoManager::instance().push(cmd);
+        UndoManager::instance().undo();
+        bool undone = text("batch/one.txt") == "one" && text("batch/two.txt") == "two" && text("batch/c") == "c" && text("batch/d") == "d"
+                      && !exists("batch/e");
+        GDir *left = g_dir_open((g_root + "/files/batch").c_str(), 0, nullptr);
+        int count = 0;
+        while (left && g_dir_read_name(left)) count++;
+        if (left) g_dir_close(left);
+        check(swapped && undone && count == 4, printf_str("batch rename: swaps and chains work and undo (done %d, undone %d, %d files)", swapped, undone, count));
+        for (const char *n : {"one.txt", "two.txt", "c", "d"}) g_unlink((g_root + "/files/batch/" + n).c_str());
+        g_rmdir((g_root + "/files/batch").c_str());   // the tests after this count what is in the folder
+    }
 
     run_job(FileJob::remove({F("a copy.txt")}));
     check(!exists("a copy.txt"), "delete permanently");
@@ -1320,6 +1432,7 @@ int run_selftest(int argc, char **argv)
     // (e.g. gtk4-broadwayd) put its socket. Keep pointing there after XDG_CACHE_HOME changes.
     if (!g_getenv("XDG_RUNTIME_DIR")) g_setenv("XDG_RUNTIME_DIR", g_get_user_runtime_dir(), TRUE);
     g_setenv("XDG_CONFIG_HOME", (g_root + "/config").c_str(), TRUE);
+    g_setenv("BELUGA_DEVICE_DIR", (g_root + "/devices").c_str(), TRUE);   // not the real $XDG_RUNTIME_DIR/beluga
     g_setenv("XDG_DATA_HOME", (g_root + "/data").c_str(), TRUE);
     g_setenv("XDG_STATE_HOME", (g_root + "/state").c_str(), TRUE);
     g_setenv("XDG_CACHE_HOME", (g_root + "/cache").c_str(), TRUE);
