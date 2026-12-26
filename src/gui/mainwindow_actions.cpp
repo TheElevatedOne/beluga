@@ -23,6 +23,7 @@
 
 #include <gio/gdesktopappinfo.h>
 
+#include <thread>
 #include <algorithm>
 #include <memory>
 
@@ -272,24 +273,34 @@ const std::vector<ActionDef> &action_defs()
                  } else if (scope == 0) {
                      save_own_view_props(uri, p);
                  } else {
-                     // Store the properties for every subfolder too.
-                     std::vector<Ref<GFile>> stack{Ref<GFile>(g_file_new_for_uri(uri.c_str()))};
-                     std::vector<std::string> folders;
-                     while (!stack.empty() && folders.size() < 5000) {
-                         Ref<GFile> d = stack.back();
-                         stack.pop_back();
-                         folders.push_back(file_uri(d.get()));
-                         GFileEnumerator *en = g_file_enumerate_children(d.get(), "standard::name,standard::type", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, nullptr);
-                         if (!en) continue;
-                         GFileInfo *info;
-                         while ((info = g_file_enumerator_next_file(en, nullptr, nullptr))) {
-                             if (g_file_info_get_file_type(info) == G_FILE_TYPE_DIRECTORY)
-                                 stack.push_back(Ref<GFile>(g_file_get_child(d.get(), g_file_info_get_name(info))));
-                             g_object_unref(info);
+                     // Store the properties for every subfolder too. Finding them is done off the main thread: a deep
+                     // tree, a slow disk or a network folder kept the window frozen.
+                     std::thread([uri, p] {
+                         std::vector<Ref<GFile>> stack{Ref<GFile>(g_file_new_for_uri(uri.c_str()))};
+                         auto folders = std::make_shared<std::vector<std::string>>();
+                         while (!stack.empty() && folders->size() < 5000) {
+                             Ref<GFile> d = stack.back();
+                             stack.pop_back();
+                             folders->push_back(file_uri(d.get()));
+                             GFileEnumerator *en = g_file_enumerate_children(d.get(), "standard::name,standard::type", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, nullptr);
+                             if (!en) continue;
+                             GFileInfo *info;
+                             while ((info = g_file_enumerator_next_file(en, nullptr, nullptr))) {
+                                 if (g_file_info_get_file_type(info) == G_FILE_TYPE_DIRECTORY)
+                                     stack.push_back(Ref<GFile>(g_file_get_child(d.get(), g_file_info_get_name(info))));
+                                 g_object_unref(info);
+                             }
+                             g_object_unref(en);
                          }
-                         g_object_unref(en);
-                     }
-                     save_own_view_props(folders, p);
+                         run_on_main([uri, p, folders] {
+                             save_own_view_props(*folders, p);
+                             // Every view that shows one of them (the window may be another one by now, or gone).
+                             for (MainWindow *win : App::instance().windows())
+                                 if (View *view = win->activeView())
+                                     if (std::find(folders->begin(), folders->end(), view->location()) != folders->end()) view->reloadProps();
+                         });
+                     }).detach();
+                     return;
                  }
                  if (AV(w) && AV(w)->location() == uri) AV(w)->reloadProps();
              });
