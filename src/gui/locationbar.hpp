@@ -9,6 +9,7 @@
 
 #include <functional>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -49,6 +50,9 @@ public:
 private:
     void rebuild();
     std::vector<Crumb> fileCrumbs(const std::string &uri) const;
+    static std::map<std::string, std::string> &remote_names();   // address -> display name ("" = not known yet)
+    static std::set<LocationBar *> &bars();                      // all that exist
+    static void remoteNameReady(GObject *source, GAsyncResult *res, gpointer);
     void stopEditing();
     void navigateTo(const std::string &uri);
     void commit();

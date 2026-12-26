@@ -13,11 +13,14 @@
 #include "settings.hpp"
 
 #include <algorithm>
+#include <map>
+#include <set>
 
 namespace beluga {
 
 LocationBar::LocationBar()
 {
+    bars().insert(this);
     root_ = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     g_object_ref_sink(root_);
     g_object_set_data(G_OBJECT(root_), "beluga-bar", this);
@@ -124,6 +127,7 @@ LocationBar::LocationBar()
 
 LocationBar::~LocationBar()
 {
+    bars().erase(this);
     g_object_set_data(G_OBJECT(root_), "beluga-bar", nullptr);
     if (completionPop_) gtk_widget_unparent(completionPop_);
     // It may sit in the window's tool bar rather than in its view container.
@@ -230,6 +234,31 @@ std::vector<LocationBar::Crumb> LocationBar::crumbs() const
     return fileCrumbs(uri_);
 }
 
+std::map<std::string, std::string> &LocationBar::remote_names()
+{
+    static std::map<std::string, std::string> m;
+    return m;
+}
+
+std::set<LocationBar *> &LocationBar::bars()
+{
+    static std::set<LocationBar *> s;
+    return s;
+}
+
+void LocationBar::remoteNameReady(GObject *source, GAsyncResult *res, gpointer)
+{
+    GFileInfo *info = g_file_query_info_finish(G_FILE(source), res, nullptr);
+    if (!info) return;
+    std::string name = str(g_file_info_get_display_name(info));
+    g_object_unref(info);
+    std::string u = file_uri(G_FILE(source));
+    if (name.empty() || name == take(g_file_get_basename(G_FILE(source)))) return;
+    remote_names()[u] = name;
+    for (LocationBar *b : bars())
+        if (starts_with(b->uri_, u)) b->rebuild();
+}
+
 std::vector<LocationBar::Crumb> LocationBar::fileCrumbs(const std::string &uri) const
 {
     std::vector<Crumb> out;
@@ -269,11 +298,27 @@ std::vector<LocationBar::Crumb> LocationBar::fileCrumbs(const std::string &uri) 
     }
     out.push_back(root);
     for (size_t i = start + 1; i < chain.size(); ++i) {
-        char *bn = g_file_get_basename(chain[i].get());
-        GFileInfo *info = g_file_query_info(chain[i].get(), G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME, G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
-        std::string label = info ? str(g_file_info_get_display_name(info)) : take(bn);
-        if (info) g_object_unref(info);
-        if (info) g_free(bn);
+        std::string label = take(g_file_get_basename(chain[i].get()));
+        if (g_file_is_native(chain[i].get())) {
+            GFileInfo *info = g_file_query_info(chain[i].get(), G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME, G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+            if (info) {
+                label = str(g_file_info_get_display_name(info));
+                g_object_unref(info);
+            }
+        } else {
+            // Remote: one round trip per folder of the path would block the window; the name the server gives
+            // (it can differ from the address) is asked once in the background and the bar redrawn if it does.
+            std::string u = file_uri(chain[i].get());
+            auto known = remote_names().find(u);
+            if (known != remote_names().end()) {
+                if (!known->second.empty()) label = known->second;
+            } else {
+                if (remote_names().size() > 2000) remote_names().clear();
+                remote_names()[u];
+                g_file_query_info_async(chain[i].get(), G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME, G_FILE_QUERY_INFO_NONE, G_PRIORITY_DEFAULT,
+                                        nullptr, remoteNameReady, nullptr);
+            }
+        }
         // A drive mounted here (another partition or disk): its icon, as at the start of the path.
         std::string icon;
         if (g_file_is_native(chain[i].get())) {

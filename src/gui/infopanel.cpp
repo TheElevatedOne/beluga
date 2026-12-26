@@ -84,7 +84,19 @@ void InfoPanel::showFolder(const std::string &uri)
 void InfoPanel::showItems(const std::vector<BelugaItem *> &items)
 {
     files_.clear();
-    for (BelugaItem *it : items) files_.push_back(item_data(it).file);
+    selFiles_ = selFolders_ = 0;
+    selSize_ = 0;
+    for (BelugaItem *it : items) {
+        // Counted from what the view already knows: asking the disk about each (20 000 selected files, or files on
+        // a server) blocked the window.
+        const ItemData &d = item_data(it);
+        files_.push_back(d.file);
+        if (d.isDir) selFolders_++;
+        else {
+            selFiles_++;
+            selSize_ += d.size;
+        }
+    }
     queueRender();
 }
 
@@ -173,18 +185,8 @@ void InfoPanel::render()
         return;
     }
     if (shown.size() > 1) {
-        int files = 0, folders = 0;
-        guint64 total = 0;
-        for (auto &f : shown) {
-            GFileInfo *info = g_file_query_info(f.get(), "standard::type,standard::size", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
-            if (!info) continue;
-            if (g_file_info_get_file_type(info) == G_FILE_TYPE_DIRECTORY) folders++;
-            else {
-                files++;
-                total += info_size(info);
-            }
-            g_object_unref(info);
-        }
+        int files = selFiles_, folders = selFolders_;
+        guint64 total = selSize_;
         gtk_label_set_text(GTK_LABEL(name_), printf_str(_("%zu items selected"), shown.size()).c_str());
         GtkIconTheme *theme = gtk_icon_theme_get_for_display(gtk_widget_get_display(root_));
         GtkIconPaintable *ip = gtk_icon_theme_lookup_icon(theme, "edit-select-all", nullptr, 128, gtk_widget_get_scale_factor(root_),
@@ -196,11 +198,34 @@ void InfoPanel::render()
         return;
     }
     GFile *f = shown[0].get();
+    if (!g_file_is_native(f)) {
+        // On a server or a phone: ask in the background, the answer can take a while.
+        gtk_label_set_text(GTK_LABEL(name_), take(g_file_get_basename(f)).c_str());
+        struct Ask {
+            InfoPanel *panel;
+            std::weak_ptr<int> alive;
+        };
+        g_file_query_info_async(f, kItemAttributes, G_FILE_QUERY_INFO_NONE, G_PRIORITY_DEFAULT, nullptr,
+                                [](GObject *source, GAsyncResult *res, gpointer data) {
+                                    std::unique_ptr<Ask> ask(static_cast<Ask *>(data));
+                                    GFileInfo *info = g_file_query_info_finish(G_FILE(source), res, nullptr);
+                                    if (!info) return;
+                                    if (!ask->alive.expired()) ask->panel->renderInfo(G_FILE(source), info);
+                                    g_object_unref(info);
+                                }, new Ask{this, alive_});
+        return;
+    }
     GFileInfo *info = g_file_query_info(f, kItemAttributes, G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
     if (!info) {
         gtk_label_set_text(GTK_LABEL(name_), display_location(f).c_str());
         return;
     }
+    renderInfo(f, info);
+    g_object_unref(info);
+}
+
+void InfoPanel::renderInfo(GFile *f, GFileInfo *info)
+{
     const char *dn = g_file_info_get_display_name(info);
     gtk_label_set_text(GTK_LABEL(name_), dn ? dn : "");
     bool dir = g_file_info_get_file_type(info) == G_FILE_TYPE_DIRECTORY;
@@ -232,7 +257,9 @@ void InfoPanel::render()
         addRow(_("Permissions:"), format_permissions(g_file_info_get_attribute_uint32(info, G_FILE_ATTRIBUTE_UNIX_MODE), settings().permissionsFormat));
     addRow(_("Owner:"), str(g_file_info_get_attribute_string(info, G_FILE_ATTRIBUTE_OWNER_USER)));
     addRow(_("Group:"), str(g_file_info_get_attribute_string(info, G_FILE_ATTRIBUTE_OWNER_GROUP)));
-    char *path = g_file_get_path(f);
+    // Local files only: reading a picture's size through gvfs's FUSE folder would download it on the main thread.
+    std::string localPath = local_path(f);
+    const char *path = localPath.empty() ? nullptr : localPath.c_str();
     if (path && starts_with(mime, "image/")) {
         int w = 0, h = 0;
         if (gdk_pixbuf_get_file_info(path, &w, &h) && w > 0) addRow(_("Dimensions:"), printf_str("%d × %d", w, h));
@@ -265,8 +292,6 @@ void InfoPanel::render()
             update(stream, nullptr, value);
         }
     }
-    g_free(path);
-    g_object_unref(info);
 }
 
 } // namespace beluga

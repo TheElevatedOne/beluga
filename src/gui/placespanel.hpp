@@ -9,6 +9,7 @@
 
 #include <functional>
 #include <memory>
+#include <map>
 #include <string>
 
 namespace beluga {
@@ -33,6 +34,8 @@ public:
     std::function<void(const std::string &uri)> onProperties;
     std::function<void(const std::string &message)> onError;
 
+    void spaceChanged(const std::string &mountPath);   // the free space of a device is known: show it
+
 private:
     void rebuild();
     void mountDevice(const std::string &id, bool open, bool newTab);
@@ -45,6 +48,8 @@ private:
     int placesListener_ = 0;
     int devicesListener_ = 0;
     int settingsListener_ = 0;
+    int trashListener_ = 0;
+    std::map<std::string, GtkWidget *> spaceBars_;   // mount folder -> its usage bar (owned by the row)
     std::string menuKey_;   // row the context menu belongs to
     bool rebuilding_ = false;
     // Expires with the panel: device callbacks can arrive after the window closed.

@@ -85,6 +85,9 @@ bool is_search_uri(const std::string &uri);
 bool is_recent_uri(const std::string &uri);
 bool is_virtual_uri(const std::string &uri);
 std::string file_uri(GFile *f);
+// The path of a local file, "" for anything else. Unlike g_file_get_path() it never talks to gvfs (which answers
+// for remote files with their FUSE path after a synchronous, possibly slow, mount lookup).
+std::string local_path(GFile *f);
 std::string display_location(GFile *f);               // path for local files, URI otherwise
 std::string display_location(const std::string &uri);
 GFile *file_for_input(const std::string &text, GFile *base); // ~, relative, URIs

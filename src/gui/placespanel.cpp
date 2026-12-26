@@ -11,6 +11,9 @@
 
 #include <algorithm>
 #include <cstring>
+#include <map>
+#include <set>
+#include <thread>
 
 namespace beluga {
 
@@ -26,6 +29,32 @@ struct RowData {
     int placeIndex = -1;
     std::string deviceId;
 };
+
+// Free space of mounted devices, by mount folder. Asked on a worker thread: for a phone or a network mount the answer
+// can take seconds, and an unreachable mount never answers; the panel must not wait for it.
+struct Space {
+    guint64 total = 0, free = 0;
+    bool known = false, asking = false;
+    gint64 at = 0;
+};
+std::map<std::string, Space> &space_cache()
+{
+    static std::map<std::string, Space> m;
+    return m;
+}
+std::set<PlacesPanel *> &live_panels()
+{
+    static std::set<PlacesPanel *> s;
+    return s;
+}
+
+void show_space(GtkWidget *bar, const Space &sp)
+{
+    gtk_widget_set_visible(bar, sp.known);
+    if (!sp.known) return;
+    gtk_level_bar_set_value(GTK_LEVEL_BAR(bar), 1.0 - (double)sp.free / sp.total);
+    gtk_widget_set_tooltip_text(bar, printf_str(_("%s free of %s"), format_size(sp.free).c_str(), format_size(sp.total).c_str()).c_str());
+}
 
 RowData *row_data(GtkListBoxRow *row)
 {
@@ -126,6 +155,8 @@ PlacesPanel::PlacesPanel()
     placesListener_ = Places::instance().addListener([this] { rebuild(); });
     devicesListener_ = DeviceManager::instance().addListener([this] { rebuild(); });
     settingsListener_ = add_settings_listener([this] { rebuild(); });
+    trashListener_ = trash::add_empty_listener([this] { rebuild(); });
+    live_panels().insert(this);
     DeviceManager::instance().init();
     rebuild();
 }
@@ -135,6 +166,8 @@ PlacesPanel::~PlacesPanel()
     Places::instance().removeListener(placesListener_);
     DeviceManager::instance().removeListener(devicesListener_);
     remove_settings_listener(settingsListener_);
+    trash::remove_empty_listener(trashListener_);
+    live_panels().erase(this);
     // A context menu that is still open hangs off root_.
     for (GtkWidget *c = gtk_widget_get_first_child(root_), *next; c; c = next) {
         next = gtk_widget_get_next_sibling(c);
@@ -145,8 +178,15 @@ PlacesPanel::~PlacesPanel()
 
 void PlacesPanel::focus() { gtk_widget_grab_focus(list_); }
 
+void PlacesPanel::spaceChanged(const std::string &mountPath)
+{
+    auto it = spaceBars_.find(mountPath);
+    if (it != spaceBars_.end()) show_space(it->second, space_cache()[mountPath]);
+}
+
 void PlacesPanel::rebuild()
 {
+    spaceBars_.clear();   // the bars go away with their rows
     rebuilding_ = true;
     list_box_remove_rows(GTK_LIST_BOX(list_));
     const Settings &s = settings();
@@ -201,13 +241,28 @@ void PlacesPanel::rebuild()
             auto *d = new RowData{"device:" + dev.id, dev.uri, section_title(PlaceSection::Devices), -1, dev.id};
             GtkWidget *bar = nullptr;
             if (!dev.mountPath.empty()) {
-                guint64 total = 0, free = 0;
-                Ref<GFile> f(g_file_new_for_path(dev.mountPath.c_str()));
-                if (filesystem_space(f.get(), total, free)) {
-                    bar = gtk_level_bar_new_for_interval(0, 1);
-                    gtk_level_bar_set_value(GTK_LEVEL_BAR(bar), 1.0 - (double)free / total);
-                    gtk_widget_add_css_class(bar, "places-usage");
-                    gtk_widget_set_tooltip_text(bar, printf_str(_("%s free of %s"), format_size(free).c_str(), format_size(total).c_str()).c_str());
+                Space &sp = space_cache()[dev.mountPath];
+                bar = gtk_level_bar_new_for_interval(0, 1);
+                gtk_widget_add_css_class(bar, "places-usage");
+                show_space(bar, sp);
+                spaceBars_[dev.mountPath] = bar;
+                if (!sp.asking && (!sp.known || g_get_monotonic_time() - sp.at > 5 * G_USEC_PER_SEC)) {
+                    sp.asking = true;
+                    std::string path = dev.mountPath;
+                    std::thread([path] {
+                        guint64 total = 0, free = 0;
+                        Ref<GFile> f(g_file_new_for_path(path.c_str()));
+                        bool ok = filesystem_space(f.get(), total, free);
+                        run_on_main([path, ok, total, free] {
+                            Space &s = space_cache()[path];
+                            s.asking = false;
+                            s.at = g_get_monotonic_time();
+                            s.known = ok;
+                            s.total = total;
+                            s.free = free;
+                            for (PlacesPanel *panel : live_panels()) panel->spaceChanged(path);
+                        });
+                    }).detach();
                 }
             }
             GtkWidget *eject = nullptr;
@@ -228,7 +283,7 @@ void PlacesPanel::rebuild()
         }
         };
     const auto &places = Places::instance().list();
-    bool trashFull = !trash::is_empty();
+    bool trashFull = !trash::is_empty_cached();
     for (PlaceSection sec : section_order()) {
         if (hiddenSection(sec)) continue;
         if (sec == PlaceSection::Devices) {

@@ -47,14 +47,16 @@ struct Binding {
 ViewContainer *AC(MainWindow *w) { return w->activeContainer(); }
 View *AV(MainWindow *w) { return w->activeView(); }
 
-// The local folder Disk Usage looks at: the one selected folder, else the folder shown.
+// The local folder Disk Usage looks at: the one selected folder, else the folder shown. Runs on every selection
+// change and navigation (updateActions), so it must not ask gvfs: g_file_get_path() on network:/// or sftp://
+// looks the mount up synchronously, which blocked the window for seconds while gvfs started its network browsing.
 std::string disk_usage_target(MainWindow *w)
 {
     auto items = w->selectedItems();
-    if (items.size() == 1 && item_data(items[0]).isDir) return take(g_file_get_path(item_data(items[0]).file.get()));
+    if (items.size() == 1 && item_data(items[0]).isDir) return local_path(item_data(items[0]).file.get());
     View *v = AV(w);
     if (!v || v->isVirtual()) return {};
-    return take(g_file_get_path(v->locationFile().get()));
+    return local_path(v->locationFile().get());
 }
 
 const char *mode_name(int m) { return m == ModeCompact ? "compact" : m == ModeDetails ? "details" : m == ModeColumns ? "columns" : "icons"; }
@@ -576,7 +578,7 @@ void MainWindow::updateActions()
     enable(this, "rename", network ? placeSelected && items.size() == 1 : sel && !readOnly);
     enable(this, "duplicate", sel && !virt);
     enable(this, "restore", sel && trashView);
-    enable(this, "empty-trash", trashView || !trash::is_empty());
+    enable(this, "empty-trash", trashView || !trash::is_empty_cached());
     enable(this, "cut", sel && !readOnly);
     enable(this, "copy", sel);
     enable(this, "paste", writable && App::instance().canPaste());

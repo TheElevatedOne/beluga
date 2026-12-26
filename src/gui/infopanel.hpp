@@ -22,6 +22,7 @@ public:
 
 private:
     void render();
+    void renderInfo(GFile *f, GFileInfo *info);
     void queueRender();
     void addRow(const std::string &key, const std::string &value);
     void setPreview(GFile *file, GFileInfo *info, const std::string &mime, gint64 mtime, guint64 size);
@@ -31,6 +32,8 @@ private:
     std::string virtualTitle_;   // search results, trash, recent files
     Ref<GFile> hovered_;
     int rows_ = 0;
+    int selFiles_ = 0, selFolders_ = 0;   // of the selection, from the view's data
+    guint64 selSize_ = 0;
     std::shared_ptr<int> alive_;
     guint renderSource_ = 0;
 };

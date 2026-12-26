@@ -230,6 +230,13 @@ bool is_virtual_uri(const std::string &uri)
 
 std::string file_uri(GFile *f) { return f ? take(g_file_get_uri(f)) : std::string(); }
 
+std::string local_path(GFile *f)
+{
+    if (!f || !g_file_is_native(f)) return {};
+    char *p = g_file_get_path(f);
+    return p ? take(p) : std::string();
+}
+
 std::string display_location(GFile *f)
 {
     if (!f) return {};

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "trash.hpp"
 
+#include "fileops.hpp"
 #include "settings.hpp"
 #include "util.hpp"
 
@@ -10,6 +11,7 @@
 #include <algorithm>
 #include <cerrno>
 #include <cstring>
+#include <thread>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -143,6 +145,57 @@ bool is_empty()
         if (any) return false;
     }
     return true;
+}
+
+namespace {
+bool g_emptyKnown = false, g_empty = true, g_emptyChecking = false, g_emptyAgain = false;
+gint64 g_emptyAt = 0;
+std::vector<std::pair<int, std::function<void()>>> g_emptyListeners;
+int g_emptyNextId = 1;
+} // namespace
+
+void refresh_empty()
+{
+    if (g_emptyChecking) {
+        g_emptyAgain = true;   // something changed while the check ran: once more when it is back
+        return;
+    }
+    g_emptyChecking = true;
+    std::thread([] {
+        bool empty = is_empty();
+        run_on_main([empty] {
+            g_emptyChecking = false;
+            g_emptyAt = g_get_monotonic_time();
+            bool changed = empty != g_empty;
+            g_emptyKnown = true;
+            g_empty = empty;
+            if (g_emptyAgain) {
+                g_emptyAgain = false;
+                refresh_empty();
+            }
+            if (!changed) return;
+            auto listeners = g_emptyListeners;
+            for (auto &[id, l] : listeners) l();
+        });
+    }).detach();
+}
+
+bool is_empty_cached()
+{
+    if (!g_emptyChecking && (!g_emptyKnown || g_get_monotonic_time() - g_emptyAt > 2 * G_USEC_PER_SEC)) refresh_empty();
+    return g_empty;
+}
+
+int add_empty_listener(std::function<void()> l)
+{
+    g_emptyListeners.emplace_back(g_emptyNextId, std::move(l));
+    return g_emptyNextId++;
+}
+
+void remove_empty_listener(int id)
+{
+    g_emptyListeners.erase(std::remove_if(g_emptyListeners.begin(), g_emptyListeners.end(), [id](auto &p) { return p.first == id; }),
+                           g_emptyListeners.end());
 }
 
 bool entry_for_trashed_path(const std::string &trashedPath, Entry &out)

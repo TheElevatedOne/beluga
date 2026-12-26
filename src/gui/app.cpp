@@ -123,8 +123,12 @@ void App::init(GtkApplication *app)
     g_signal_connect_swapped(cb, "changed", CB([](App *a) { a->clipboardChanged(); }), this);
     clipboardChanged();
     settingsListener_ = add_settings_listener([this] { applySettings(); });
+    trash::add_empty_listener([this] {
+        for (MainWindow *w : windows_) w->updateActions();
+    });
     JobManager::instance().addListener([this] {
         if (!JobManager::instance().jobs().empty()) return;
+        trash::refresh_empty();
         for (MainWindow *w : windows_) w->updateActions();
         if (!settings().trashUseSizeLimit && !settings().trashUseTimeLimit) return;
         std::thread([] {

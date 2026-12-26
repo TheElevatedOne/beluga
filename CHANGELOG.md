@@ -9,6 +9,10 @@
   misses a row of text pixels with hinted fonts; Beluga's windows are now repainted whole.
 - Fixed: deleting thousands of selected files froze the window (and the progress throbber) for seconds at a time
   while the folder was open. Files that go away together now leave the view in one step.
+- Fixed: clicking **Network** froze the window for seconds while gvfs started its network browsing. The window no
+  longer waits for gvfs or the disk in several places: the Disk Usage button, the trash state, the free space of
+  devices in Places, folder names of remote paths in the location bar, a remote root in the Folders panel, and the
+  Information panel (a large selection is counted from what the view already knows).
 - Tool bar icons of KDE-style icon themes (Breeze, Tela, Papirus) are drawn in the theme's text colour, as in
   Dolphin. GTK showed them in the icon file's fixed grey, so Back, Forward and Up looked disabled on dark themes.
 - `--log=3` reports when Beluga's window was blocked ("stall: main loop blocked 820 ms") and where.

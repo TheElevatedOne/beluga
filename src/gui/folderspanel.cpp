@@ -144,7 +144,18 @@ void FoldersPanel::setRoot(const std::string &rootUri)
     g_clear_object(&tree_);
     GListStore *store = g_list_store_new(BELUGA_TYPE_ITEM);
     Ref<GFile> f(g_file_new_for_uri(rootUri.c_str()));
-    Ref<GFileInfo> info(g_file_query_info(f.get(), "standard::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr));
+    Ref<GFileInfo> info;
+    if (g_file_is_native(f.get())) {
+        info = Ref<GFileInfo>(g_file_query_info(f.get(), "standard::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr));
+    } else {
+        // A remote root: asking would block the window for a round trip (or until the server gives up). It is a folder.
+        info = Ref<GFileInfo>(g_file_info_new());
+        std::string name = take(g_file_get_basename(f.get()));
+        g_file_info_set_file_type(info.get(), G_FILE_TYPE_DIRECTORY);
+        g_file_info_set_name(info.get(), name.c_str());
+        g_file_info_set_display_name(info.get(), name.c_str());
+        g_file_info_set_content_type(info.get(), "inode/directory");
+    }
     if (info) {
         BelugaItem *it = item_new(f.get(), info.get());
         g_list_store_append(store, it);

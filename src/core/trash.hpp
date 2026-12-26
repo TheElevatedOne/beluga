@@ -6,6 +6,7 @@
 
 #include <gio/gio.h>
 
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -35,6 +36,14 @@ bool empty_all(GError **err);
 
 guint64 size_of_path(const std::string &path, GCancellable *c = nullptr);
 guint64 home_trash_size();
+
+// What is_empty() said last, without touching the disk. is_empty() looks at every mounted file system, which takes
+// long (or never returns) with an unreachable network mount, and the windows ask on every selection change. Main
+// thread only. Until the first answer is in it says "empty"; the answer and later changes reach the listeners.
+bool is_empty_cached();
+void refresh_empty();   // look again on a worker thread
+int add_empty_listener(std::function<void()> l);
+void remove_empty_listener(int id);
 
 // Applies the configured age and size limits. Returns a warning text when the size
 // limit is exceeded and the configured action is "warn", else "".
