@@ -20,6 +20,7 @@
   now also holds when it reconnects (a phone hidden before has to be hidden once more).
 - New settings under **Configure Beluga → Interface → Devices** (off by default): mount removable devices when
   they are plugged in, also phones and cameras, and show the device in a new tab.
+- Fixed: a GTK warning ("Trying to measure GtkGrid … for height …") each time Configure Beluga opened.
 - **Adjust View Display Style… → apply to subfolders** looks for the subfolders in the background instead of
   blocking the window.
 - Fixed: clicking **Network** froze the window for seconds while gvfs started its network browsing. The window no

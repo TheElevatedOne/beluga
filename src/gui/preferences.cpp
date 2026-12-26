@@ -121,12 +121,21 @@ Form form_tab(GtkWidget *notebook, const char *title, std::string *words)
     f.grid = gtk_grid_new();
     gtk_grid_set_row_spacing(GTK_GRID(f.grid), 6);
     gtk_grid_set_column_spacing(GTK_GRID(f.grid), 10);
-    gtk_widget_set_halign(f.grid, GTK_ALIGN_CENTER);
     gtk_widget_set_margin_top(f.grid, 14);
     gtk_widget_set_margin_bottom(f.grid, 18);
     gtk_widget_set_margin_start(f.grid, 18);
     gtk_widget_set_margin_end(f.grid, 18);
-    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(scroll), f.grid);
+    // Centred between two springs, not with halign: for a centred widget GTK asks "how wide for this height?", and a
+    // grid with wrapping notes answers with a width at which they wrap more than the height allows (the notes came
+    // out narrower than they are set to, with a warning about measuring the grid for too little height).
+    GtkWidget *centre = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    for (int side = 0; side < 2; ++side) {
+        GtkWidget *spring = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+        gtk_widget_set_hexpand(spring, TRUE);
+        gtk_box_append(GTK_BOX(centre), spring);
+        if (side == 0) gtk_box_append(GTK_BOX(centre), f.grid);
+    }
+    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(scroll), centre);
     if (notebook) {
         // Tabs share the width, as in Dolphin's settings.
         gtk_notebook_append_page(GTK_NOTEBOOK(notebook), scroll, gtk_label_new(title));
@@ -178,7 +187,10 @@ void note(Form &f, const char *text)
     gtk_widget_add_css_class(l, "dim-label");
     gtk_label_set_xalign(GTK_LABEL(l), 0);
     gtk_label_set_wrap(GTK_LABEL(l), TRUE);
-    gtk_label_set_max_width_chars(GTK_LABEL(l), 60);
+    // One width, not a range: with a range the grid's least height (notes at their widest) and its natural height
+    // (notes at their narrowest) disagree, which GTK warns about, and the notes wrapped earlier than they had to.
+    gtk_label_set_width_chars(GTK_LABEL(l), 48);
+    gtk_label_set_max_width_chars(GTK_LABEL(l), 48);
     put(f, l);
 }
 
