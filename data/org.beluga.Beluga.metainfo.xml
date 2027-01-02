@@ -44,6 +44,11 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.6.0" date="2027-01-02">
+      <description>
+        <p>Folder icons show previews of their files. The right-click menus follow Dolphin's, every entry can be switched off, and your own actions can have an image as icon, run a script and show on the empty area of a folder. Renaming is saved by a click elsewhere, and the zoom level is kept per view mode.</p>
+      </description>
+    </release>
     <release version="1.5.0" date="2026-12-27">
       <description>
         <p>Batch rename has a name template, find and replace, inserting and removing text, changing case and numbering, with a live preview. Phones and cameras get a path that stays the same between connections. Removable devices can be mounted automatically (Configure Beluga, Interface, Devices). Fixed: file chooser filters of other programs showed no files, leftover pixels under file names, the window freezing while many files are deleted or when Network is opened, and tool bar icons that looked disabled on dark themes.</p>

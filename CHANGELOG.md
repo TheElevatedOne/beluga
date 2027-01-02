@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
 
 - The right-click menus follow Dolphin's: the same order, an icon on every entry, **Open in Split View**,
   **Create New** also on a folder (it creates inside that folder), and check boxes for entries with two states
