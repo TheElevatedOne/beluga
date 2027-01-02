@@ -88,6 +88,7 @@ popover.menu modelbutton:selected {
 }
 popover.menu modelbutton:disabled { color: mix(@beluga_popover_bg, @beluga_popover_fg, 0.5); }
 popover.menu separator { margin: 2px 0; }
+popover.menu image.beluga-menu-icon { margin-right: 8px; }
 popover.menu button.beluga-menu-row { min-height: 20px; padding: 2px 12px; font-weight: normal; }
 popover.menu button.beluga-menu-row:hover { background-color: mix(@beluga_popover_bg, @beluga_popover_fg, 0.12); }
 /* Configure Beluga, laid out like Dolphin's settings. */

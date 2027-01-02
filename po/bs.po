@@ -700,9 +700,6 @@ msgstr "Drugi program…"
 msgid "Open With"
 msgstr "Otvori pomoÄ‡u"
 
-msgid "Empty Trash"
-msgstr "Isprazni smeće"
-
 msgid "Add Network Location…"
 msgstr "Dodaj mrežnu lokaciju…"
 
@@ -714,6 +711,9 @@ msgstr "Sortiraj po"
 
 msgid "View Mode"
 msgstr "Način prikaza"
+
+msgid "Empty Trash"
+msgstr "Isprazni smeće"
 
 msgid "Remember View for This Folder"
 msgstr "Zapamti prikaz za ovu mapu"
@@ -745,11 +745,11 @@ msgstr "Otvori u Belugi"
 msgid "Open Containing Folder"
 msgstr "Otvorite fasciklu koja sadrži"
 
-msgid "Paste into Folder"
-msgstr "Zalijepi u mapu"
-
 msgid "Show Target"
 msgstr "Prikaži cilj"
+
+msgid "Paste into Folder"
+msgstr "Zalijepi u mapu"
 
 msgid "Close"
 msgstr "Zatvori"
@@ -1671,26 +1671,21 @@ msgstr "Nije moguće montirati uređaj: %s"
 msgid "Mount"
 msgstr "Montiraj"
 
-msgid "Show"
-msgstr "Prikaži"
+msgid "Edit…"
+msgstr "Uredi…"
 
 msgid "Hide"
 msgstr "Sakrij"
 
-msgid "Edit…"
-msgstr "Uredi…"
-
-msgid "Hide Section"
-msgstr "Sakrij odeljak"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Sakrij odeljak '%s'"
 
 msgid "Add Entry…"
 msgstr "Dodaj unos…"
 
 msgid "Configure Sections…"
 msgstr "Konfiguriši odjeljke…"
-
-msgid "Hide Hidden Entries"
-msgstr "Sakrij skrivene unose"
 
 msgid "Show All Entries"
 msgstr "PrikaÅ¾i sve unose"

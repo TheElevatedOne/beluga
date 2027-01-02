@@ -695,9 +695,6 @@ msgstr "Anna program …"
 msgid "Open With"
 msgstr "Opna med"
 
-msgid "Empty Trash"
-msgstr "Tøm papirkorga"
-
 msgid "Add Network Location…"
 msgstr "Legg til nettverksstad…"
 
@@ -709,6 +706,9 @@ msgstr "Sorter etter"
 
 msgid "View Mode"
 msgstr "Visingsmodus"
+
+msgid "Empty Trash"
+msgstr "Tøm papirkorga"
 
 msgid "Remember View for This Folder"
 msgstr "Hugs visinga for denne mappa"
@@ -740,11 +740,11 @@ msgstr "Opna i Beluga"
 msgid "Open Containing Folder"
 msgstr "Opna foreldermappa"
 
-msgid "Paste into Folder"
-msgstr "Lim inn i mappe"
-
 msgid "Show Target"
 msgstr "Vis mål"
+
+msgid "Paste into Folder"
+msgstr "Lim inn i mappe"
 
 msgid "Close"
 msgstr "Lukk"
@@ -1662,26 +1662,21 @@ msgstr "Klarte ikkje montera eininga: %s"
 msgid "Mount"
 msgstr "Monter"
 
-msgid "Show"
-msgstr "Vis"
+msgid "Edit…"
+msgstr "Rediger …"
 
 msgid "Hide"
 msgstr "Gøym"
 
-msgid "Edit…"
-msgstr "Rediger …"
-
-msgid "Hide Section"
-msgstr "Gøym inndeling"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Gøym inndelinga «%s»"
 
 msgid "Add Entry…"
 msgstr "Legg til oppføring …"
 
 msgid "Configure Sections…"
 msgstr "Set opp bolkar …"
-
-msgid "Hide Hidden Entries"
-msgstr "Gøym gøymde oppføringar"
 
 msgid "Show All Entries"
 msgstr "Vis alle oppføringar"

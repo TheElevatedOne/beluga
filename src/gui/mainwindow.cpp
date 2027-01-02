@@ -177,6 +177,13 @@ MainWindow::MainWindow(GtkApplication *app)
     places_->onNavigate = [this](const std::string &u) { if (auto *c = activeContainer()) c->navigate(u); };
     places_->onOpenInNewTab = [this](const std::string &u) { openInNewTab(u, false); };
     places_->onOpenInNewWindow = [this](const std::string &u) { openInNewWindow(u); };
+    places_->onOpenInSplitView = [this](const std::string &u) {
+        TabPage *t = activeTab();
+        if (!t) return;
+        if (t->split()) t->other(t->active())->navigate(u);
+        else t->setSplit(true, u);
+        updateActions();
+    };
     places_->onDrop = [this](GFile *d, GdkFileList *f, GdkModifierType m, GtkWidget *w, double x, double y) { handleDrop(d, f, m, w, x, y); };
     places_->onProperties = [this](const std::string &u) { showProperties({Ref<GFile>(g_file_new_for_uri(u.c_str()))}); };
     places_->onError = [this](const std::string &m) { show_error(win_, m); };

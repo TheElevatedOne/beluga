@@ -26,7 +26,11 @@ std::string role_title(const std::string &id);
 
 struct ViewProps {
     int viewMode = ModeIcons;
-    int zoomLevel = -1;                 // -1: the mode's default size
+    int zoomLevel = -1;                 // of the current view mode; -1: the mode's default size
+    int modeZoom[4] = {-1, -1, -1, -1}; // what each view mode was left at (the current mode's is zoomLevel)
+    // Changes the view mode; each mode keeps its own zoom level.
+    void switchMode(int mode);
+    int zoomOfMode(int mode) const { return mode == viewMode ? zoomLevel : modeZoom[mode & 3]; }
     bool previewsShown = true;
     bool hiddenFilesShown = false;
     bool groupedSorting = false;

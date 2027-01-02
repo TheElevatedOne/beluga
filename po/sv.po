@@ -696,9 +696,6 @@ msgstr "Annat program…"
 msgid "Open With"
 msgstr "Öppna med"
 
-msgid "Empty Trash"
-msgstr "Töm papperskorgen"
-
 msgid "Add Network Location…"
 msgstr "Lägg till nätverksplats…"
 
@@ -710,6 +707,9 @@ msgstr "Sortera enligt"
 
 msgid "View Mode"
 msgstr "Visningsläge"
+
+msgid "Empty Trash"
+msgstr "Töm papperskorgen"
 
 msgid "Remember View for This Folder"
 msgstr "Kom ihåg vyn för den här mappen"
@@ -741,11 +741,11 @@ msgstr "Öppna i Beluga"
 msgid "Open Containing Folder"
 msgstr "Öppna katalog med innehåll"
 
-msgid "Paste into Folder"
-msgstr "Klistra in i mappen"
-
 msgid "Show Target"
 msgstr "Visa mål"
+
+msgid "Paste into Folder"
+msgstr "Klistra in i mappen"
 
 msgid "Close"
 msgstr "Stäng"
@@ -1663,26 +1663,21 @@ msgstr "Enheten kunde inte monteras: %s"
 msgid "Mount"
 msgstr "Montera"
 
-msgid "Show"
-msgstr "Visa"
+msgid "Edit…"
+msgstr "Redigera…"
 
 msgid "Hide"
 msgstr "Dölj"
 
-msgid "Edit…"
-msgstr "Redigera…"
-
-msgid "Hide Section"
-msgstr "Dölj sektion"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Dölj sektion '%s'"
 
 msgid "Add Entry…"
 msgstr "Lägg till post…"
 
 msgid "Configure Sections…"
 msgstr "Anpassa avsnitt…"
-
-msgid "Hide Hidden Entries"
-msgstr "Dölj dolda poster"
 
 msgid "Show All Entries"
 msgstr "Visa alla poster"

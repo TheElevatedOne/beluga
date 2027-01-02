@@ -706,9 +706,6 @@ msgstr "Drug program…"
 msgid "Open With"
 msgstr "Odpri z"
 
-msgid "Empty Trash"
-msgstr "Izprazni Smeti"
-
 msgid "Add Network Location…"
 msgstr "Dodaj omrežno mesto…"
 
@@ -720,6 +717,9 @@ msgstr "Razvrsti po"
 
 msgid "View Mode"
 msgstr "Način prikaza"
+
+msgid "Empty Trash"
+msgstr "Izprazni Smeti"
 
 msgid "Remember View for This Folder"
 msgstr "Zapomni si pogled za to mapo"
@@ -751,11 +751,11 @@ msgstr "Odpri v Belugi"
 msgid "Open Containing Folder"
 msgstr "Odpri vsebujočo mapo"
 
-msgid "Paste into Folder"
-msgstr "Prilepi v mapo"
-
 msgid "Show Target"
 msgstr "Prikaži cilj"
+
+msgid "Paste into Folder"
+msgstr "Prilepi v mapo"
 
 msgid "Close"
 msgstr "Zapri"
@@ -1681,26 +1681,21 @@ msgstr "Naprave ni bilo mogoče priklopiti: %s"
 msgid "Mount"
 msgstr "Priklop"
 
-msgid "Show"
-msgstr "Pokaži"
+msgid "Edit…"
+msgstr "Uredi…"
 
 msgid "Hide"
 msgstr "Skrij"
 
-msgid "Edit…"
-msgstr "Uredi…"
-
-msgid "Hide Section"
-msgstr "Skrij odsek"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Skrij odsek »%s«"
 
 msgid "Add Entry…"
 msgstr "Dodaj vnos …"
 
 msgid "Configure Sections…"
 msgstr "Nastavi razdelke …"
-
-msgid "Hide Hidden Entries"
-msgstr "Skrij skrite vnose"
 
 msgid "Show All Entries"
 msgstr "Pokaži vse vnose"

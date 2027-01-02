@@ -693,9 +693,6 @@ msgstr "Altri application…"
 msgid "Open With"
 msgstr "Aperter per"
 
-msgid "Empty Trash"
-msgstr "Vacuar li Paper-corb"
-
 msgid "Add Network Location…"
 msgstr "Adjunter un localisation de rete…"
 
@@ -707,6 +704,9 @@ msgstr "Ordinar:"
 
 msgid "View Mode"
 msgstr "Mode de vise"
+
+msgid "Empty Trash"
+msgstr "Vacuar li Paper-corb"
 
 msgid "Remember View for This Folder"
 msgstr "Memorar li vise por ti fólder"
@@ -738,11 +738,11 @@ msgstr "Aperter in Beluga"
 msgid "Open Containing Folder"
 msgstr "Aperter li contenent fólder"
 
-msgid "Paste into Folder"
-msgstr "Collar in li fólder"
-
 msgid "Show Target"
 msgstr "Monstrar li cible"
+
+msgid "Paste into Folder"
+msgstr "Collar in li fólder"
 
 msgid "Close"
 msgstr "Cluder"
@@ -1660,26 +1660,21 @@ msgstr "Ne successat montar li aparate: %s"
 msgid "Mount"
 msgstr "Monter"
 
-msgid "Show"
-msgstr "Monstrar"
+msgid "Edit…"
+msgstr "Modificar…"
 
 msgid "Hide"
 msgstr "Celar"
 
-msgid "Edit…"
-msgstr "Modificar…"
-
-msgid "Hide Section"
-msgstr "Celar li section"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Celar li section «%s»"
 
 msgid "Add Entry…"
 msgstr "Adjunter un element…"
 
 msgid "Configure Sections…"
 msgstr "Configurar sectiones…"
-
-msgid "Hide Hidden Entries"
-msgstr "Celar celat elementes"
 
 msgid "Show All Entries"
 msgstr "Monstrar omni elementes"

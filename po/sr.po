@@ -704,9 +704,6 @@ msgstr "Други програм…"
 msgid "Open With"
 msgstr "Отвори помоћу"
 
-msgid "Empty Trash"
-msgstr "Испразни смеће"
-
 msgid "Add Network Location…"
 msgstr "Додај мрежну локацију…"
 
@@ -718,6 +715,9 @@ msgstr "Поређај по"
 
 msgid "View Mode"
 msgstr "Режим приказа"
+
+msgid "Empty Trash"
+msgstr "Испразни смеће"
 
 msgid "Remember View for This Folder"
 msgstr "Запамти приказ за ову фасциклу"
@@ -749,11 +749,11 @@ msgstr "Отвори у Белуги"
 msgid "Open Containing Folder"
 msgstr "Отвори обухватајућу фасциклу"
 
-msgid "Paste into Folder"
-msgstr "Налепи у фасциклу"
-
 msgid "Show Target"
 msgstr "Прикажи циљ"
+
+msgid "Paste into Folder"
+msgstr "Налепи у фасциклу"
 
 msgid "Close"
 msgstr "Затвори"
@@ -1679,26 +1679,21 @@ msgstr "Уређај није могао да се монтира: %s"
 msgid "Mount"
 msgstr "Монтирај"
 
-msgid "Show"
-msgstr "Прикажи"
+msgid "Edit…"
+msgstr "Уреди…"
 
 msgid "Hide"
 msgstr "Сакриј"
 
-msgid "Edit…"
-msgstr "Уреди…"
-
-msgid "Hide Section"
-msgstr "Сакриј одељак"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Сакриј одељак „%s“"
 
 msgid "Add Entry…"
 msgstr "Додај ставку…"
 
 msgid "Configure Sections…"
 msgstr "Подеси одељке…"
-
-msgid "Hide Hidden Entries"
-msgstr "Сакриј скривене уносе"
 
 msgid "Show All Entries"
 msgstr "Прикажи све уносе"

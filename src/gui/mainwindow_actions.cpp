@@ -96,6 +96,17 @@ const std::vector<ActionDef> &action_defs()
              w->newFile(path, basename_of(path));
          }},
         {"create-link", nullptr, nullptr, [](MainWindow *w, GVariant *) { w->newLink(); }},
+        // Create New inside another folder than the one shown: (kind, template path, folder URI).
+        {"create-in", "(sss)", nullptr, [](MainWindow *w, GVariant *p) {
+             const char *kind = nullptr, *tpl = nullptr, *dir = nullptr;
+             g_variant_get(p, "(&s&s&s)", &kind, &tpl, &dir);
+             std::string k = kind, d = dir, t = tpl;
+             if (k == "folder") w->newFolder(d);
+             else if (k == "text") w->newFile({}, _("New Text File.txt"), d);
+             else if (k == "empty") w->newFile({}, _("New File"), d);
+             else if (k == "template") w->newFile(t, basename_of(t), d);
+             else if (k == "link") w->newLink(d);
+         }},
         {"rename", nullptr, nullptr, [](MainWindow *w, GVariant *) {
              if (!AV(w)) return;
              // A server in Network is a Places entry: rename it there (name, address, icon).
@@ -679,11 +690,11 @@ std::vector<Ref<GFile>> MainWindow::selectedFiles() const
     return v ? v->selectedFiles() : std::vector<Ref<GFile>>();
 }
 
-void MainWindow::newFolder()
+void MainWindow::newFolder(const std::string &dirUri)
 {
     View *v = activeView();
     if (!v || v->isVirtual()) return;
-    Ref<GFile> dir = v->locationFile();
+    Ref<GFile> dir = dirUri.empty() ? v->locationFile() : Ref<GFile>(g_file_new_for_uri(dirUri.c_str()));
     std::string initial = unique_name(dir.get(), _("New Folder"));
     ask_name(win_, _("New Folder"), printf_str(_("Create new folder in:\n%s"), display_location(dir.get()).c_str()), initial, -1,
              _("C_reate"), [this, dir](const std::string &name) {
@@ -702,11 +713,11 @@ void MainWindow::newFolder()
     });
 }
 
-void MainWindow::newFile(const std::string &templatePath, const std::string &defaultName)
+void MainWindow::newFile(const std::string &templatePath, const std::string &defaultName, const std::string &dirUri)
 {
     View *v = activeView();
     if (!v || v->isVirtual()) return;
-    Ref<GFile> dir = v->locationFile();
+    Ref<GFile> dir = dirUri.empty() ? v->locationFile() : Ref<GFile>(g_file_new_for_uri(dirUri.c_str()));
     std::string initial = unique_name(dir.get(), defaultName);
     int stem = (int)g_utf8_strlen(split_extension(initial).first.c_str(), -1);
     ask_name(win_, _("New File"), printf_str(_("Create new file in:\n%s"), display_location(dir.get()).c_str()), initial, stem,
@@ -734,11 +745,11 @@ void MainWindow::newFile(const std::string &templatePath, const std::string &def
     });
 }
 
-void MainWindow::newLink()
+void MainWindow::newLink(const std::string &dirUri)
 {
     View *v = activeView();
     if (!v || v->isVirtual()) return;
-    Ref<GFile> dir = v->locationFile();
+    Ref<GFile> dir = dirUri.empty() ? v->locationFile() : Ref<GFile>(g_file_new_for_uri(dirUri.c_str()));
     ask_name(win_, _("Link to File or Folder"), _("Path of the file or folder to link to:"), home_dir() + "/", -1, _("C_reate"),
              [this, dir](const std::string &target) {
         Ref<GFile> t(file_for_input(target, dir.get()));

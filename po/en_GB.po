@@ -696,9 +696,6 @@ msgstr "Other Application…"
 msgid "Open With"
 msgstr "Open With"
 
-msgid "Empty Trash"
-msgstr "Empty Wastebin"
-
 msgid "Add Network Location…"
 msgstr "Add Network Location…"
 
@@ -710,6 +707,9 @@ msgstr "Sort By"
 
 msgid "View Mode"
 msgstr "View Mode"
+
+msgid "Empty Trash"
+msgstr "Empty Wastebin"
 
 msgid "Remember View for This Folder"
 msgstr "Remember View for This Folder"
@@ -741,11 +741,11 @@ msgstr "Open in Beluga"
 msgid "Open Containing Folder"
 msgstr "Open Containing Folder"
 
-msgid "Paste into Folder"
-msgstr "Paste into Folder"
-
 msgid "Show Target"
 msgstr "Show Target"
+
+msgid "Paste into Folder"
+msgstr "Paste into Folder"
 
 msgid "Close"
 msgstr "Close"
@@ -1663,26 +1663,21 @@ msgstr "Could not mount the device: %s"
 msgid "Mount"
 msgstr "Mount"
 
-msgid "Show"
-msgstr "Show"
+msgid "Edit…"
+msgstr "Edit…"
 
 msgid "Hide"
 msgstr "Hide"
 
-msgid "Edit…"
-msgstr "Edit…"
-
-msgid "Hide Section"
-msgstr "Hide Section"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Hide Section '%s'"
 
 msgid "Add Entry…"
 msgstr "Add Entry…"
 
 msgid "Configure Sections…"
 msgstr "Configure Sections…"
-
-msgid "Hide Hidden Entries"
-msgstr "Hide Hidden Entries"
 
 msgid "Show All Entries"
 msgstr "Show All Entries"

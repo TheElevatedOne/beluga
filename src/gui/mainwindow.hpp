@@ -88,9 +88,9 @@ public:
     // mainwindow_actions.cpp
     void setupActions();
     GMenuModel *menuModel() const { return menu_; }
-    void newFolder();
-    void newFile(const std::string &templatePath, const std::string &defaultName);
-    void newLink();
+    void newFolder(const std::string &dirUri = {});
+    void newFile(const std::string &templatePath, const std::string &defaultName, const std::string &dirUri = {});
+    void newLink(const std::string &dirUri = {});
     void trashOrDelete(bool del);
     void paste(GFile *destDir);
     // What New Tab shows: the start location, or the current folder when the user set that.

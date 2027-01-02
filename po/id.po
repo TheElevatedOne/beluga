@@ -699,9 +699,6 @@ msgstr "Aplikasi Lain…"
 msgid "Open With"
 msgstr "Buka Dengan"
 
-msgid "Empty Trash"
-msgstr "Kosongkan Tong Sampah"
-
 msgid "Add Network Location…"
 msgstr "Tambah Lokasi Jaringan…"
 
@@ -713,6 +710,9 @@ msgstr "Urutkan Berdasarkan"
 
 msgid "View Mode"
 msgstr "Mode Tampilan"
+
+msgid "Empty Trash"
+msgstr "Kosongkan Tong Sampah"
 
 msgid "Remember View for This Folder"
 msgstr "Ingat Tampilan untuk Folder Ini"
@@ -744,11 +744,11 @@ msgstr "Buka di Beluga"
 msgid "Open Containing Folder"
 msgstr "Buka Folder Konten"
 
-msgid "Paste into Folder"
-msgstr "Tempel ke Folder"
-
 msgid "Show Target"
 msgstr "Tampilkan Sasaran"
+
+msgid "Paste into Folder"
+msgstr "Tempel ke Folder"
 
 msgid "Close"
 msgstr "Tutup"
@@ -1666,26 +1666,21 @@ msgstr "Tidak dapat mengaitkan perangkat: %s"
 msgid "Mount"
 msgstr "Kaitkan"
 
-msgid "Show"
-msgstr "Tampilkan"
+msgid "Edit…"
+msgstr "Sunting…"
 
 msgid "Hide"
 msgstr "Sembunyikan"
 
-msgid "Edit…"
-msgstr "Sunting…"
-
-msgid "Hide Section"
-msgstr "Sembunyikan Bagian"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Sembunyikan Bagian '%s'"
 
 msgid "Add Entry…"
 msgstr "Tambahkan Entri…"
 
 msgid "Configure Sections…"
 msgstr "Konfigurasi Bagian…"
-
-msgid "Hide Hidden Entries"
-msgstr "Sembunyikan Entri Tersembunyi"
 
 msgid "Show All Entries"
 msgstr "Tampilkan Semua Entri"

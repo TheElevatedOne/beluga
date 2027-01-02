@@ -715,9 +715,6 @@ msgstr "Другое приложение…"
 msgid "Open With"
 msgstr "Открыть с помощью"
 
-msgid "Empty Trash"
-msgstr "Очистить корзину"
-
 msgid "Add Network Location…"
 msgstr "Добавить сетевое расположение…"
 
@@ -729,6 +726,9 @@ msgstr "Сортировка"
 
 msgid "View Mode"
 msgstr "Режим просмотра"
+
+msgid "Empty Trash"
+msgstr "Очистить корзину"
 
 msgid "Remember View for This Folder"
 msgstr "Запомнить вид для этой папки"
@@ -760,11 +760,11 @@ msgstr "Открыть в Beluga"
 msgid "Open Containing Folder"
 msgstr "Открыть содержащую папку"
 
-msgid "Paste into Folder"
-msgstr "Вставить в папку"
-
 msgid "Show Target"
 msgstr "Показать цель"
+
+msgid "Paste into Folder"
+msgstr "Вставить в папку"
 
 msgid "Close"
 msgstr "Закрыть панель"
@@ -1690,26 +1690,21 @@ msgstr "Не удалось подключить устройство: %s"
 msgid "Mount"
 msgstr "Подключить"
 
-msgid "Show"
-msgstr "Показать"
+msgid "Edit…"
+msgstr "Изменить…"
 
 msgid "Hide"
 msgstr "Скрыть"
 
-msgid "Edit…"
-msgstr "Изменить…"
-
-msgid "Hide Section"
-msgstr "Скрыть раздел"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Скрыть раздел «%s»"
 
 msgid "Add Entry…"
 msgstr "Добавить…"
 
 msgid "Configure Sections…"
 msgstr "Настроить разделы…"
-
-msgid "Hide Hidden Entries"
-msgstr "Скрыть скрытые элементы"
 
 msgid "Show All Entries"
 msgstr "Показать все"

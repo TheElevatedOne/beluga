@@ -698,9 +698,6 @@ msgstr "ਹੋਰ ਐਪਲੀਕੇਸ਼ਨ…"
 msgid "Open With"
 msgstr "ਇਸ ਨਾਲ ਖੋਲ੍ਹੋ(O)"
 
-msgid "Empty Trash"
-msgstr "ਰੱਦੀ ਨੂੰ ਖਾਲੀ ਕਰੋ"
-
 msgid "Add Network Location…"
 msgstr "ਨੈੱਟਵਰਕ ਟਿਕਾਣਾ ਜੋੜੋ…"
 
@@ -712,6 +709,9 @@ msgstr "ਲੜੀਬੱਧ"
 
 msgid "View Mode"
 msgstr "ਵੇਖਣ ਮੋਡ"
+
+msgid "Empty Trash"
+msgstr "ਰੱਦੀ ਨੂੰ ਖਾਲੀ ਕਰੋ"
 
 msgid "Remember View for This Folder"
 msgstr "ਇਸ ਫ਼ੋਲਡਰ ਲਈ ਝਲਕ ਯਾਦ ਰੱਖੋ"
@@ -743,11 +743,11 @@ msgstr "Beluga ਵਿੱਚ ਖੋਲ੍ਹੋ"
 msgid "Open Containing Folder"
 msgstr "ਰੱਖਣ ਵਾਲਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ"
 
-msgid "Paste into Folder"
-msgstr "ਫ਼ੋਲਡਰ ਵਿੱਚ ਚਿਪਕਾਓ"
-
 msgid "Show Target"
 msgstr "ਟੀਚਾ ਵੇਖਾਓ"
+
+msgid "Paste into Folder"
+msgstr "ਫ਼ੋਲਡਰ ਵਿੱਚ ਚਿਪਕਾਓ"
 
 msgid "Close"
 msgstr "ਬੰਦ ਕਰੋ"
@@ -1665,26 +1665,21 @@ msgstr "ਡਿਵਾਈਸ ਮਾਊਂਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸ�
 msgid "Mount"
 msgstr "ਮਾਊਂਟ"
 
-msgid "Show"
-msgstr "ਵੇਖਾਓ"
+msgid "Edit…"
+msgstr "ਸੋਧੋ(E)…"
 
 msgid "Hide"
 msgstr "ਓਹਲੇ"
 
-msgid "Edit…"
-msgstr "ਸੋਧੋ(E)…"
-
-msgid "Hide Section"
-msgstr "ਭਾਗ ਓਹਲੇ"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "ਭਾਗ '%s' ਓਹਲੇ"
 
 msgid "Add Entry…"
 msgstr "ਐਂਟਰੀ ਜੋੜੋ…"
 
 msgid "Configure Sections…"
 msgstr "ਭਾਗਾਂ ਦੀ ਸੰਰਚਨਾ…"
-
-msgid "Hide Hidden Entries"
-msgstr "ਲੁਕੀਆਂ ਐਂਟਰੀਆਂ ਲੁਕਾਓ"
 
 msgid "Show All Entries"
 msgstr "ਸਭ ਐਂਟਰੀ ਵੇਖੋ(S)"

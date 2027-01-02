@@ -697,9 +697,6 @@ msgstr "Andet program…"
 msgid "Open With"
 msgstr "Åbn med"
 
-msgid "Empty Trash"
-msgstr "Tøm papirkurv"
-
 msgid "Add Network Location…"
 msgstr "Tilføj netværksplacering…"
 
@@ -711,6 +708,9 @@ msgstr "Sortér efter"
 
 msgid "View Mode"
 msgstr "Visningstilstand"
+
+msgid "Empty Trash"
+msgstr "Tøm papirkurv"
 
 msgid "Remember View for This Folder"
 msgstr "Husk visningen for denne mappe"
@@ -742,11 +742,11 @@ msgstr "Åbn i Beluga"
 msgid "Open Containing Folder"
 msgstr "Åbn indeholdende mappe"
 
-msgid "Paste into Folder"
-msgstr "Indsæt i mappe"
-
 msgid "Show Target"
 msgstr "Vis mål"
+
+msgid "Paste into Folder"
+msgstr "Indsæt i mappe"
 
 msgid "Close"
 msgstr "Luk"
@@ -1664,26 +1664,21 @@ msgstr "Enheden kunne ikke monteres: %s"
 msgid "Mount"
 msgstr "Montér"
 
-msgid "Show"
-msgstr "Vis"
+msgid "Edit…"
+msgstr "Redigér…"
 
 msgid "Hide"
 msgstr "Skjul"
 
-msgid "Edit…"
-msgstr "Redigér…"
-
-msgid "Hide Section"
-msgstr "Skjul sektion"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Skjul sektion '%s'"
 
 msgid "Add Entry…"
 msgstr "Tilføj indgang…"
 
 msgid "Configure Sections…"
 msgstr "Indstil sektioner…"
-
-msgid "Hide Hidden Entries"
-msgstr "Skjul skjulte poster"
 
 msgid "Show All Entries"
 msgstr "Vis alle indgange"

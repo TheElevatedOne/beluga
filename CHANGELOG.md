@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- The right-click menus follow Dolphin's: the same order, an icon on every entry, **Open in Split View**,
+  **Create New** also on a folder (it creates inside that folder), and check boxes for entries with two states
+  (**Hide**, **Hide Section**, **Show All Entries** in Places).
+- Renaming: a click anywhere outside the name field saves the new name, like in Dolphin.
+- The zoom level is kept per view mode: Icons, Compact and Details each have their own, also in a folder's own
+  view (`.directory`).
+- Details view: the pointer turns into the column-resize arrow at a column's edge.
+- Configure Beluga: searching also hides the settings that don't match inside the pages, not only the pages.
+
 ## 1.5.0
 
 - Fixed: the file chooser showed no files for most filters of other programs. GTK and Chromium programs send

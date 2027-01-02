@@ -706,9 +706,6 @@ msgstr "Інша програма…"
 msgid "Open With"
 msgstr "Відкрити за допомогою"
 
-msgid "Empty Trash"
-msgstr "Спорожнити смітник"
-
 msgid "Add Network Location…"
 msgstr "Додати мережеве місце…"
 
@@ -720,6 +717,9 @@ msgstr "Критерій впорядкування"
 
 msgid "View Mode"
 msgstr "Режим перегляду"
+
+msgid "Empty Trash"
+msgstr "Спорожнити смітник"
 
 msgid "Remember View for This Folder"
 msgstr "Запам'ятати вигляд для цієї теки"
@@ -751,11 +751,11 @@ msgstr "Відкрити у Beluga"
 msgid "Open Containing Folder"
 msgstr "Відкрити теку об'єкта"
 
-msgid "Paste into Folder"
-msgstr "Вставити до теки"
-
 msgid "Show Target"
 msgstr "Показати призначення"
+
+msgid "Paste into Folder"
+msgstr "Вставити до теки"
 
 msgid "Close"
 msgstr "Закрити"
@@ -1681,26 +1681,21 @@ msgstr "Не вдалося змонтувати пристрій: %s"
 msgid "Mount"
 msgstr "Змонтувати"
 
-msgid "Show"
-msgstr "Показати"
+msgid "Edit…"
+msgstr "Змінити…"
 
 msgid "Hide"
 msgstr "Приховати"
 
-msgid "Edit…"
-msgstr "Змінити…"
-
-msgid "Hide Section"
-msgstr "Приховати розділ"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Приховати розділ «%s»"
 
 msgid "Add Entry…"
 msgstr "Додати запис…"
 
 msgid "Configure Sections…"
 msgstr "Налаштувати розділи…"
-
-msgid "Hide Hidden Entries"
-msgstr "Сховати приховані записи"
 
 msgid "Show All Entries"
 msgstr "Показати всі записи"

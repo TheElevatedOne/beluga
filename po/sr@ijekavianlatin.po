@@ -704,9 +704,6 @@ msgstr "Drugi program…"
 msgid "Open With"
 msgstr "Otvori pomoću"
 
-msgid "Empty Trash"
-msgstr "Isprazni smeće"
-
 msgid "Add Network Location…"
 msgstr "Dodaj mrežnu lokaciju…"
 
@@ -718,6 +715,9 @@ msgstr "Poređaj po"
 
 msgid "View Mode"
 msgstr "Režim prikaza"
+
+msgid "Empty Trash"
+msgstr "Isprazni smeće"
 
 msgid "Remember View for This Folder"
 msgstr "Zapamti prikaz za ovu fasciklu"
@@ -749,11 +749,11 @@ msgstr "Otvori u Belugi"
 msgid "Open Containing Folder"
 msgstr "Otvori obuhvatajuću fasciklu"
 
-msgid "Paste into Folder"
-msgstr "Nalepi u fasciklu"
-
 msgid "Show Target"
 msgstr "Prikaži cilj"
+
+msgid "Paste into Folder"
+msgstr "Nalepi u fasciklu"
 
 msgid "Close"
 msgstr "Zatvori"
@@ -1679,26 +1679,21 @@ msgstr "Uređaj nije mogao da se montira: %s"
 msgid "Mount"
 msgstr "Montiraj"
 
-msgid "Show"
-msgstr "Prikaži"
+msgid "Edit…"
+msgstr "Uredi…"
 
 msgid "Hide"
 msgstr "Sakrij"
 
-msgid "Edit…"
-msgstr "Uredi…"
-
-msgid "Hide Section"
-msgstr "Sakrij odjeljak"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Sakrij odjeljak „%s“"
 
 msgid "Add Entry…"
 msgstr "Dodaj stavku…"
 
 msgid "Configure Sections…"
 msgstr "Podesi odeljke…"
-
-msgid "Hide Hidden Entries"
-msgstr "Sakrij skrivene unose"
 
 msgid "Show All Entries"
 msgstr "Prikaži sve unose"

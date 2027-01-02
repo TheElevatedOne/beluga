@@ -695,9 +695,6 @@ msgstr "अन्य अनुप्रयोग…"
 msgid "Open With"
 msgstr "एतेन उद्घाटयन्तु"
 
-msgid "Empty Trash"
-msgstr "रिक्त कचरा"
-
 msgid "Add Network Location…"
 msgstr "जालस्थानं योजयतु…"
 
@@ -709,6 +706,9 @@ msgstr "Sort By"
 
 msgid "View Mode"
 msgstr "दृश्यविधिः"
+
+msgid "Empty Trash"
+msgstr "रिक्त कचरा"
 
 msgid "Remember View for This Folder"
 msgstr "अस्य पुटस्य दृश्यं स्मरतु"
@@ -740,11 +740,11 @@ msgstr "Beluga मध्ये उद्घाटयतु"
 msgid "Open Containing Folder"
 msgstr "यत्र स्थितम् अस्ति तत्र पुटं उद्घाटयन्तु"
 
-msgid "Paste into Folder"
-msgstr "पुटे संलग्नयतु"
-
 msgid "Show Target"
 msgstr "लक्ष्यं दर्शयतु"
+
+msgid "Paste into Folder"
+msgstr "पुटे संलग्नयतु"
 
 msgid "Close"
 msgstr "पिधानं करोतु"
@@ -1662,26 +1662,21 @@ msgstr "उपकरणं संचयितुं न शक्तम्: %s"
 msgid "Mount"
 msgstr "संचयतु"
 
-msgid "Show"
-msgstr "दर्शयतु"
+msgid "Edit…"
+msgstr "सम्पादयतु…"
 
 msgid "Hide"
 msgstr "गोपयतु"
 
-msgid "Edit…"
-msgstr "सम्पादयतु…"
-
-msgid "Hide Section"
-msgstr "खण्डं गोपयन्तु"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "खण्डं गोपयन्तु '%s'"
 
 msgid "Add Entry…"
 msgstr "प्रविष्टि योजयतु…"
 
 msgid "Configure Sections…"
 msgstr "विभागान् विन्यस्यतु…"
-
-msgid "Hide Hidden Entries"
-msgstr "गुप्तप्रविष्टीः गोपयतु"
 
 msgid "Show All Entries"
 msgstr "सर्वाणि प्रविष्टयः दर्शयतु"

@@ -704,9 +704,6 @@ msgstr "Jiná aplikace…"
 msgid "Open With"
 msgstr "Otevřít pomocí"
 
-msgid "Empty Trash"
-msgstr "Vyprázdnit koš"
-
 msgid "Add Network Location…"
 msgstr "Přidat síťové umístění…"
 
@@ -718,6 +715,9 @@ msgstr "Řadit dle"
 
 msgid "View Mode"
 msgstr "Režim zobrazení"
+
+msgid "Empty Trash"
+msgstr "Vyprázdnit koš"
 
 msgid "Remember View for This Folder"
 msgstr "Pamatovat si zobrazení pro tuto složku"
@@ -749,11 +749,11 @@ msgstr "Otevřít v Beluze"
 msgid "Open Containing Folder"
 msgstr "Otevřít odpovídající složku"
 
-msgid "Paste into Folder"
-msgstr "Vložit do složky"
-
 msgid "Show Target"
 msgstr "Zobrazit cíl"
+
+msgid "Paste into Folder"
+msgstr "Vložit do složky"
 
 msgid "Close"
 msgstr "Zavřít"
@@ -1675,26 +1675,21 @@ msgstr "Zařízení nelze připojit: %s"
 msgid "Mount"
 msgstr "Připojit"
 
-msgid "Show"
-msgstr "Zobrazovat"
+msgid "Edit…"
+msgstr "Upravit…"
 
 msgid "Hide"
 msgstr "Skrýt"
 
-msgid "Edit…"
-msgstr "Upravit…"
-
-msgid "Hide Section"
-msgstr "Skrýt oddíl"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Skrýt oddíl '%s'"
 
 msgid "Add Entry…"
 msgstr "Přidat položku…"
 
 msgid "Configure Sections…"
 msgstr "Nastavit sekce…"
-
-msgid "Hide Hidden Entries"
-msgstr "Skrýt skryté položky"
 
 msgid "Show All Entries"
 msgstr "Zobrazit všechny položky"

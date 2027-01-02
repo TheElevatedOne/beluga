@@ -700,9 +700,6 @@ msgstr "その他のアプリケーション(O)…"
 msgid "Open With"
 msgstr "アプリケーションで開く(O)"
 
-msgid "Empty Trash"
-msgstr "ごみ箱を空にする"
-
 msgid "Add Network Location…"
 msgstr "ネットワークの場所を追加…"
 
@@ -714,6 +711,9 @@ msgstr "次でソート"
 
 msgid "View Mode"
 msgstr "表示モード"
+
+msgid "Empty Trash"
+msgstr "ごみ箱を空にする"
 
 msgid "Remember View for This Folder"
 msgstr "このフォルダーの表示を記憶"
@@ -745,11 +745,11 @@ msgstr "Beluga で開く"
 msgid "Open Containing Folder"
 msgstr "保存フォルダを開く"
 
-msgid "Paste into Folder"
-msgstr "フォルダーに貼り付け"
-
 msgid "Show Target"
 msgstr "ターゲットを表示"
+
+msgid "Paste into Folder"
+msgstr "フォルダーに貼り付け"
 
 msgid "Close"
 msgstr "閉じる(C)"
@@ -1663,26 +1663,21 @@ msgstr "デバイスをマウントできません: %s"
 msgid "Mount"
 msgstr "マウント"
 
-msgid "Show"
-msgstr "表示"
+msgid "Edit…"
+msgstr "編集…"
 
 msgid "Hide"
 msgstr "隠しファイルにする"
 
-msgid "Edit…"
-msgstr "編集…"
-
-msgid "Hide Section"
-msgstr "セクションを隠す"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "セクション “%s” を隠す"
 
 msgid "Add Entry…"
 msgstr "エントリを追加…"
 
 msgid "Configure Sections…"
 msgstr "セクションを設定…"
-
-msgid "Hide Hidden Entries"
-msgstr "隠し項目を隠す"
 
 msgid "Show All Entries"
 msgstr "すべてのエントリを表示(S)"

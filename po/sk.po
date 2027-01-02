@@ -705,9 +705,6 @@ msgstr "Iná aplikácia…"
 msgid "Open With"
 msgstr "Otvoriť pomocou"
 
-msgid "Empty Trash"
-msgstr "Vyprázdniť kôš"
-
 msgid "Add Network Location…"
 msgstr "Pridať sieťové umiestnenie…"
 
@@ -719,6 +716,9 @@ msgstr "Zoradiť podľa"
 
 msgid "View Mode"
 msgstr "Režim zobrazenia"
+
+msgid "Empty Trash"
+msgstr "Vyprázdniť kôš"
 
 msgid "Remember View for This Folder"
 msgstr "Pamätať si zobrazenie pre tento priečinok"
@@ -750,11 +750,11 @@ msgstr "Otvoriť v Beluge"
 msgid "Open Containing Folder"
 msgstr "Otvoriť priečinok s obsahom"
 
-msgid "Paste into Folder"
-msgstr "Vložiť do priečinka"
-
 msgid "Show Target"
 msgstr "Zobraziť cieľ"
+
+msgid "Paste into Folder"
+msgstr "Vložiť do priečinka"
 
 msgid "Close"
 msgstr "Zavrieť"
@@ -1676,26 +1676,21 @@ msgstr "Zariadenie sa nedá pripojiť: %s"
 msgid "Mount"
 msgstr "Pripojiť"
 
-msgid "Show"
-msgstr "Zobraziť"
+msgid "Edit…"
+msgstr "Upraviť"
 
 msgid "Hide"
 msgstr "Skryť"
 
-msgid "Edit…"
-msgstr "Upraviť"
-
-msgid "Hide Section"
-msgstr "Skryť sekciu "
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Skryť sekciu '%s'"
 
 msgid "Add Entry…"
 msgstr "Pridať položku…"
 
 msgid "Configure Sections…"
 msgstr "Nastaviť sekcie…"
-
-msgid "Hide Hidden Entries"
-msgstr "Skryť skryté položky"
 
 msgid "Show All Entries"
 msgstr "Zobraziť všetky položky"

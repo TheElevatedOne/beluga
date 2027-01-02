@@ -550,8 +550,7 @@ void View::applyProps(const ViewProps &p, bool save)
 void View::setViewMode(int mode)
 {
     ViewProps p = props_;
-    p.viewMode = mode;
-    p.zoomLevel = -1;
+    p.switchMode(mode);
     applyProps(p, true);
 }
 

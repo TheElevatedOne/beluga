@@ -709,9 +709,6 @@ msgstr "Muu sovellus…"
 msgid "Open With"
 msgstr "Avaa ohjelmalla"
 
-msgid "Empty Trash"
-msgstr "tyhjennä roskakori"
-
 msgid "Add Network Location…"
 msgstr "Lisää verkkosijainti…"
 
@@ -723,6 +720,9 @@ msgstr "Lajitteluperuste"
 
 msgid "View Mode"
 msgstr "Näkymä"
+
+msgid "Empty Trash"
+msgstr "tyhjennä roskakori"
 
 msgid "Remember View for This Folder"
 msgstr "Muista tämän kansion näkymä"
@@ -754,11 +754,11 @@ msgstr "Avaa Belugassa"
 msgid "Open Containing Folder"
 msgstr "Avaa yläkansio"
 
-msgid "Paste into Folder"
-msgstr "Liitä kansioon"
-
 msgid "Show Target"
 msgstr "Näytä kohde"
+
+msgid "Paste into Folder"
+msgstr "Liitä kansioon"
 
 msgid "Close"
 msgstr "Sulje"
@@ -1676,26 +1676,21 @@ msgstr "Laitetta ei voitu liittää: %s"
 msgid "Mount"
 msgstr "Liitä"
 
-msgid "Show"
-msgstr "Näytä"
+msgid "Edit…"
+msgstr "Muokkaa…"
 
 msgid "Hide"
 msgstr "Piilota"
 
-msgid "Edit…"
-msgstr "Muokkaa…"
-
-msgid "Hide Section"
-msgstr "Piilota osio"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Piilota osio ”%s”"
 
 msgid "Add Entry…"
 msgstr "Lisää kohde…"
 
 msgid "Configure Sections…"
 msgstr "Muokkaa osioita…"
-
-msgid "Hide Hidden Entries"
-msgstr "Piilota piilotetut kohteet"
 
 msgid "Show All Entries"
 msgstr "Näytä kaikki kohdat"

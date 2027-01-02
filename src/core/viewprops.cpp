@@ -78,8 +78,18 @@ void ViewProps::setRolesForMode(int mode, const std::vector<std::string> &roles)
     visibleRoles = keep;
 }
 
+void ViewProps::switchMode(int mode)
+{
+    if (mode < 0 || mode > 3 || mode == viewMode) return;
+    modeZoom[viewMode & 3] = zoomLevel;
+    viewMode = mode;
+    zoomLevel = modeZoom[mode];
+}
+
 bool ViewProps::operator==(const ViewProps &o) const
 {
+    for (int m = 0; m < 4; ++m)
+        if (zoomOfMode(m) != o.zoomOfMode(m)) return false;
     return viewMode == o.viewMode && zoomLevel == o.zoomLevel && previewsShown == o.previewsShown
         && hiddenFilesShown == o.hiddenFilesShown && groupedSorting == o.groupedSorting
         && sortRole == o.sortRole && sortDescending == o.sortDescending
@@ -181,8 +191,16 @@ bool read_group(GKeyFile *kf, const std::string &g, ViewProps &p)
     };
     gi("ViewMode", p.viewMode);
     if (p.viewMode < 0 || p.viewMode > 3) p.viewMode = ModeIcons;
+    // One zoom level per view mode; "ZoomLevel" is the one of the current mode (and all that older files have).
+    static const char *const zoomKeys[4] = {"ZoomLevelIcons", "ZoomLevelCompact", "ZoomLevelDetails", "ZoomLevelColumns"};
+    for (int m = 0; m < 4; ++m) {
+        gi(zoomKeys[m], p.modeZoom[m]);
+        p.modeZoom[m] = std::clamp(p.modeZoom[m], -1, kMaxZoom);
+    }
+    p.zoomLevel = p.modeZoom[p.viewMode];
     gi("ZoomLevel", p.zoomLevel);
-    p.zoomLevel = std::clamp(p.zoomLevel, 0, kMaxZoom);
+    p.zoomLevel = std::clamp(p.zoomLevel, -1, kMaxZoom);
+    p.modeZoom[p.viewMode] = p.zoomLevel;
     gb("PreviewsShown", p.previewsShown);
     gb("HiddenFilesShown", p.hiddenFilesShown);
     gb("GroupedSorting", p.groupedSorting);
@@ -312,6 +330,8 @@ void write_group(GKeyFile *kf, const std::string &g, const ViewProps &p)
     const char *G = g.c_str();
     g_key_file_set_integer(kf, G, "ViewMode", p.viewMode);
     g_key_file_set_integer(kf, G, "ZoomLevel", p.zoomLevel);
+    static const char *const zoomKeys[4] = {"ZoomLevelIcons", "ZoomLevelCompact", "ZoomLevelDetails", "ZoomLevelColumns"};
+    for (int m = 0; m < 4; ++m) g_key_file_set_integer(kf, G, zoomKeys[m], p.zoomOfMode(m));
     g_key_file_set_boolean(kf, G, "PreviewsShown", p.previewsShown);
     g_key_file_set_boolean(kf, G, "HiddenFilesShown", p.hiddenFilesShown);
     g_key_file_set_boolean(kf, G, "GroupedSorting", p.groupedSorting);

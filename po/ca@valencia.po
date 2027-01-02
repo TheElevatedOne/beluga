@@ -698,9 +698,6 @@ msgstr "Altres aplicacions…"
 msgid "Open With"
 msgstr "Obri amb"
 
-msgid "Empty Trash"
-msgstr "Buida la paperera"
-
 msgid "Add Network Location…"
 msgstr "Afig una ubicació de xarxa…"
 
@@ -712,6 +709,9 @@ msgstr "Ordena per"
 
 msgid "View Mode"
 msgstr "Mode de vista"
+
+msgid "Empty Trash"
+msgstr "Buida la paperera"
 
 msgid "Remember View for This Folder"
 msgstr "Recorda la vista d'esta carpeta"
@@ -743,11 +743,11 @@ msgstr "Obri al Beluga"
 msgid "Open Containing Folder"
 msgstr "Obri la carpeta contenidora"
 
-msgid "Paste into Folder"
-msgstr "Enganxa a la carpeta"
-
 msgid "Show Target"
 msgstr "Mostra la destinació"
+
+msgid "Paste into Folder"
+msgstr "Enganxa a la carpeta"
 
 msgid "Close"
 msgstr "Tanca"
@@ -1665,26 +1665,21 @@ msgstr "No s'ha pogut muntar el dispositiu: %s"
 msgid "Mount"
 msgstr "Munta"
 
-msgid "Show"
-msgstr "Mostra"
+msgid "Edit…"
+msgstr "Edita…"
 
 msgid "Hide"
 msgstr "Oculta"
 
-msgid "Edit…"
-msgstr "Edita…"
-
-msgid "Hide Section"
-msgstr "Oculta la secció"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Oculta la secció «%s»"
 
 msgid "Add Entry…"
 msgstr "Afig una entrada…"
 
 msgid "Configure Sections…"
 msgstr "Configura les seccions…"
-
-msgid "Hide Hidden Entries"
-msgstr "Amaga les entrades ocultes"
 
 msgid "Show All Entries"
 msgstr "Mostra totes les entrades"

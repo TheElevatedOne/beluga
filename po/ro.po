@@ -702,9 +702,6 @@ msgstr "Altă aplicație…"
 msgid "Open With"
 msgstr "Deschide cu"
 
-msgid "Empty Trash"
-msgstr "Golește gunoiul"
-
 msgid "Add Network Location…"
 msgstr "Adaugă o locație de rețea…"
 
@@ -716,6 +713,9 @@ msgstr "Sortare după"
 
 msgid "View Mode"
 msgstr "Regim vizualizare"
+
+msgid "Empty Trash"
+msgstr "Golește gunoiul"
 
 msgid "Remember View for This Folder"
 msgstr "Ține minte vizualizarea pentru acest dosar"
@@ -747,11 +747,11 @@ msgstr "Deschide în Beluga"
 msgid "Open Containing Folder"
 msgstr "Deschide dosarul conținător"
 
-msgid "Paste into Folder"
-msgstr "Lipește în dosar"
-
 msgid "Show Target"
 msgstr "Arată ținta"
+
+msgid "Paste into Folder"
+msgstr "Lipește în dosar"
 
 msgid "Close"
 msgstr "Închide"
@@ -1673,26 +1673,21 @@ msgstr "Dispozitivul nu a putut fi montat: %s"
 msgid "Mount"
 msgstr "Montează"
 
-msgid "Show"
-msgstr "Arată"
+msgid "Edit…"
+msgstr "Modifică…"
 
 msgid "Hide"
 msgstr "Ascunde"
 
-msgid "Edit…"
-msgstr "Modifică…"
-
-msgid "Hide Section"
-msgstr "Ascunde secțiunea"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Ascunde secțiunea „%s”"
 
 msgid "Add Entry…"
 msgstr "Adaugă înregistrare…"
 
 msgid "Configure Sections…"
 msgstr "Configurează secțiunile…"
-
-msgid "Hide Hidden Entries"
-msgstr "Ascunde intrările ascunse"
 
 msgid "Show All Entries"
 msgstr "Arată toate înregistrările"

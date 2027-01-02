@@ -528,8 +528,47 @@ void menu_icon_item(GMenu *menu, const std::string &label, const char *action, G
     v.push_back({id, label, action, target ? g_variant_ref_sink(target) : nullptr, icon ? G_ICON(g_object_ref(icon)) : nullptr});
 }
 
+namespace {
+// GTK shows a menu entry's icon only when the entry has no label. Dolphin's menus have both, so put the icon
+// into the box that holds the check mark of such entries: GTK gives that box the same width in every row of a
+// menu, which keeps the labels in one line.
+void add_menu_icons(GtkWidget *w)
+{
+    if (!strcmp(G_OBJECT_TYPE_NAME(w), "GtkModelButton") && !g_object_get_data(G_OBJECT(w), "beluga-icon")) {
+        GObjectClass *k = G_OBJECT_GET_CLASS(w);
+        GtkWidget *start = gtk_widget_get_first_child(w);
+        if (g_object_class_find_property(k, "icon") && g_object_class_find_property(k, "text") && start && GTK_IS_BOX(start)) {
+            GIcon *icon = nullptr;
+            char *text = nullptr;
+            // Role 0 (the private GtkButtonRole) is a plain entry; the others have a check box or radio mark.
+            int role = 0;
+            g_object_get(w, "icon", &icon, "text", &text, "role", &role, nullptr);
+            if (icon && text && *text) {
+                g_object_set_data(G_OBJECT(w), "beluga-icon", GINT_TO_POINTER(1));
+                GtkWidget *img = action_image(icon);
+                gtk_image_set_pixel_size(GTK_IMAGE(img), 16);
+                gtk_widget_add_css_class(img, "beluga-menu-icon");
+                if (role == 0) {
+                    gtk_box_append(GTK_BOX(start), img);
+                } else {
+                    // The box stays alone in the first column; the icon starts where the other labels do.
+                    gtk_widget_insert_after(img, w, start);
+                    g_signal_connect_data(w, "destroy", G_CALLBACK(+[](GtkWidget *, gpointer image) {
+                        if (gtk_widget_get_parent(GTK_WIDGET(image))) gtk_widget_unparent(GTK_WIDGET(image));
+                    }), g_object_ref(img), +[](gpointer image, GClosure *) { g_object_unref(image); }, GConnectFlags(0));
+                }
+            }
+            g_clear_object(&icon);
+            g_free(text);
+        }
+    }
+    for (GtkWidget *c = gtk_widget_get_first_child(w); c; c = gtk_widget_get_next_sibling(c)) add_menu_icons(c);
+}
+} // namespace
+
 void fit_menu(GtkPopover *pop)
 {
+    add_menu_icons(GTK_WIDGET(pop));
     int cap = 900;
     GtkNative *parent = gtk_widget_get_native(gtk_widget_get_parent(GTK_WIDGET(pop)));
     if (GdkSurface *ps = parent ? gtk_native_get_surface(parent) : nullptr)
@@ -1105,7 +1144,11 @@ void view_properties_dialog(GtkWidget *parent, const std::string &uri, const Vie
         np.previewsShown = gtk_check_button_get_active(GTK_CHECK_BUTTON(w.pv.get()));
         np.groupedSorting = gtk_check_button_get_active(GTK_CHECK_BUTTON(w.gr.get()));
         np.hiddenFilesShown = gtk_check_button_get_active(GTK_CHECK_BUTTON(w.hd.get()));
-        if (np.viewMode != base.viewMode) np.zoomLevel = -1;
+        if (np.viewMode != base.viewMode) {
+            int mode = np.viewMode;
+            np.viewMode = base.viewMode;
+            np.switchMode(mode);
+        }
         int scope = gtk_check_button_get_active(GTK_CHECK_BUTTON(w.r2.get())) ? 2
                   : gtk_check_button_get_active(GTK_CHECK_BUTTON(w.r1.get())) ? 1 : 0;
         if (cb) cb(np, scope);

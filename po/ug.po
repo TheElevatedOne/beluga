@@ -690,9 +690,6 @@ msgstr "باشقا پىروگرامما(O)…"
 msgid "Open With"
 msgstr "ئاچقۇز(O)"
 
-msgid "Empty Trash"
-msgstr "ئەخلەتخانىنى بوشات"
-
 msgid "Add Network Location…"
 msgstr "تور ئورنى قوش…"
 
@@ -704,6 +701,9 @@ msgstr "تەرتىپى"
 
 msgid "View Mode"
 msgstr "كۆرۈنۈش ھالىتى"
+
+msgid "Empty Trash"
+msgstr "ئەخلەتخانىنى بوشات"
 
 msgid "Remember View for This Folder"
 msgstr "بۇ قىسقۇچنىڭ كۆرۈنۈشىنى ئېسىڭدە تۇت"
@@ -735,11 +735,11 @@ msgstr "Beluga دا ئاچ"
 msgid "Open Containing Folder"
 msgstr "ئىچىدىكى قىسقۇچنى ئاچ"
 
-msgid "Paste into Folder"
-msgstr "قىسقۇچقا چاپلا"
-
 msgid "Show Target"
 msgstr "نىشاننى كۆرسەت"
+
+msgid "Paste into Folder"
+msgstr "قىسقۇچقا چاپلا"
 
 msgid "Close"
 msgstr "ياپ"
@@ -1653,26 +1653,21 @@ msgstr "ئۈسكۈنىنى ئېگەرلىگىلى بولمىدى: %s"
 msgid "Mount"
 msgstr "ئېگەرلە"
 
-msgid "Show"
-msgstr "كۆرسەت"
+msgid "Edit…"
+msgstr "تەھرىر…"
 
 msgid "Hide"
 msgstr "يوشۇر"
 
-msgid "Edit…"
-msgstr "تەھرىر…"
-
-msgid "Hide Section"
-msgstr "بۆلەكنى يوشۇر"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "«%s» بۆلەكنى يوشۇر"
 
 msgid "Add Entry…"
 msgstr "تۈر قوش…"
 
 msgid "Configure Sections…"
 msgstr "بۆلەكلەرنى سەپلە…"
-
-msgid "Hide Hidden Entries"
-msgstr "يوشۇرۇن مەزمۇنلارنى يوشۇر"
 
 msgid "Show All Entries"
 msgstr "ھەممە تۈرنى كۆرسەت(S)"

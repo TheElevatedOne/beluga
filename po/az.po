@@ -694,9 +694,6 @@ msgstr "Digər tətbiqlər…"
 msgid "Open With"
 msgstr "Bununla açın"
 
-msgid "Empty Trash"
-msgstr "Səbəti boşalt"
-
 msgid "Add Network Location…"
 msgstr "Şəbəkə məkanı əlavə et…"
 
@@ -708,6 +705,9 @@ msgstr "Buna görə çeşidləmək"
 
 msgid "View Mode"
 msgstr "Baxış rejimi"
+
+msgid "Empty Trash"
+msgstr "Səbəti boşalt"
 
 msgid "Remember View for This Folder"
 msgstr "Bu qovluq üçün görünüşü yadda saxla"
@@ -739,11 +739,11 @@ msgstr "Beluga-da aç"
 msgid "Open Containing Folder"
 msgstr "Bu tərkibli qovluğu açın"
 
-msgid "Paste into Folder"
-msgstr "Qovluğa yapışdır"
-
 msgid "Show Target"
 msgstr "Hədəfi göstərmək"
+
+msgid "Paste into Folder"
+msgstr "Qovluğa yapışdır"
 
 msgid "Close"
 msgstr "Bağlamaq"
@@ -1661,26 +1661,21 @@ msgstr "Cihaz qoşula bilmədi: %s"
 msgid "Mount"
 msgstr "Qoş"
 
-msgid "Show"
-msgstr "Göstər"
+msgid "Edit…"
+msgstr "Dəyişin…"
 
 msgid "Hide"
 msgstr "Gizlədin"
 
-msgid "Edit…"
-msgstr "Dəyişin…"
-
-msgid "Hide Section"
-msgstr "Bölməni gizlədin"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "\"%s\" bölməsini gizlədin"
 
 msgid "Add Entry…"
 msgstr "Giriş əlavə edin…"
 
 msgid "Configure Sections…"
 msgstr "Bölmələri ayarla…"
-
-msgid "Hide Hidden Entries"
-msgstr "Gizli qeydləri gizlət"
 
 msgid "Show All Entries"
 msgstr "Bütün girişləri göstərin"

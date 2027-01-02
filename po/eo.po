@@ -697,9 +697,6 @@ msgstr "Alia Apliko…"
 msgid "Open With"
 msgstr "Malfermi Per"
 
-msgid "Empty Trash"
-msgstr "Malplenigi la rubujon"
-
 msgid "Add Network Location…"
 msgstr "Aldoni retan lokon…"
 
@@ -711,6 +708,9 @@ msgstr "Ordigi laŭ"
 
 msgid "View Mode"
 msgstr "Rigarda moduso"
+
+msgid "Empty Trash"
+msgstr "Malplenigi la rubujon"
 
 msgid "Remember View for This Folder"
 msgstr "Memori la vidon por ĉi tiu dosierujo"
@@ -742,11 +742,11 @@ msgstr "Malfermi en Beluga"
 msgid "Open Containing Folder"
 msgstr "Malfermi Enhavan Dosierujon"
 
-msgid "Paste into Folder"
-msgstr "Alglui en dosierujon"
-
 msgid "Show Target"
 msgstr "Montri Celon"
+
+msgid "Paste into Folder"
+msgstr "Alglui en dosierujon"
 
 msgid "Close"
 msgstr "Fermi"
@@ -1664,26 +1664,21 @@ msgstr "Ne eblis surmeti la aparaton: %s"
 msgid "Mount"
 msgstr "Munti"
 
-msgid "Show"
-msgstr "Montri"
+msgid "Edit…"
+msgstr "Redakti…"
 
 msgid "Hide"
 msgstr "Kaŝi"
 
-msgid "Edit…"
-msgstr "Redakti…"
-
-msgid "Hide Section"
-msgstr "Kaŝi Sekcion"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Kaŝi Sekcion '%s'"
 
 msgid "Add Entry…"
 msgstr "Aldoni eniron…"
 
 msgid "Configure Sections…"
 msgstr "Agordi sekciojn…"
-
-msgid "Hide Hidden Entries"
-msgstr "Kaŝi kaŝitajn elementojn"
 
 msgid "Show All Entries"
 msgstr "Montri ĉiujn enskribojn"

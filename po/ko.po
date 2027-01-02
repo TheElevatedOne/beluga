@@ -691,9 +691,6 @@ msgstr "다른 앱(O)…"
 msgid "Open With"
 msgstr "다음으로 열기(O)"
 
-msgid "Empty Trash"
-msgstr "휴지통 비우기"
-
 msgid "Add Network Location…"
 msgstr "네트워크 위치 추가…"
 
@@ -705,6 +702,9 @@ msgstr "정렬 순서"
 
 msgid "View Mode"
 msgstr "보기 모드"
+
+msgid "Empty Trash"
+msgstr "휴지통 비우기"
 
 msgid "Remember View for This Folder"
 msgstr "이 폴더의 보기 기억"
@@ -736,11 +736,11 @@ msgstr "Beluga에서 열기"
 msgid "Open Containing Folder"
 msgstr "포함하는 폴더 열기"
 
-msgid "Paste into Folder"
-msgstr "폴더에 붙여넣기"
-
 msgid "Show Target"
 msgstr "대상 표시"
+
+msgid "Paste into Folder"
+msgstr "폴더에 붙여넣기"
 
 msgid "Close"
 msgstr "닫기"
@@ -1654,26 +1654,21 @@ msgstr "장치를 마운트할 수 없습니다: %s"
 msgid "Mount"
 msgstr "마운트"
 
-msgid "Show"
-msgstr "보이기"
+msgid "Edit…"
+msgstr "편집…"
 
 msgid "Hide"
 msgstr "숨기기"
 
-msgid "Edit…"
-msgstr "편집…"
-
-msgid "Hide Section"
-msgstr "부분 숨기기"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "'%s' 부분 숨기기"
 
 msgid "Add Entry…"
 msgstr "항목 추가…"
 
 msgid "Configure Sections…"
 msgstr "섹션 설정…"
-
-msgid "Hide Hidden Entries"
-msgstr "숨긴 항목 숨기기"
 
 msgid "Show All Entries"
 msgstr "모든 항목 보기(S)"

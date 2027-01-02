@@ -698,9 +698,6 @@ msgstr "अन्य अनुप्रयोग…"
 msgid "Open With"
 msgstr "के साथ खोलें"
 
-msgid "Empty Trash"
-msgstr "कूड़ा खाली करें"
-
 msgid "Add Network Location…"
 msgstr "नेटवर्क स्थान जोड़ें…"
 
@@ -712,6 +709,9 @@ msgstr "इस आधार पर छांटें"
 
 msgid "View Mode"
 msgstr "दृश्य मोड"
+
+msgid "Empty Trash"
+msgstr "कूड़ा खाली करें"
 
 msgid "Remember View for This Folder"
 msgstr "इस फ़ोल्डर के लिए दृश्य याद रखें"
@@ -743,11 +743,11 @@ msgstr "Beluga में खोलें"
 msgid "Open Containing Folder"
 msgstr "युक्त फ़ोल्डर खोलें"
 
-msgid "Paste into Folder"
-msgstr "फ़ोल्डर में चिपकाएँ"
-
 msgid "Show Target"
 msgstr "लक्ष्य दिखाएँ"
+
+msgid "Paste into Folder"
+msgstr "फ़ोल्डर में चिपकाएँ"
 
 msgid "Close"
 msgstr "बंद करें"
@@ -1665,26 +1665,21 @@ msgstr "डिवाइस माउंट नहीं किया जा स�
 msgid "Mount"
 msgstr "आरोहित करें (M)"
 
-msgid "Show"
-msgstr "दिखाएं"
+msgid "Edit…"
+msgstr "संपादित करें…"
 
 msgid "Hide"
 msgstr "छिपाएँ"
 
-msgid "Edit…"
-msgstr "संपादित करें…"
-
-msgid "Hide Section"
-msgstr "अनुभाग छिपाएँ"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "अनुभाग छिपाएँ '%s'"
 
 msgid "Add Entry…"
 msgstr "प्रविष्टि जोड़ें…"
 
 msgid "Configure Sections…"
 msgstr "अनुभाग कॉन्फ़िगर करें…"
-
-msgid "Hide Hidden Entries"
-msgstr "छिपी प्रविष्टियाँ छिपाएँ"
 
 msgid "Show All Entries"
 msgstr "सभी प्रविष्टियाँ दिखाएँ (S)"

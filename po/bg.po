@@ -693,9 +693,6 @@ msgstr "Друго приложение…"
 msgid "Open With"
 msgstr "Отваряне с"
 
-msgid "Empty Trash"
-msgstr "Изпразване на кошчето"
-
 msgid "Add Network Location…"
 msgstr "Добавяне на мрежово местоположение…"
 
@@ -707,6 +704,9 @@ msgstr "Сортиране по"
 
 msgid "View Mode"
 msgstr "Режим на преглед"
+
+msgid "Empty Trash"
+msgstr "Изпразване на кошчето"
 
 msgid "Remember View for This Folder"
 msgstr "Запомняне на изгледа за тази папка"
@@ -738,11 +738,11 @@ msgstr "Отваряне в Beluga"
 msgid "Open Containing Folder"
 msgstr "Отваряне на съдържащата папка"
 
-msgid "Paste into Folder"
-msgstr "Поставяне в папката"
-
 msgid "Show Target"
 msgstr "Показване на целта"
+
+msgid "Paste into Folder"
+msgstr "Поставяне в папката"
 
 msgid "Close"
 msgstr "Затваряне"
@@ -1660,26 +1660,21 @@ msgstr "Устройството не може да бъде монтирано:
 msgid "Mount"
 msgstr "Монтиране"
 
-msgid "Show"
-msgstr "Показване"
+msgid "Edit…"
+msgstr "Редактиране…"
 
 msgid "Hide"
 msgstr "Скриване"
 
-msgid "Edit…"
-msgstr "Редактиране…"
-
-msgid "Hide Section"
-msgstr "Скриване на секция"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Скриване на секция „%s“"
 
 msgid "Add Entry…"
 msgstr "Добавяне на запис…"
 
 msgid "Configure Sections…"
 msgstr "Настройване на разделите…"
-
-msgid "Hide Hidden Entries"
-msgstr "Скриване на скритите записи"
 
 msgid "Show All Entries"
 msgstr "Показване на всички обекти"

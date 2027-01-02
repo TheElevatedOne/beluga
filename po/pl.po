@@ -703,9 +703,6 @@ msgstr "Inny program…"
 msgid "Open With"
 msgstr "Otwórz w"
 
-msgid "Empty Trash"
-msgstr "Opróżnij kosz"
-
 msgid "Add Network Location…"
 msgstr "Dodaj położenie sieciowe…"
 
@@ -717,6 +714,9 @@ msgstr "Uszereguj według"
 
 msgid "View Mode"
 msgstr "Tryb widoku"
+
+msgid "Empty Trash"
+msgstr "Opróżnij kosz"
 
 msgid "Remember View for This Folder"
 msgstr "Zapamiętaj widok dla tego katalogu"
@@ -748,11 +748,11 @@ msgstr "Otwórz w Beludze"
 msgid "Open Containing Folder"
 msgstr "Otwórz jego katalog"
 
-msgid "Paste into Folder"
-msgstr "Wklej do katalogu"
-
 msgid "Show Target"
 msgstr "Pokaż element docelowy"
+
+msgid "Paste into Folder"
+msgstr "Wklej do katalogu"
 
 msgid "Close"
 msgstr "Zamknij"
@@ -1674,26 +1674,21 @@ msgstr "Nie można zamontować urządzenia: %s"
 msgid "Mount"
 msgstr "Podepnij"
 
-msgid "Show"
-msgstr "Wyświetlanie"
+msgid "Edit…"
+msgstr "Edytuj…"
 
 msgid "Hide"
 msgstr "Ukryj"
 
-msgid "Edit…"
-msgstr "Edytuj…"
-
-msgid "Hide Section"
-msgstr "Ukryj grupę"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Ukryj grupę '%s'"
 
 msgid "Add Entry…"
 msgstr "Dodaj wpis…"
 
 msgid "Configure Sections…"
 msgstr "Ustawienia sekcji…"
-
-msgid "Hide Hidden Entries"
-msgstr "Ukryj ukryte wpisy"
 
 msgid "Show All Entries"
 msgstr "Pokaż wszystkie wpisy"

@@ -693,9 +693,6 @@ msgstr "სხვა აპლიკაცია…"
 msgid "Open With"
 msgstr "გამხსნელი პროგრამა"
 
-msgid "Empty Trash"
-msgstr "ნაგვის ყუთის დაცარიელება"
-
 msgid "Add Network Location…"
 msgstr "ქსელური მდებარეობის დამატება…"
 
@@ -707,6 +704,9 @@ msgstr "დალაგების პირობა"
 
 msgid "View Mode"
 msgstr "ხედვის რეჟიმი"
+
+msgid "Empty Trash"
+msgstr "ნაგვის ყუთის დაცარიელება"
 
 msgid "Remember View for This Folder"
 msgstr "ამ საქაღალდის ხედის დამახსოვრება"
@@ -738,11 +738,11 @@ msgstr "Beluga-ში გახსნა"
 msgid "Open Containing Folder"
 msgstr "შემცველი საქაღალდის გახსნა"
 
-msgid "Paste into Folder"
-msgstr "საქაღალდეში ჩასმა"
-
 msgid "Show Target"
 msgstr "სამიზნეს ჩვენება"
+
+msgid "Paste into Folder"
+msgstr "საქაღალდეში ჩასმა"
 
 msgid "Close"
 msgstr "დახურვა"
@@ -1660,26 +1660,21 @@ msgstr "მოწყობილობის მიმაგრება ვე�
 msgid "Mount"
 msgstr "მიმაგრება"
 
-msgid "Show"
-msgstr "ჩვენება"
+msgid "Edit…"
+msgstr "ჩასწორება…"
 
 msgid "Hide"
 msgstr "დამალვა"
 
-msgid "Edit…"
-msgstr "ჩასწორება…"
-
-msgid "Hide Section"
-msgstr "სექციის დამალვა"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "სექციის დამალვა %s"
 
 msgid "Add Entry…"
 msgstr "ელემენტის დამატება…"
 
 msgid "Configure Sections…"
 msgstr "სექციების მორგება…"
-
-msgid "Hide Hidden Entries"
-msgstr "დამალული ჩანაწერების დამალვა"
 
 msgid "Show All Entries"
 msgstr "ყველა ელემენტის ჩვენება"

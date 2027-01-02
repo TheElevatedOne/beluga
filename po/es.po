@@ -701,9 +701,6 @@ msgstr "Otra aplicación…"
 msgid "Open With"
 msgstr "Abrir con"
 
-msgid "Empty Trash"
-msgstr "Vaciar la papelera"
-
 msgid "Add Network Location…"
 msgstr "Añadir ubicación de red…"
 
@@ -715,6 +712,9 @@ msgstr "Ordenar por"
 
 msgid "View Mode"
 msgstr "Modo de visualización"
+
+msgid "Empty Trash"
+msgstr "Vaciar la papelera"
 
 msgid "Remember View for This Folder"
 msgstr "Recordar la vista de esta carpeta"
@@ -746,11 +746,11 @@ msgstr "Abrir en Beluga"
 msgid "Open Containing Folder"
 msgstr "Abrir la carpeta contenedora"
 
-msgid "Paste into Folder"
-msgstr "Pegar en la carpeta"
-
 msgid "Show Target"
 msgstr "Mostrar el destino"
+
+msgid "Paste into Folder"
+msgstr "Pegar en la carpeta"
 
 msgid "Close"
 msgstr "Cerrar"
@@ -1668,26 +1668,21 @@ msgstr "No se puede montar el dispositivo: %s"
 msgid "Mount"
 msgstr "Montar"
 
-msgid "Show"
-msgstr "Mostrar"
+msgid "Edit…"
+msgstr "Editar…"
 
 msgid "Hide"
 msgstr "Ocultar"
 
-msgid "Edit…"
-msgstr "Editar…"
-
-msgid "Hide Section"
-msgstr "Ocultar sección"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Ocultar la sección «%s»"
 
 msgid "Add Entry…"
 msgstr "Añadir entrada…"
 
 msgid "Configure Sections…"
 msgstr "Configurar secciones…"
-
-msgid "Hide Hidden Entries"
-msgstr "Ocultar las entradas ocultas"
 
 msgid "Show All Entries"
 msgstr "Mostrar todas las entradas"

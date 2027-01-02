@@ -703,9 +703,6 @@ msgstr "Іншая праграма…"
 msgid "Open With"
 msgstr "Адкрыць з дапамогай"
 
-msgid "Empty Trash"
-msgstr "Ачысціць сметніцу"
-
 msgid "Add Network Location…"
 msgstr "Дадаць сеткавае месца…"
 
@@ -717,6 +714,9 @@ msgstr "Сартаванне"
 
 msgid "View Mode"
 msgstr "Рэжым выгляду"
+
+msgid "Empty Trash"
+msgstr "Ачысціць сметніцу"
 
 msgid "Remember View for This Folder"
 msgstr "Запомніць выгляд для гэтага каталога"
@@ -748,11 +748,11 @@ msgstr "Адкрыць у Beluga"
 msgid "Open Containing Folder"
 msgstr "Адкрыць каталог змесціва"
 
-msgid "Paste into Folder"
-msgstr "Уставіць у каталог"
-
 msgid "Show Target"
 msgstr "Паказаць мэту"
+
+msgid "Paste into Folder"
+msgstr "Уставіць у каталог"
 
 msgid "Close"
 msgstr "Закрыць"
@@ -1678,26 +1678,21 @@ msgstr "Не ўдалося прымантаваць прыладу: %s"
 msgid "Mount"
 msgstr "Прымантаваць"
 
-msgid "Show"
-msgstr "Паказаць"
+msgid "Edit…"
+msgstr "Рэдагаваць…"
 
 msgid "Hide"
 msgstr "Схаваць"
 
-msgid "Edit…"
-msgstr "Рэдагаваць…"
-
-msgid "Hide Section"
-msgstr "Схаваць раздзел"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Схаваць раздзел \"%s\""
 
 msgid "Add Entry…"
 msgstr "Дадаць запіс…"
 
 msgid "Configure Sections…"
 msgstr "Наладзіць раздзелы…"
-
-msgid "Hide Hidden Entries"
-msgstr "Хаваць схаваныя запісы"
 
 msgid "Show All Entries"
 msgstr "Паказаць усе запісы"

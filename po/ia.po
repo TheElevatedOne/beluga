@@ -695,9 +695,6 @@ msgstr "Altere application…"
 msgid "Open With"
 msgstr "Aperi con"
 
-msgid "Empty Trash"
-msgstr "Vacua corbe"
-
 msgid "Add Network Location…"
 msgstr "Adde location de rete…"
 
@@ -709,6 +706,9 @@ msgstr "Ordinar per"
 
 msgid "View Mode"
 msgstr "Modo de vista"
+
+msgid "Empty Trash"
+msgstr "Vacua corbe"
 
 msgid "Remember View for This Folder"
 msgstr "Memora le vista pro iste dossier"
@@ -740,11 +740,11 @@ msgstr "Aperi in Beluga"
 msgid "Open Containing Folder"
 msgstr "Aperi dossier continente"
 
-msgid "Paste into Folder"
-msgstr "Colla in le dossier"
-
 msgid "Show Target"
 msgstr "Monstra Objectivo"
+
+msgid "Paste into Folder"
+msgstr "Colla in le dossier"
 
 msgid "Close"
 msgstr "Claude"
@@ -1662,26 +1662,21 @@ msgstr "Le dispositivo non pote esser montate: %s"
 msgid "Mount"
 msgstr "Monta"
 
-msgid "Show"
-msgstr "Monstrar"
+msgid "Edit…"
+msgstr "Modifica…"
 
 msgid "Hide"
 msgstr "Cela"
 
-msgid "Edit…"
-msgstr "Modifica…"
-
-msgid "Hide Section"
-msgstr "Cela Section"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Cela Section '%s'"
 
 msgid "Add Entry…"
 msgstr "Adde Entrata…"
 
 msgid "Configure Sections…"
 msgstr "Configura sectiones…"
-
-msgid "Hide Hidden Entries"
-msgstr "Cela entratas celate"
 
 msgid "Show All Entries"
 msgstr "Monstra omne entratas"

@@ -54,18 +54,28 @@ TabPage::TabPage(MainWindow *win, const std::string &uri, const std::string &sec
         } else if (b == GDK_BUTTON_SECONDARY) {
             GMenu *m = g_menu_new();
             GMenu *s1 = g_menu_new();
-            auto item = [&](GMenu *menu, const char *label, const char *action) {
+            auto item = [&](GMenu *menu, const char *label, const char *action, const char *icon) {
                 GMenuItem *mi = g_menu_item_new(label, nullptr);
                 g_menu_item_set_action_and_target_value(mi, action, g_variant_new_int32(idx));
+                GIcon *i = g_themed_icon_new(icon);
+                g_menu_item_set_icon(mi, i);
+                g_object_unref(i);
                 g_menu_append_item(menu, mi);
                 g_object_unref(mi);
             };
-            g_menu_append(s1, _("New Tab"), "win.new-tab");
-            item(s1, _("Duplicate Tab"), "win.tab-duplicate");
-            item(s1, _("Detach Tab"), "win.tab-detach");
+            {
+                GMenuItem *mi = g_menu_item_new(_("New Tab"), "win.new-tab");
+                GIcon *i = g_themed_icon_new("tab-new");
+                g_menu_item_set_icon(mi, i);
+                g_object_unref(i);
+                g_menu_append_item(s1, mi);
+                g_object_unref(mi);
+            }
+            item(s1, _("Duplicate Tab"), "win.tab-duplicate", "tab-duplicate");
+            item(s1, _("Detach Tab"), "win.tab-detach", "tab-detach");
             GMenu *s2 = g_menu_new();
-            item(s2, _("Close Other Tabs"), "win.tab-close-others");
-            item(s2, _("Close Tab"), "win.tab-close");
+            item(s2, _("Close Other Tabs"), "win.tab-close-others", "tab-close-other");
+            item(s2, _("Close Tab"), "win.tab-close", "tab-close");
             g_menu_append_section(m, nullptr, G_MENU_MODEL(s1));
             g_menu_append_section(m, nullptr, G_MENU_MODEL(s2));
             popup_menu(t->label_, G_MENU_MODEL(m), x, y);

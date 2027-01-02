@@ -706,9 +706,6 @@ msgstr "Andere Anwendung …"
 msgid "Open With"
 msgstr "Öffnen mit"
 
-msgid "Empty Trash"
-msgstr "Papierkorb leeren"
-
 msgid "Add Network Location…"
 msgstr "Netzwerkort hinzufügen…"
 
@@ -720,6 +717,9 @@ msgstr "Sortieren nach"
 
 msgid "View Mode"
 msgstr "Ansichtsmodus"
+
+msgid "Empty Trash"
+msgstr "Papierkorb leeren"
 
 msgid "Remember View for This Folder"
 msgstr "Ansicht für diesen Ordner merken"
@@ -751,11 +751,11 @@ msgstr "In Beluga öffnen"
 msgid "Open Containing Folder"
 msgstr "Ordner mit diesem Inhalt öffnen"
 
-msgid "Paste into Folder"
-msgstr "In Ordner einfügen"
-
 msgid "Show Target"
 msgstr "Ziel anzeigen"
+
+msgid "Paste into Folder"
+msgstr "In Ordner einfügen"
 
 msgid "Close"
 msgstr "Schließen"
@@ -1673,26 +1673,21 @@ msgstr "Das Gerät kann nicht eingehängt werden: %s"
 msgid "Mount"
 msgstr "Einhängen"
 
-msgid "Show"
-msgstr "Anzeigen"
+msgid "Edit…"
+msgstr "Bearbeiten …"
 
 msgid "Hide"
 msgstr "Ausblenden"
 
-msgid "Edit…"
-msgstr "Bearbeiten …"
-
-msgid "Hide Section"
-msgstr "Abschnitt ausblenden"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Abschnitt „%s“ ausblenden"
 
 msgid "Add Entry…"
 msgstr "Eintrag hinzufügen …"
 
 msgid "Configure Sections…"
 msgstr "Abschnitte einrichten …"
-
-msgid "Hide Hidden Entries"
-msgstr "Versteckte Einträge ausblenden"
 
 msgid "Show All Entries"
 msgstr "Alle Einträge anzeigen"

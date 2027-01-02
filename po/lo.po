@@ -689,9 +689,6 @@ msgstr "ແອັບພລິເຄຊັນອື່ນ…"
 msgid "Open With"
 msgstr "ເປີດດ້ວຍ"
 
-msgid "Empty Trash"
-msgstr "ເທຖັງຂີ້ເຫຍື້ອ"
-
 msgid "Add Network Location…"
 msgstr "ເພີ່ມບ່ອນເຄືອຂ່າຍ…"
 
@@ -703,6 +700,9 @@ msgstr "ລຽງລຳດັບໂດຍ"
 
 msgid "View Mode"
 msgstr "ມຸມມອງ"
+
+msgid "Empty Trash"
+msgstr "ເທຖັງຂີ້ເຫຍື້ອ"
 
 msgid "Remember View for This Folder"
 msgstr "ຈື່ມຸມມອງສຳລັບໂຟນເດີນີ້"
@@ -734,11 +734,11 @@ msgstr "ເປີດໃນ Beluga"
 msgid "Open Containing Folder"
 msgstr "ເປີດໂຟນເດີທີ່ບັນຈຸ"
 
-msgid "Paste into Folder"
-msgstr "ວາງໃນໂຟນເດີ"
-
 msgid "Show Target"
 msgstr "ສະແດງເປົ້າໝາຍ"
+
+msgid "Paste into Folder"
+msgstr "ວາງໃນໂຟນເດີ"
 
 msgid "Close"
 msgstr "ປິດ"
@@ -1652,26 +1652,21 @@ msgstr "ບໍ່ສາມາດເມົ້າອຸປະກອນໄດ້: %
 msgid "Mount"
 msgstr "ເມົ້າ"
 
-msgid "Show"
-msgstr "ສະແດງ"
+msgid "Edit…"
+msgstr "ແກ້ໄຂ…"
 
 msgid "Hide"
 msgstr "ເຊື່ອງ"
 
-msgid "Edit…"
-msgstr "ແກ້ໄຂ…"
-
-msgid "Hide Section"
-msgstr "ເຊື່ອງພາກສ່ວນ"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "ເຊື່ອງພາກສ່ວນ '%s'"
 
 msgid "Add Entry…"
 msgstr "ເພີ່ມລາຍການ…"
 
 msgid "Configure Sections…"
 msgstr "ຕັ້ງຄ່າພາກສ່ວນ…"
-
-msgid "Hide Hidden Entries"
-msgstr "ເຊື່ອງລາຍການທີ່ເຊື່ອງໄວ້"
 
 msgid "Show All Entries"
 msgstr "ສະແດງທຸກລາຍການ"

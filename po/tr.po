@@ -699,9 +699,6 @@ msgstr "Başka Uygulama…"
 msgid "Open With"
 msgstr "Birlikte Aç"
 
-msgid "Empty Trash"
-msgstr "Çöp Kutusunu Boşalt"
-
 msgid "Add Network Location…"
 msgstr "Ağ Konumu Ekle…"
 
@@ -713,6 +710,9 @@ msgstr "Şuna Göre Sırala"
 
 msgid "View Mode"
 msgstr "Görünüm Kipi"
+
+msgid "Empty Trash"
+msgstr "Çöp Kutusunu Boşalt"
 
 msgid "Remember View for This Folder"
 msgstr "Bu Klasörün Görünümünü Anımsa"
@@ -744,11 +744,11 @@ msgstr "Beluga'da Aç"
 msgid "Open Containing Folder"
 msgstr "İçeren Klasörü Aç"
 
-msgid "Paste into Folder"
-msgstr "Klasöre Yapıştır"
-
 msgid "Show Target"
 msgstr "Hedefi Göster"
+
+msgid "Paste into Folder"
+msgstr "Klasöre Yapıştır"
 
 msgid "Close"
 msgstr "Kapat"
@@ -1666,26 +1666,21 @@ msgstr "Aygıt bağlanamadı: %s"
 msgid "Mount"
 msgstr "Bağla"
 
-msgid "Show"
-msgstr "Göster"
+msgid "Edit…"
+msgstr "Düzenle…"
 
 msgid "Hide"
 msgstr "Gizle"
 
-msgid "Edit…"
-msgstr "Düzenle…"
-
-msgid "Hide Section"
-msgstr "Bölümü Gizle"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "“%s” Bölümünü Gizle"
 
 msgid "Add Entry…"
 msgstr "Girdi Ekle…"
 
 msgid "Configure Sections…"
 msgstr "Bölümleri Yapılandır…"
-
-msgid "Hide Hidden Entries"
-msgstr "Gizli Girdileri Gizle"
 
 msgid "Show All Entries"
 msgstr "Tüm Girdileri Göster"

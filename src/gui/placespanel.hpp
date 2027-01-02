@@ -30,6 +30,7 @@ public:
     std::function<void(const std::string &uri)> onNavigate;
     std::function<void(const std::string &uri)> onOpenInNewTab;
     std::function<void(const std::string &uri)> onOpenInNewWindow;
+    std::function<void(const std::string &uri)> onOpenInSplitView;
     std::function<void(GFile *dest, GdkFileList *files, GdkModifierType mods, GtkWidget *w, double x, double y)> onDrop;
     std::function<void(const std::string &uri)> onProperties;
     std::function<void(const std::string &message)> onError;

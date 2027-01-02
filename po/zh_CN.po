@@ -687,9 +687,6 @@ msgstr "其他应用程序(O)…"
 msgid "Open With"
 msgstr "打开方式(O)"
 
-msgid "Empty Trash"
-msgstr "清空回收站"
-
 msgid "Add Network Location…"
 msgstr "添加网络位置…"
 
@@ -701,6 +698,9 @@ msgstr "排序方式"
 
 msgid "View Mode"
 msgstr "视图模式"
+
+msgid "Empty Trash"
+msgstr "清空回收站"
 
 msgid "Remember View for This Folder"
 msgstr "记住此文件夹的视图"
@@ -732,11 +732,11 @@ msgstr "在 Beluga 中打开"
 msgid "Open Containing Folder"
 msgstr "打开所在文件夹"
 
-msgid "Paste into Folder"
-msgstr "粘贴到文件夹"
-
 msgid "Show Target"
 msgstr "显示目标"
+
+msgid "Paste into Folder"
+msgstr "粘贴到文件夹"
 
 msgid "Close"
 msgstr "关闭"
@@ -1650,26 +1650,21 @@ msgstr "无法挂载设备：%s"
 msgid "Mount"
 msgstr "挂载"
 
-msgid "Show"
-msgstr "显示"
+msgid "Edit…"
+msgstr "编辑…"
 
 msgid "Hide"
 msgstr "隐藏"
 
-msgid "Edit…"
-msgstr "编辑…"
-
-msgid "Hide Section"
-msgstr "隐藏栏目"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "隐藏“%s”栏目"
 
 msgid "Add Entry…"
 msgstr "添加项目…"
 
 msgid "Configure Sections…"
 msgstr "配置分区…"
-
-msgid "Hide Hidden Entries"
-msgstr "隐藏隐藏的条目"
 
 msgid "Show All Entries"
 msgstr "显示所有项目(S)"

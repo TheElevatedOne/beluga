@@ -696,9 +696,6 @@ msgstr "Muu rakendus…"
 msgid "Open With"
 msgstr "Ava rakendusega"
 
-msgid "Empty Trash"
-msgstr "Tühjenda prügikast"
-
 msgid "Add Network Location…"
 msgstr "Lisa võrgukoht…"
 
@@ -710,6 +707,9 @@ msgstr "Sorteerimine"
 
 msgid "View Mode"
 msgstr "Vaaterežiim"
+
+msgid "Empty Trash"
+msgstr "Tühjenda prügikast"
 
 msgid "Remember View for This Folder"
 msgstr "Jäta selle kausta vaade meelde"
@@ -741,11 +741,11 @@ msgstr "Ava Belugas"
 msgid "Open Containing Folder"
 msgstr "Ava sisaldav kataloog"
 
-msgid "Paste into Folder"
-msgstr "Aseta kausta"
-
 msgid "Show Target"
 msgstr "Näita sihtkohta"
+
+msgid "Paste into Folder"
+msgstr "Aseta kausta"
 
 msgid "Close"
 msgstr "Sulge"
@@ -1663,26 +1663,21 @@ msgstr "Seadme haakimine ebaõnnestus: %s"
 msgid "Mount"
 msgstr "Ühenda"
 
-msgid "Show"
-msgstr "Näita"
+msgid "Edit…"
+msgstr "Muuda …"
 
 msgid "Hide"
 msgstr "Peida"
 
-msgid "Edit…"
-msgstr "Muuda …"
-
-msgid "Hide Section"
-msgstr "Peida sektsioon"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Peida sektsioon \"%s\""
 
 msgid "Add Entry…"
 msgstr "Lisa kirje …"
 
 msgid "Configure Sections…"
 msgstr "Seadista sektsioone…"
-
-msgid "Hide Hidden Entries"
-msgstr "Peida peidetud kirjed"
 
 msgid "Show All Entries"
 msgstr "Näita kõiki kirjeid"

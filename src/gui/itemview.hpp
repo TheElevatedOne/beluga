@@ -218,6 +218,9 @@ private:
     std::vector<GtkWidget *> headerCells_;
     GtkWidget *rubber_ = nullptr;
     GtkWidget *renameEntry_ = nullptr;
+    GtkEventController *renameAway_ = nullptr;  // ends the rename on a click elsewhere in the window
+    GtkWidget *renameRoot_ = nullptr;
+    void dropRenameAway();
     BelugaItem *renameItem_ = nullptr;
     std::function<void(const std::string &)> renameDone_;
 
@@ -237,6 +240,7 @@ private:
     GtkBitset *rbBase_ = nullptr;
     bool rbToggle_ = false;
     int resizeColumn_ = -1;
+    bool resizeCursor_ = false;         // the col-resize cursor is shown
     double resizeStartW_ = 0;
     guint autoscrollSource_ = 0;
     double autoscrollDx_ = 0, autoscrollDy_ = 0;

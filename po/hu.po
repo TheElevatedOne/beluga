@@ -698,9 +698,6 @@ msgstr "Egyéb alkalmazás…"
 msgid "Open With"
 msgstr "Megnyitás mással"
 
-msgid "Empty Trash"
-msgstr "A Kuka ürítése"
-
 msgid "Add Network Location…"
 msgstr "Hálózati hely hozzáadása…"
 
@@ -712,6 +709,9 @@ msgstr "Rendezés"
 
 msgid "View Mode"
 msgstr "Nézetmód"
+
+msgid "Empty Trash"
+msgstr "A Kuka ürítése"
 
 msgid "Remember View for This Folder"
 msgstr "Nézet megjegyzése ehhez a mappához"
@@ -743,11 +743,11 @@ msgstr "Megnyitás a Belugában"
 msgid "Open Containing Folder"
 msgstr "Tartalmazó mappa megnyitása"
 
-msgid "Paste into Folder"
-msgstr "Beillesztés a mappába"
-
 msgid "Show Target"
 msgstr "Cél megjelenítése"
+
+msgid "Paste into Folder"
+msgstr "Beillesztés a mappába"
 
 msgid "Close"
 msgstr "Bezárás"
@@ -1665,26 +1665,21 @@ msgstr "Nem sikerült csatolni az eszközt: %s"
 msgid "Mount"
 msgstr "Csatlakoztatás"
 
-msgid "Show"
-msgstr "Megjelenítés"
+msgid "Edit…"
+msgstr "Szerkesztés…"
 
 msgid "Hide"
 msgstr "Elrejtés"
 
-msgid "Edit…"
-msgstr "Szerkesztés…"
-
-msgid "Hide Section"
-msgstr "Szekció elrejtése"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "„%s” elrejtése"
 
 msgid "Add Entry…"
 msgstr "Bejegyzés hozzáadása…"
 
 msgid "Configure Sections…"
 msgstr "Szakaszok beállítása…"
-
-msgid "Hide Hidden Entries"
-msgstr "Rejtett bejegyzések elrejtése"
 
 msgid "Show All Entries"
 msgstr "A bejegyzések megjelenítése"

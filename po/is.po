@@ -697,9 +697,6 @@ msgstr "Annað forrit…"
 msgid "Open With"
 msgstr "Opna með"
 
-msgid "Empty Trash"
-msgstr "Tæma rusl"
-
 msgid "Add Network Location…"
 msgstr "Bæta við netstaðsetningu…"
 
@@ -711,6 +708,9 @@ msgstr "Raða eftir"
 
 msgid "View Mode"
 msgstr "Yfirlitssnið"
+
+msgid "Empty Trash"
+msgstr "Tæma rusl"
 
 msgid "Remember View for This Folder"
 msgstr "Muna sýn fyrir þessa möppu"
@@ -742,11 +742,11 @@ msgstr "Opna í Beluga"
 msgid "Open Containing Folder"
 msgstr "Opna umlykjandi möppu"
 
-msgid "Paste into Folder"
-msgstr "Líma í möppu"
-
 msgid "Show Target"
 msgstr "Sýna viðtökustað"
+
+msgid "Paste into Folder"
+msgstr "Líma í möppu"
 
 msgid "Close"
 msgstr "Loka"
@@ -1664,26 +1664,21 @@ msgstr "Ekki tókst að tengja tækið: %s"
 msgid "Mount"
 msgstr "Tengja í skráakerfið"
 
-msgid "Show"
-msgstr "Birta"
+msgid "Edit…"
+msgstr "Breyta…"
 
 msgid "Hide"
 msgstr "Fela"
 
-msgid "Edit…"
-msgstr "Breyta…"
-
-msgid "Hide Section"
-msgstr "Fela hlutann"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Fela hlutann '%s'"
 
 msgid "Add Entry…"
 msgstr "Bæta við færslu…"
 
 msgid "Configure Sections…"
 msgstr "Stilla hluta…"
-
-msgid "Hide Hidden Entries"
-msgstr "Fela faldar færslur"
 
 msgid "Show All Entries"
 msgstr "Sýna allar færslur"

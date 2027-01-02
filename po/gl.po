@@ -702,9 +702,6 @@ msgstr "Outra aplicación…"
 msgid "Open With"
 msgstr "Abrir con"
 
-msgid "Empty Trash"
-msgstr "Baleirar o lixo"
-
 msgid "Add Network Location…"
 msgstr "Engadir unha localización de rede…"
 
@@ -716,6 +713,9 @@ msgstr "Ordenar segundo"
 
 msgid "View Mode"
 msgstr "Modo da vista"
+
+msgid "Empty Trash"
+msgstr "Baleirar o lixo"
 
 msgid "Remember View for This Folder"
 msgstr "Lembrar a vista deste cartafol"
@@ -747,11 +747,11 @@ msgstr "Abrir en Beluga"
 msgid "Open Containing Folder"
 msgstr "Abrir o cartafol contedor"
 
-msgid "Paste into Folder"
-msgstr "Pegar no cartafol"
-
 msgid "Show Target"
 msgstr "Amosar o destino"
+
+msgid "Paste into Folder"
+msgstr "Pegar no cartafol"
 
 msgid "Close"
 msgstr "Pechar"
@@ -1669,26 +1669,21 @@ msgstr "Non foi posíbel montar o dispositivo: %s"
 msgid "Mount"
 msgstr "Montar"
 
-msgid "Show"
-msgstr "Mostrar"
+msgid "Edit…"
+msgstr "Editar…"
 
 msgid "Hide"
 msgstr "Agochar"
 
-msgid "Edit…"
-msgstr "Editar…"
-
-msgid "Hide Section"
-msgstr "Agochar a sección"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Agochar a sección «%s»"
 
 msgid "Add Entry…"
 msgstr "Engadir unha entrada…"
 
 msgid "Configure Sections…"
 msgstr "Configurar as seccións…"
-
-msgid "Hide Hidden Entries"
-msgstr "Agochar as entradas agochadas"
 
 msgid "Show All Entries"
 msgstr "Amosar todas as entradas"

@@ -144,9 +144,8 @@ void open_location(Chooser *c, std::string uri)
     c->view->setLocation(uri);
     // The chooser's own view mode and hidden files, not saved for the folder.
     ViewProps p = c->view->props();
-    p.viewMode = c->state.viewMode;
+    p.switchMode(c->state.viewMode);
     p.hiddenFilesShown = c->state.hidden;
-    if (p.viewMode != c->view->props().viewMode) p.zoomLevel = -1;
     c->view->applyProps(p, false);
     c->loc->setUri(uri);
     c->places->setCurrentUri(uri);
@@ -422,8 +421,7 @@ GtkWidget *show_file_chooser(GtkApplication *app, const ChooserRequest &req, std
             if (c->settingWidgets || !gtk_toggle_button_get_active(t)) return;
             c->state.viewMode = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(t), "beluga-mode"));
             ViewProps pr = c->view->props();
-            pr.viewMode = c->state.viewMode;
-            pr.zoomLevel = -1;
+            pr.switchMode(c->state.viewMode);
             c->view->applyProps(pr, false);
             update_buttons(c);
         }), c);

@@ -696,9 +696,6 @@ msgstr "برنامهٔ دیگر…"
 msgid "Open With"
 msgstr "گشودن با"
 
-msgid "Empty Trash"
-msgstr "زباله‌دان را خالی کن"
-
 msgid "Add Network Location…"
 msgstr "افزودن مکان شبکه…"
 
@@ -710,6 +707,9 @@ msgstr "مرتب کردن بر اساس"
 
 msgid "View Mode"
 msgstr "حالت نما"
+
+msgid "Empty Trash"
+msgstr "زباله‌دان را خالی کن"
 
 msgid "Remember View for This Folder"
 msgstr "به خاطر سپردن نما برای این پوشه"
@@ -741,11 +741,11 @@ msgstr "باز کردن در Beluga"
 msgid "Open Containing Folder"
 msgstr "گشودن پروندهٔ محتوی"
 
-msgid "Paste into Folder"
-msgstr "چسباندن در پوشه"
-
 msgid "Show Target"
 msgstr "نمایش مقصد"
+
+msgid "Paste into Folder"
+msgstr "چسباندن در پوشه"
 
 msgid "Close"
 msgstr "بستن"
@@ -1663,26 +1663,21 @@ msgstr "دستگاه سوار نشد: %s"
 msgid "Mount"
 msgstr "سوار کردن"
 
-msgid "Show"
-msgstr "نمایش"
+msgid "Edit…"
+msgstr "ویرایش…"
 
 msgid "Hide"
 msgstr "نهفتن"
 
-msgid "Edit…"
-msgstr "ویرایش…"
-
-msgid "Hide Section"
-msgstr "نهفتن بخش"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "نهفتن بخش «%s»"
 
 msgid "Add Entry…"
 msgstr "افزودن ورودی…"
 
 msgid "Configure Sections…"
 msgstr "پیکربندی بخش‌ها…"
-
-msgid "Hide Hidden Entries"
-msgstr "پنهان کردن ورودی‌های پنهان"
 
 msgid "Show All Entries"
 msgstr "نمایش همه مدخلها‌"

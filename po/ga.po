@@ -708,9 +708,6 @@ msgstr "Feidhmchlár Eile…"
 msgid "Open With"
 msgstr "Oscail Le"
 
-msgid "Empty Trash"
-msgstr "Folmhaigh an Bruscar"
-
 msgid "Add Network Location…"
 msgstr "Cuir suíomh líonra leis…"
 
@@ -722,6 +719,9 @@ msgstr "Sórtáil de réir"
 
 msgid "View Mode"
 msgstr "Mód Amhairc"
+
+msgid "Empty Trash"
+msgstr "Folmhaigh an Bruscar"
 
 msgid "Remember View for This Folder"
 msgstr "Cuimhnigh ar an amharc don fhillteán seo"
@@ -753,11 +753,11 @@ msgstr "Oscail in Beluga"
 msgid "Open Containing Folder"
 msgstr "Oscail an Fillteán ina bhfuil"
 
-msgid "Paste into Folder"
-msgstr "Greamaigh san fhillteán"
-
 msgid "Show Target"
 msgstr "Taispeáin Sprioc"
+
+msgid "Paste into Folder"
+msgstr "Greamaigh san fhillteán"
 
 msgid "Close"
 msgstr "Dún"
@@ -1687,26 +1687,21 @@ msgstr "Níorbh fhéidir an gléas a fheistiú: %s"
 msgid "Mount"
 msgstr "Feistigh"
 
-msgid "Show"
-msgstr "Taispeáin"
+msgid "Edit…"
+msgstr "Cuir in eagar…"
 
 msgid "Hide"
 msgstr "Folaigh"
 
-msgid "Edit…"
-msgstr "Cuir in eagar…"
-
-msgid "Hide Section"
-msgstr "Folaigh an Roinn"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Folaigh an Roinn '%s'"
 
 msgid "Add Entry…"
 msgstr "Cuir Iontráil Leis…"
 
 msgid "Configure Sections…"
 msgstr "Cumraigh ranna…"
-
-msgid "Hide Hidden Entries"
-msgstr "Folaigh iontrálacha folaithe"
 
 msgid "Show All Entries"
 msgstr "Taispeáin Gach Iontráil"

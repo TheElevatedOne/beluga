@@ -558,6 +558,26 @@ void gui_tests(GtkApplication *app)
     check(v->findItem(file_uri(F(".hidden").get())) != nullptr, "show hidden files");
     v->setHiddenShown(false);
 
+    {
+        // Each view mode keeps its own zoom level, also in the folder's stored view.
+        v->setViewMode(ModeIcons);
+        v->setZoomLevel(10);
+        v->setViewMode(ModeCompact);
+        int compactDefault = v->zoomLevel();
+        v->setZoomLevel(3);
+        v->setViewMode(ModeIcons);
+        int icons = v->zoomLevel();
+        v->setViewMode(ModeCompact);
+        int compact = v->zoomLevel();
+        ViewProps stored = load_view_props(v->location());
+        int storedIcons = stored.zoomOfMode(ModeIcons), storedCompact = stored.zoomOfMode(ModeCompact);
+        v->resetZoom();
+        v->setViewMode(ModeIcons);
+        v->resetZoom();
+        check(icons == 10 && compact == 3 && compactDefault != 10 && storedIcons == 10 && storedCompact == 3,
+              printf_str("zoom level per view mode (icons %d, compact %d after default %d, stored %d/%d)", icons, compact,
+                         compactDefault, storedIcons, storedCompact));
+    }
     v->setViewMode(ModeIcons);
     wait_ms(1200);
     shoot(w->widget(), "1-icons");
@@ -1367,6 +1387,33 @@ void gui_tests(GtkApplication *app)
                 shoot(GTK_WIDGET(prefs), printf_str("7-preferences-%d", i));
             }
             gtk_list_box_select_row(GTK_LIST_BOX(side), gtk_list_box_get_row_at_index(GTK_LIST_BOX(side), 0));
+        }
+        {
+            // The search keeps the pages with a match and, inside them, only the settings that match.
+            std::function<GtkWidget *(GtkWidget *)> firstSearch = [&](GtkWidget *root) -> GtkWidget * {
+                for (GtkWidget *c = gtk_widget_get_first_child(root); c; c = gtk_widget_get_next_sibling(c)) {
+                    if (GTK_IS_SEARCH_ENTRY(c)) return c;
+                    if (GtkWidget *r = firstSearch(c)) return r;
+                }
+                return nullptr;
+            };
+            GtkWidget *entry = firstSearch(GTK_WIDGET(prefs));
+            GtkWidget *hit = find(GTK_WIDGET(prefs), _("Show filter bar"));
+            GtkWidget *miss = find(GTK_WIDGET(prefs), _("Show _previews in new folders"));
+            bool hitShown = false, missHidden = false, back = false;
+            if (entry && hit && miss) {
+                gtk_editable_set_text(GTK_EDITABLE(entry), "filter bar");
+                wait_ms(500);
+                hitShown = gtk_widget_get_visible(hit);
+                missHidden = !gtk_widget_get_visible(miss) || !gtk_widget_get_child_visible(miss);
+                shoot(GTK_WIDGET(prefs), "7-preferences-search");
+                gtk_editable_set_text(GTK_EDITABLE(entry), "");
+                wait_ms(500);
+                back = gtk_widget_get_visible(hit) && gtk_widget_get_visible(miss);
+            }
+            check(hitShown && missHidden && back,
+                  printf_str("settings search hides what does not match (match shown %d, other hidden %d, all back %d)", hitShown,
+                             missHidden, back));
         }
         // Dolphin's buttons: a change shows at once, Cancel takes it back, Apply keeps it.
         bool before = settings().filterBar;

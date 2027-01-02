@@ -6,6 +6,7 @@
 #include "viewprops.hpp"
 
 #include <algorithm>
+#include <memory>
 #include <cmath>
 
 // ---- GObject wrapper ---------------------------------------------------------------
@@ -152,6 +153,7 @@ void ItemView::dispose()
     header_ = nullptr;
     if (rubber_) gtk_widget_unparent(rubber_);
     rubber_ = nullptr;
+    dropRenameAway();
     if (renameEntry_) gtk_widget_unparent(renameEntry_);
     renameEntry_ = nullptr;
     // Context menus and the drop menu that are still open when the view goes away.
@@ -256,6 +258,10 @@ void ItemView::setMode(int mode)
 {
     if (mode == mode_ && !cells_.empty()) return;
     mode_ = mode;
+    if (resizeCursor_) {
+        resizeCursor_ = false;
+        gtk_widget_set_cursor(w_, nullptr);
+    }
     for (Cell *c : cells_) {
         unbindCell(c);
         gtk_widget_unparent(c->root);
@@ -1613,9 +1619,50 @@ void ItemView::startRename(int pos, int selStart, int selEnd, std::function<void
         }, g_object_ref(v->w_));
     }), this);
     gtk_widget_add_controller(renameEntry_, focus);
+    // A click anywhere else in the window ends the rename and keeps the new name, as in Dolphin. Widgets that
+    // don't take the focus (the view itself, panels, tool bar) would otherwise leave the field open.
+    if (GtkRoot *root = gtk_widget_get_root(w_)) {
+        GtkGesture *away = gtk_gesture_click_new();
+        gtk_gesture_single_set_button(GTK_GESTURE_SINGLE(away), 0);
+        gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(away), GTK_PHASE_CAPTURE);
+        g_signal_connect(away, "pressed", CB([](GtkGestureClick *g, int, double x, double y, gpointer p) {
+            auto *v = static_cast<ItemView *>(p);
+            if (!v->renameEntry_) return;
+            GtkWidget *rootw = gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(g));
+            // Clicks in a popover (the field's own menu) arrive here too; they are on another surface.
+            GdkEvent *ev = gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(g));
+            GdkSurface *own = gtk_native_get_surface(GTK_NATIVE(rootw));
+            if (ev && gdk_event_get_surface(ev) != own) return;
+            GtkWidget *hit = gtk_widget_pick(rootw, x, y, GTK_PICK_DEFAULT);
+            if (hit && (hit == v->renameEntry_ || gtk_widget_is_ancestor(hit, v->renameEntry_))) return;
+            v->finishRename(true);
+        }), this);
+        gtk_widget_add_controller(GTK_WIDGET(root), GTK_EVENT_CONTROLLER(away));
+        renameAway_ = GTK_EVENT_CONTROLLER(away);
+        g_set_weak_pointer(&renameRoot_, GTK_WIDGET(root));
+    }
     gtk_widget_grab_focus(renameEntry_);
     gtk_editable_select_region(GTK_EDITABLE(renameEntry_), selStart, selEnd);
     gtk_widget_queue_allocate(w_);
+}
+
+void ItemView::dropRenameAway()
+{
+    // Removing a controller while it handles an event is not allowed, so do it from idle.
+    if (renameAway_ && renameRoot_) {
+        struct Drop { GtkWidget *root; GtkEventController *c; };
+        auto *d = new Drop{GTK_WIDGET(g_object_ref(renameRoot_)), GTK_EVENT_CONTROLLER(g_object_ref(renameAway_))};
+        g_signal_handlers_disconnect_by_data(renameAway_, this);
+        g_idle_add([](gpointer p) -> gboolean {
+            std::unique_ptr<Drop> d(static_cast<Drop *>(p));
+            if (gtk_event_controller_get_widget(d->c) == d->root) gtk_widget_remove_controller(d->root, d->c);
+            g_object_unref(d->c);
+            g_object_unref(d->root);
+            return G_SOURCE_REMOVE;
+        }, d);
+    }
+    renameAway_ = nullptr;
+    g_clear_weak_pointer(&renameRoot_);
 }
 
 void ItemView::finishRename(bool commit)
@@ -1627,6 +1674,7 @@ void ItemView::finishRename(bool commit)
     auto done = std::move(renameDone_);
     renameDone_ = nullptr;
     g_clear_weak_pointer(&renameItem_);
+    dropRenameAway();
     gtk_widget_unparent(e);
     gtk_widget_grab_focus(w_);
     gtk_widget_queue_allocate(w_);
@@ -1860,6 +1908,15 @@ void ItemView::setupControllers()
     g_signal_connect(motion, "motion", CB([](GtkEventControllerMotion *, double x, double y, gpointer p) {
         auto *v = static_cast<ItemView *>(p);
         if (!v->sel_) return;
+        if (v->mode_ == 2) {
+            // Show that the edge of a column can be dragged.
+            bool edge = v->resizeColumn_ >= 0 || (y < v->headerHeight() && v->columnBoundaryAt(x) >= 0);
+            if (edge != v->resizeCursor_) {
+                v->resizeCursor_ = edge;
+                if (edge) gtk_widget_set_cursor_from_name(v->w_, "col-resize");
+                else gtk_widget_set_cursor(v->w_, nullptr);
+            }
+        }
         int pos = v->itemAt(x, y);
         BelugaItem *item = pos >= 0 ? item_at(G_LIST_MODEL(v->sel_), pos) : nullptr;
         if (item == v->hover_) return;

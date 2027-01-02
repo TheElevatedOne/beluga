@@ -696,9 +696,6 @@ msgstr "Andere toepassing…"
 msgid "Open With"
 msgstr "Openen met"
 
-msgid "Empty Trash"
-msgstr "Prullenbak legen"
-
 msgid "Add Network Location…"
 msgstr "Netwerklocatie toevoegen…"
 
@@ -710,6 +707,9 @@ msgstr "Sorteren op"
 
 msgid "View Mode"
 msgstr "Weergavemodus"
+
+msgid "Empty Trash"
+msgstr "Prullenbak legen"
 
 msgid "Remember View for This Folder"
 msgstr "Weergave voor deze map onthouden"
@@ -741,11 +741,11 @@ msgstr "Openen in Beluga"
 msgid "Open Containing Folder"
 msgstr "De map openen waarin het zich bevindt"
 
-msgid "Paste into Folder"
-msgstr "In map plakken"
-
 msgid "Show Target"
 msgstr "Doel tonen"
+
+msgid "Paste into Folder"
+msgstr "In map plakken"
 
 msgid "Close"
 msgstr "Sluiten"
@@ -1663,26 +1663,21 @@ msgstr "Het apparaat kan niet worden aangekoppeld: %s"
 msgid "Mount"
 msgstr "Aankoppelen"
 
-msgid "Show"
-msgstr "Tonen"
+msgid "Edit…"
+msgstr "Bewerken…"
 
 msgid "Hide"
 msgstr "Verbergen"
 
-msgid "Edit…"
-msgstr "Bewerken…"
-
-msgid "Hide Section"
-msgstr "Sectie verbergen"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Sectie '%s' verbergen"
 
 msgid "Add Entry…"
 msgstr "Item toevoegen…"
 
 msgid "Configure Sections…"
 msgstr "Secties instellen…"
-
-msgid "Hide Hidden Entries"
-msgstr "Verborgen items verbergen"
 
 msgid "Show All Entries"
 msgstr "Alle items tonen"

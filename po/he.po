@@ -708,9 +708,6 @@ msgstr "יישום אחר…"
 msgid "Open With"
 msgstr "פתיחה עם"
 
-msgid "Empty Trash"
-msgstr "פינוי האשפה"
-
 msgid "Add Network Location…"
 msgstr "הוספת מיקום רשת…"
 
@@ -722,6 +719,9 @@ msgstr "מיון לפי"
 
 msgid "View Mode"
 msgstr "מצב תצוגה"
+
+msgid "Empty Trash"
+msgstr "פינוי האשפה"
 
 msgid "Remember View for This Folder"
 msgstr "לזכור את התצוגה עבור תיקייה זו"
@@ -753,11 +753,11 @@ msgstr "פתיחה ב־Beluga"
 msgid "Open Containing Folder"
 msgstr "פתיחת התיקייה המכיל"
 
-msgid "Paste into Folder"
-msgstr "הדבקה לתיקייה"
-
 msgid "Show Target"
 msgstr "הצגת יעד"
+
+msgid "Paste into Folder"
+msgstr "הדבקה לתיקייה"
 
 msgid "Close"
 msgstr "סגירה"
@@ -1683,26 +1683,21 @@ msgstr "לא ניתן לעגן את ההתקן: %s"
 msgid "Mount"
 msgstr "עיגון"
 
-msgid "Show"
-msgstr "הצגה"
+msgid "Edit…"
+msgstr "עריכה…"
 
 msgid "Hide"
 msgstr "הסתרה"
 
-msgid "Edit…"
-msgstr "עריכה…"
-
-msgid "Hide Section"
-msgstr "הסתרת אזור"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "הסתרת האזור ‚%s’"
 
 msgid "Add Entry…"
 msgstr "הוספת רשומה…"
 
 msgid "Configure Sections…"
 msgstr "הגדרת מקטעים…"
-
-msgid "Hide Hidden Entries"
-msgstr "הסתרת רשומות מוסתרות"
 
 msgid "Show All Entries"
 msgstr "הצגת כל הרשומות"

@@ -711,9 +711,6 @@ msgstr "Autre application…"
 msgid "Open With"
 msgstr "Ouvrir avec"
 
-msgid "Empty Trash"
-msgstr "Vider la corbeille"
-
 msgid "Add Network Location…"
 msgstr "Ajouter un emplacement réseau…"
 
@@ -725,6 +722,9 @@ msgstr "Trier par"
 
 msgid "View Mode"
 msgstr "Type d'affichage"
+
+msgid "Empty Trash"
+msgstr "Vider la corbeille"
 
 msgid "Remember View for This Folder"
 msgstr "Mémoriser l'affichage de ce dossier"
@@ -756,11 +756,11 @@ msgstr "Ouvrir dans Beluga"
 msgid "Open Containing Folder"
 msgstr "Ouvrir le dossier contenant"
 
-msgid "Paste into Folder"
-msgstr "Coller dans le dossier"
-
 msgid "Show Target"
 msgstr "Afficher à la cible"
+
+msgid "Paste into Folder"
+msgstr "Coller dans le dossier"
 
 msgid "Close"
 msgstr "Fermer"
@@ -1678,26 +1678,21 @@ msgstr "Impossible de monter le périphérique : %s"
 msgid "Mount"
 msgstr "Monter"
 
-msgid "Show"
-msgstr "Afficher"
+msgid "Edit…"
+msgstr "Modifier…"
 
 msgid "Hide"
 msgstr "Masquer"
 
-msgid "Edit…"
-msgstr "Modifier…"
-
-msgid "Hide Section"
-msgstr "Masquer la section"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Masquer la section « %s »"
 
 msgid "Add Entry…"
 msgstr "Ajouter une entrée…"
 
 msgid "Configure Sections…"
 msgstr "Configurer les sections…"
-
-msgid "Hide Hidden Entries"
-msgstr "Masquer les entrées cachées"
 
 msgid "Show All Entries"
 msgstr "Afficher toutes les entrées"

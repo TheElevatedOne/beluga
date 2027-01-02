@@ -15,6 +15,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <map>
 #include <memory>
 #include <thread>
 
@@ -679,6 +680,135 @@ struct Prefs {
     std::vector<GtkWidget *> rows;
 };
 
+// ---- the search also hides the settings that do not match, inside the pages ----------------------
+
+// All the text a widget shows: labels, check boxes, buttons and the choices of a drop-down.
+void collect_text(GtkWidget *w, std::string &out)
+{
+    if (GTK_IS_LABEL(w)) {
+        out += std::string(" ") + gtk_label_get_text(GTK_LABEL(w));
+        return;
+    }
+    if (GTK_IS_DROP_DOWN(w)) {
+        GListModel *m = gtk_drop_down_get_model(GTK_DROP_DOWN(w));
+        if (m && GTK_IS_STRING_LIST(m))
+            for (guint i = 0; i < g_list_model_get_n_items(m); ++i)
+                out += std::string(" ") + gtk_string_list_get_string(GTK_STRING_LIST(m), i);
+        return;
+    }
+    for (GtkWidget *c = gtk_widget_get_first_child(w); c; c = gtk_widget_get_next_sibling(c)) collect_text(c, out);
+}
+
+bool text_has(const std::string &text, const std::string &q)
+{
+    return take(g_utf8_casefold(text.c_str(), -1)).find(q) != std::string::npos;
+}
+
+// Shows the rows of one form that match q (all of them when `all`); returns how many settings are left.
+// A label on the left stands for the rows up to the next label, a title for the rows up to the next title.
+int filter_form(GtkWidget *grid, const std::string &q, bool all)
+{
+    struct Row {
+        std::vector<GtkWidget *> widgets;
+        std::string text;
+        bool title = false, gap = false, note = false, labelled = false, show = false;
+    };
+    std::map<int, Row> byRow;
+    for (GtkWidget *c = gtk_widget_get_first_child(grid); c; c = gtk_widget_get_next_sibling(c)) {
+        int col = 0, row = 0, w = 1, h = 1;
+        gtk_grid_query_child(GTK_GRID(grid), c, &col, &row, &w, &h);
+        Row &r = byRow[row];
+        r.widgets.push_back(c);
+        collect_text(c, r.text);
+        if (w >= 2 && gtk_widget_has_css_class(c, "heading")) r.title = true;
+        else if (w >= 2 && GTK_IS_BOX(c) && !gtk_widget_get_first_child(c)) r.gap = true;
+        else if (col == 0 && GTK_IS_LABEL(c)) r.labelled = true;
+        else if (GTK_IS_LABEL(c) && gtk_widget_has_css_class(c, "dim-label")) r.note = true;
+    }
+    std::vector<Row *> rows;
+    for (auto &kv : byRow) rows.push_back(&kv.second);
+
+    int shown = 0;
+    bool titleAll = false, groupAll = false, lastShown = false;
+    Row *titleRow = nullptr, *groupRow = nullptr, *lastGap = nullptr;
+    bool sinceGap = false;
+    for (Row *r : rows) {
+        if (r->title) {
+            titleRow = r;
+            titleAll = text_has(r->text, q);
+            groupRow = nullptr;
+            groupAll = lastShown = sinceGap = false;
+            lastGap = nullptr;
+            continue;
+        }
+        if (r->gap) {
+            // Kept between two shown rows only.
+            r->show = false;
+            lastGap = sinceGap ? r : nullptr;
+            sinceGap = false;
+            groupRow = nullptr;
+            groupAll = false;
+            continue;
+        }
+        if (r->labelled) {
+            groupRow = r;
+            groupAll = false;
+            for (GtkWidget *w : r->widgets) {
+                int col = 0, row = 0, cw = 1, ch = 1;
+                gtk_grid_query_child(GTK_GRID(grid), w, &col, &row, &cw, &ch);
+                if (col != 0) continue;
+                std::string t;
+                collect_text(w, t);
+                groupAll = text_has(t, q);
+            }
+        }
+        // A note explains the setting above it.
+        r->show = all || titleAll || groupAll || (r->note && !r->labelled ? lastShown : text_has(r->text, q));
+        lastShown = r->show;
+        if (!r->show) continue;
+        ++shown;
+        if (groupRow) groupRow->show = true;
+        if (titleRow) titleRow->show = true;
+        if (lastGap) lastGap->show = true;
+        lastGap = nullptr;
+        sinceGap = true;
+    }
+    for (Row *r : rows)
+        for (GtkWidget *w : r->widgets) gtk_widget_set_visible(w, r->show);
+    return shown;
+}
+
+// Every form below w; a tab of a notebook whose form has nothing left is hidden.
+int filter_forms(GtkWidget *w, const std::string &q, bool all)
+{
+    if (GTK_IS_GRID(w) && g_object_get_data(G_OBJECT(w), "beluga-scroll")) {
+        auto *scroll = static_cast<GtkWidget *>(g_object_get_data(G_OBJECT(w), "beluga-scroll"));
+        GtkWidget *nb = gtk_widget_get_ancestor(scroll, GTK_TYPE_NOTEBOOK);
+        bool tabAll = all;
+        if (nb && !tabAll) {
+            const char *tab = gtk_notebook_get_tab_label_text(GTK_NOTEBOOK(nb), scroll);
+            tabAll = tab && text_has(tab, q);
+        }
+        int n = filter_form(w, q, tabAll);
+        if (nb) gtk_widget_set_visible(scroll, n > 0 || tabAll);
+        return n;
+    }
+    int n = 0;
+    for (GtkWidget *c = gtk_widget_get_first_child(w); c; c = gtk_widget_get_next_sibling(c)) n += filter_forms(c, q, all);
+    if (GTK_IS_NOTEBOOK(w)) {
+        // Leave a hidden tab for the first one that is left.
+        GtkNotebook *nb = GTK_NOTEBOOK(w);
+        GtkWidget *cur = gtk_notebook_get_nth_page(nb, gtk_notebook_get_current_page(nb));
+        if (cur && !gtk_widget_get_visible(cur))
+            for (int i = 0; i < gtk_notebook_get_n_pages(nb); ++i)
+                if (gtk_widget_get_visible(gtk_notebook_get_nth_page(nb, i))) {
+                    gtk_notebook_set_current_page(nb, i);
+                    break;
+                }
+    }
+    return n;
+}
+
 GtkWidget *build(GtkWindow *parent, const std::string &startPage, int startTab);
 
 void close_prefs(GtkWidget *win, bool keep)
@@ -1234,7 +1364,7 @@ GtkWidget *build(GtkWindow *parent, const std::string &startPage, int startTab)
         gtk_stack_set_visible_child_name(GTK_STACK(P->stack), static_cast<const char *>(g_object_get_data(G_OBJECT(row), "beluga-page")));
         gtk_label_set_text(GTK_LABEL(P->title), static_cast<const char *>(g_object_get_data(G_OBJECT(row), "beluga-title")));
     }), P);
-    // The search shows only the pages that have a setting with those words.
+    // The search shows only the pages that have a setting with those words, and in them only those settings.
     g_signal_connect(search, "search-changed", CB([](GtkSearchEntry *e, gpointer p) {
         auto *P = static_cast<Prefs *>(p);
         std::string q = take(g_utf8_casefold(gtk_editable_get_text(GTK_EDITABLE(e)), -1));
@@ -1242,6 +1372,10 @@ GtkWidget *build(GtkWindow *parent, const std::string &startPage, int startTab)
         for (size_t i = 0; i < P->rows.size(); ++i) {
             bool show = q.empty() || P->words[i].second.find(q) != std::string::npos;
             gtk_widget_set_visible(P->rows[i], show);
+            // Inside the page only the settings that match stay, unless the page's own name was searched for.
+            const char *pageTitle = static_cast<const char *>(g_object_get_data(G_OBJECT(P->rows[i]), "beluga-title"));
+            if (GtkWidget *page = gtk_stack_get_child_by_name(GTK_STACK(P->stack), P->words[i].first.c_str()))
+                filter_forms(page, q, q.empty() || !show || text_has(pageTitle ? pageTitle : "", q));
             if (show && !firstShown) firstShown = GTK_LIST_BOX_ROW(P->rows[i]);
         }
         GtkListBoxRow *sel = gtk_list_box_get_selected_row(GTK_LIST_BOX(P->side));

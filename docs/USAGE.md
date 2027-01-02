@@ -124,7 +124,8 @@ settings of your folders or Beluga's own settings.
 
 ## Folder views
 
-All folders share one view style (mode, zoom, sorting, columns, hidden files). **View → Remember View for This
+All folders share one view style (mode, zoom, sorting, columns, hidden files). Each view mode keeps its own zoom
+level. **View → Remember View for This
 Folder** gives a folder its own; it is saved in the `[Beluga]` group of the folder's `.directory` file, so it stays
 with the folder when you move, copy or sync it. Dolphin's `[Dolphin]` group and folder icons (`[Desktop Entry]`) in
 the same file are left alone. Folders where `.directory` can't be written (read only, remote, inside archives) and

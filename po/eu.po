@@ -698,9 +698,6 @@ msgstr "Beste aplikazio batzuk…"
 msgid "Open With"
 msgstr "Ireki honekin"
 
-msgid "Empty Trash"
-msgstr "Hustu zakarrontzia"
-
 msgid "Add Network Location…"
 msgstr "Gehitu sareko kokalekua…"
 
@@ -712,6 +709,9 @@ msgstr "Sailkatu honen arabera"
 
 msgid "View Mode"
 msgstr "Ikuspegi modua"
+
+msgid "Empty Trash"
+msgstr "Hustu zakarrontzia"
 
 msgid "Remember View for This Folder"
 msgstr "Gogoratu karpeta honen ikuspegia"
@@ -743,11 +743,11 @@ msgstr "Ireki Belugan"
 msgid "Open Containing Folder"
 msgstr "Ireki hau barnean duen karpeta"
 
-msgid "Paste into Folder"
-msgstr "Itsatsi karpetan"
-
 msgid "Show Target"
 msgstr "Erakutsi jomuga"
+
+msgid "Paste into Folder"
+msgstr "Itsatsi karpetan"
 
 msgid "Close"
 msgstr "Itxi"
@@ -1665,26 +1665,21 @@ msgstr "Ezin izan da gailua muntatu: %s"
 msgid "Mount"
 msgstr "Muntatu"
 
-msgid "Show"
-msgstr "Erakutsi"
+msgid "Edit…"
+msgstr "Editatu…"
 
 msgid "Hide"
 msgstr "Ezkutatu"
 
-msgid "Edit…"
-msgstr "Editatu…"
-
-msgid "Hide Section"
-msgstr "Ezkutatu Atala"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Ezkutatu '%s' atala"
 
 msgid "Add Entry…"
 msgstr "Gehitu Sarrera…"
 
 msgid "Configure Sections…"
 msgstr "Konfiguratu atalak…"
-
-msgid "Hide Hidden Entries"
-msgstr "Ezkutatu ezkutuko sarrerak"
 
 msgid "Show All Entries"
 msgstr "Erakutsi sarrera guztiak"

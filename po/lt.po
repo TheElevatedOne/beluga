@@ -707,9 +707,6 @@ msgstr "Kita programa…"
 msgid "Open With"
 msgstr "Atverti naudojant"
 
-msgid "Empty Trash"
-msgstr "Išvalyti šiukšlinę"
-
 msgid "Add Network Location…"
 msgstr "Pridėti tinklo vietą…"
 
@@ -721,6 +718,9 @@ msgstr "Rikiuoti pagal"
 
 msgid "View Mode"
 msgstr "Rodinio veiksena"
+
+msgid "Empty Trash"
+msgstr "Išvalyti šiukšlinę"
 
 msgid "Remember View for This Folder"
 msgstr "Įsiminti šio aplanko rodinį"
@@ -752,11 +752,11 @@ msgstr "Atverti Beluga"
 msgid "Open Containing Folder"
 msgstr "Atverti vidinį aplanką"
 
-msgid "Paste into Folder"
-msgstr "Įdėti į aplanką"
-
 msgid "Show Target"
 msgstr "Rodyti paskirtį"
+
+msgid "Paste into Folder"
+msgstr "Įdėti į aplanką"
 
 msgid "Close"
 msgstr "Užverti"
@@ -1682,26 +1682,21 @@ msgstr "Nepavyko prijungti įrenginio: %s"
 msgid "Mount"
 msgstr "Prijungti"
 
-msgid "Show"
-msgstr "Rodyti"
+msgid "Edit…"
+msgstr "Taisyti…"
 
 msgid "Hide"
 msgstr "Slėpti"
 
-msgid "Edit…"
-msgstr "Taisyti…"
-
-msgid "Hide Section"
-msgstr "Slėpti skyrių"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Slėpti skyrių „%s“"
 
 msgid "Add Entry…"
 msgstr "Pridėti įrašą…"
 
 msgid "Configure Sections…"
 msgstr "Konfigūruoti skyrius…"
-
-msgid "Hide Hidden Entries"
-msgstr "Slėpti paslėptus įrašus"
 
 msgid "Show All Entries"
 msgstr "Rodyti visus įrašus"

@@ -235,6 +235,17 @@ GtkWidget *action_image(const char *const *names)
     return img;
 }
 
+GtkWidget *action_image(GIcon *icon)
+{
+    GtkWidget *img = gtk_image_new();
+    g_object_set_data_full(G_OBJECT(img), "beluga-action-icon", g_object_ref(icon), g_object_unref);
+    fill_action_image(GTK_IMAGE(img));
+    GtkIconTheme *theme = gtk_icon_theme_get_for_display(gtk_widget_get_display(img));
+    g_signal_connect_object(theme, "changed", G_CALLBACK(+[](GtkIconTheme *, gpointer image) { fill_action_image(GTK_IMAGE(image)); }),
+                            img, GConnectFlags(0));
+    return img;
+}
+
 GtkWidget *action_image(const char *name)
 {
     const char *names[] = {name, nullptr};

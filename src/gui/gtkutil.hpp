@@ -34,6 +34,7 @@ inline GdkTexture *texture_from_pixbuf(GdkPixbuf *p)
 // so on other colour schemes they look disabled. Those icons are drawn in the widget's own text colour here.
 GtkWidget *action_image(const char *const *names);
 GtkWidget *action_image(const char *name);
+GtkWidget *action_image(GIcon *icon);
 
 // Sets a window's content. GTK repaints only the parts of a window whose render nodes changed, and with hinted
 // fonts a row of text pixels can lie just outside its node: descenders of g, j, p, q, y stayed behind after a file

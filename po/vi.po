@@ -690,9 +690,6 @@ msgstr "Ứng dụng khác…"
 msgid "Open With"
 msgstr "Mở bằng"
 
-msgid "Empty Trash"
-msgstr "Đổ rác"
-
 msgid "Add Network Location…"
 msgstr "Thêm vị trí mạng…"
 
@@ -704,6 +701,9 @@ msgstr "Sắp xếp theo"
 
 msgid "View Mode"
 msgstr "Chế độ xem"
+
+msgid "Empty Trash"
+msgstr "Đổ rác"
 
 msgid "Remember View for This Folder"
 msgstr "Nhớ kiểu xem cho thư mục này"
@@ -735,11 +735,11 @@ msgstr "Mở trong Beluga"
 msgid "Open Containing Folder"
 msgstr "Mở thư mục chứa"
 
-msgid "Paste into Folder"
-msgstr "Dán vào thư mục"
-
 msgid "Show Target"
 msgstr "Hiện đích"
+
+msgid "Paste into Folder"
+msgstr "Dán vào thư mục"
 
 msgid "Close"
 msgstr "Đóng"
@@ -1653,26 +1653,21 @@ msgstr "Không thể gắn thiết bị: %s"
 msgid "Mount"
 msgstr "Gắn kết"
 
-msgid "Show"
-msgstr "Hiện"
+msgid "Edit…"
+msgstr "Sửa…"
 
 msgid "Hide"
 msgstr "Ẩn"
 
-msgid "Edit…"
-msgstr "Sửa…"
-
-msgid "Hide Section"
-msgstr "Ẩn khu vực"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Ẩn khu vực '%s'"
 
 msgid "Add Entry…"
 msgstr "Thêm mục…"
 
 msgid "Configure Sections…"
 msgstr "Cấu hình các phần…"
-
-msgid "Hide Hidden Entries"
-msgstr "Ẩn các mục bị ẩn"
 
 msgid "Show All Entries"
 msgstr "Hiện tất cả các mục"

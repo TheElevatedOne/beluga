@@ -191,7 +191,8 @@ void PlacesPanel::rebuild()
     list_box_remove_rows(GTK_LIST_BOX(list_));
     const Settings &s = settings();
     auto hiddenSection = [&](PlaceSection sec) {
-        return std::find(s.hiddenPlaceSections.begin(), s.hiddenPlaceSections.end(), section_id(sec)) != s.hiddenPlaceSections.end();
+        return !s.showHiddenPlaces
+            && std::find(s.hiddenPlaceSections.begin(), s.hiddenPlaceSections.end(), section_id(sec)) != s.hiddenPlaceSections.end();
     };
     int iconSize = s.placesIconSize > 0 ? s.placesIconSize : 22;
 
@@ -476,10 +477,25 @@ void PlacesPanel::showMenu(GtkListBoxRow *row, double x, double y)
     RowData *d = row_data(row);
     menuKey_ = d ? d->key : std::string();
     GSimpleActionGroup *group = g_simple_action_group_new();
-    static const char *names[] = {"open-new-tab", "open-new-window", "edit", "remove", "hide", "show-all", "hide-section",
+    static const char *names[] = {"open-new-tab", "open-new-window", "open-split", "edit", "remove", "hide", "show-all", "hide-section",
                                   "add", "mount", "unmount", "eject", "empty-trash", "properties", "sections", nullptr};
+    // Entries with two states get a check mark instead of a label that changes.
+    const Settings &cfg = settings();
+    bool entryHidden = false, sectionHidden = false;
+    if (d) {
+        if (d->placeIndex >= 0) entryHidden = Places::instance().list()[d->placeIndex].hidden;
+        else if (const Device *dev = d->deviceId.empty() ? nullptr : DeviceManager::instance().find(d->deviceId))
+            entryHidden = std::find(cfg.hiddenDevices.begin(), cfg.hiddenDevices.end(), dev->key) != cfg.hiddenDevices.end();
+        for (PlaceSection sec : {PlaceSection::Places, PlaceSection::Remote, PlaceSection::Recent, PlaceSection::Search, PlaceSection::Devices})
+            if (d->section == section_title(sec))
+                sectionHidden = std::find(cfg.hiddenPlaceSections.begin(), cfg.hiddenPlaceSections.end(), section_id(sec)) != cfg.hiddenPlaceSections.end();
+    }
     for (int i = 0; names[i]; ++i) {
-        GSimpleAction *a = g_simple_action_new(names[i], nullptr);
+        std::string n = names[i];
+        GSimpleAction *a = n == "hide" ? g_simple_action_new_stateful(names[i], nullptr, g_variant_new_boolean(entryHidden))
+                         : n == "hide-section" ? g_simple_action_new_stateful(names[i], nullptr, g_variant_new_boolean(sectionHidden))
+                         : n == "show-all" ? g_simple_action_new_stateful(names[i], nullptr, g_variant_new_boolean(cfg.showHiddenPlaces))
+                         : g_simple_action_new(names[i], nullptr);
         g_object_set_data_full(G_OBJECT(a), "beluga-name", g_strdup(names[i]), g_free);
         g_signal_connect(a, "activate", CB([](GSimpleAction *a, GVariant *, gpointer p) {
             static_cast<PlacesPanel *>(p)->runRowAction(static_cast<const char *>(g_object_get_data(G_OBJECT(a), "beluga-name")));
@@ -497,37 +513,43 @@ void PlacesPanel::showMenu(GtkListBoxRow *row, double x, double y)
         g_object_unref(s);
         return s;
     };
+    auto add = [](GMenu *to, const char *label, const char *action, const char *icon) {
+        GMenuItem *mi = g_menu_item_new(label, action);
+        GIcon *i = g_themed_icon_new(icon);
+        g_menu_item_set_icon(mi, i);
+        g_object_unref(i);
+        g_menu_append_item(to, mi);
+        g_object_unref(mi);
+    };
+    // The order follows Dolphin's Places menu.
     if (d) {
         const Device *dev = d->deviceId.empty() ? nullptr : DeviceManager::instance().find(d->deviceId);
         GMenu *s = section();
         if (!d->uri.empty()) {
-            g_menu_append(s, _("Open in New Tab"), "places.open-new-tab");
-            g_menu_append(s, _("Open in New Window"), "places.open-new-window");
+            add(s, _("Open in New Tab"), "places.open-new-tab", "tab-new");
+            add(s, _("Open in New Window"), "places.open-new-window", "window-new");
+            if (onOpenInSplitView) add(s, _("Open in Split View"), "places.open-split", "view-split-left-right");
         }
-        if (is_trash_uri(d->uri)) g_menu_append(section(), _("Empty Trash"), "places.empty-trash");
+        if (!d->uri.empty() && !is_virtual_uri(d->uri)) add(s, _("Properties"), "places.properties", "document-properties");
+        if (is_trash_uri(d->uri)) add(section(), _("Empty Trash"), "places.empty-trash", "trash-empty");
         if (dev) {
             GMenu *ds = section();
-            if (dev->uri.empty()) g_menu_append(ds, dev->locked ? _("Unlock") : _("Mount"), "places.mount");
-            else if (dev->mountPath != "/" && dev->canUnmount) g_menu_append(ds, _("Unmount"), "places.unmount");
-            if (dev->removable || dev->canEject || dev->canPowerOff) g_menu_append(ds, _("Safely Remove"), "places.eject");
-            bool hidden = std::find(settings().hiddenDevices.begin(), settings().hiddenDevices.end(), dev->key) != settings().hiddenDevices.end();
-            g_menu_append(section(), hidden ? _("Show") : _("Hide"), "places.hide");
+            if (dev->uri.empty()) add(ds, dev->locked ? _("Unlock") : _("Mount"), "places.mount", "media-mount");
+            else if (dev->mountPath != "/" && dev->canUnmount) add(ds, _("Unmount"), "places.unmount", "media-eject");
+            if (dev->removable || dev->canEject || dev->canPowerOff) add(ds, _("Safely Remove"), "places.eject", "media-eject");
         }
+        GMenu *ps = section();
         if (d->placeIndex >= 0) {
-            GMenu *ps = section();
-            g_menu_append(ps, _("Edit…"), "places.edit");
-            g_menu_append(ps, _("Remove"), "places.remove");
-            const Place &p = Places::instance().list()[d->placeIndex];
-            g_menu_append(ps, p.hidden ? _("Show") : _("Hide"), "places.hide");
+            add(ps, _("Edit…"), "places.edit", "edit-entry");
+            add(ps, _("Remove"), "places.remove", "edit-delete");
         }
-        g_menu_append(section(), _("Hide Section"), "places.hide-section");
-        if (!d->uri.empty() && !is_virtual_uri(d->uri)) g_menu_append(section(), _("Properties"), "places.properties");
+        if (d->placeIndex >= 0 || dev) g_menu_append(ps, _("Hide"), "places.hide");
+        g_menu_append(ps, printf_str(_("Hide Section '%s'"), d->section.c_str()).c_str(), "places.hide-section");
     }
     GMenu *s = section();
-    g_menu_append(s, _("Add Entry…"), "places.add");
-    g_menu_append(s, _("Configure Sections…"), "places.sections");
-    g_menu_append(s, settings().showHiddenPlaces || !settings().hiddenPlaceSections.empty() ? _("Hide Hidden Entries") : _("Show All Entries"),
-                  "places.show-all");
+    add(s, _("Add Entry…"), "places.add", "list-add");
+    add(s, _("Configure Sections…"), "places.sections", "configure");
+    g_menu_append(s, _("Show All Entries"), "places.show-all");
     // The menu hangs off the scrolled window, not the list box: GtkListBox can't remove a child that
     // isn't a row, so rebuilding or disposing it with the menu attached loops forever.
     graphene_point_t in = GRAPHENE_POINT_INIT((float)x, (float)y), pt = in;
@@ -598,13 +620,7 @@ void PlacesPanel::runRowAction(const std::string &action)
         return;
     }
     if (action == "show-all") {
-        bool showing = s.showHiddenPlaces || !s.hiddenPlaceSections.empty();
-        s.showHiddenPlaces = !showing;
-        if (showing) {
-            s.showHiddenPlaces = false;
-        } else {
-            s.hiddenPlaceSections.clear();
-        }
+        s.showHiddenPlaces = !s.showHiddenPlaces;
         s.save();
         notify_settings_changed();
         return;
@@ -616,6 +632,7 @@ void PlacesPanel::runRowAction(const std::string &action)
     std::string sectionTitle = d->section;
     if (action == "open-new-tab" && onOpenInNewTab) onOpenInNewTab(uri);
     else if (action == "open-new-window" && onOpenInNewWindow) onOpenInNewWindow(uri);
+    else if (action == "open-split" && onOpenInSplitView) onOpenInSplitView(uri);
     else if (action == "properties" && onProperties) onProperties(uri);
     else if (action == "empty-trash") {
         auto run = [] { FileJob::emptyTrash()->start(); };
@@ -639,7 +656,11 @@ void PlacesPanel::runRowAction(const std::string &action)
         }
     } else if (action == "hide-section") {
         for (PlaceSection sec : {PlaceSection::Places, PlaceSection::Remote, PlaceSection::Recent, PlaceSection::Search, PlaceSection::Devices})
-            if (sectionTitle == section_title(sec)) s.hiddenPlaceSections.push_back(section_id(sec));
+            if (sectionTitle == section_title(sec)) {
+                auto it = std::find(s.hiddenPlaceSections.begin(), s.hiddenPlaceSections.end(), section_id(sec));
+                if (it == s.hiddenPlaceSections.end()) s.hiddenPlaceSections.push_back(section_id(sec));
+                else s.hiddenPlaceSections.erase(it);
+            }
         s.save();
         notify_settings_changed();
     } else if (action == "mount") {

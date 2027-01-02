@@ -689,9 +689,6 @@ msgstr "အခြားအပ္ပလီကေးရှင်း…"
 msgid "Open With"
 msgstr "Oဖြင့်ဖွင့်ရန်"
 
-msgid "Empty Trash"
-msgstr "အမှိုက်ပုံးရှင်း"
-
 msgid "Add Network Location…"
 msgstr "ကွန်ရက်တည်နေရာ ထည့်ရန်…"
 
@@ -703,6 +700,9 @@ msgstr "ဖြင့်စီမည်"
 
 msgid "View Mode"
 msgstr "မြင်ကွင်းထုံးနည်း"
+
+msgid "Empty Trash"
+msgstr "အမှိုက်ပုံးရှင်း"
 
 msgid "Remember View for This Folder"
 msgstr "ဤဖိုဒါအတွက် မြင်ကွင်းကို မှတ်ထားရန်"
@@ -734,11 +734,11 @@ msgstr "Beluga တွင် ဖွင့်ရန်"
 msgid "Open Containing Folder"
 msgstr "ဖိုင်ပါဝင်သောဖိုင်တွဲကို ဖွင့်မည်"
 
-msgid "Paste into Folder"
-msgstr "ဖိုဒါထဲသို့ ကူးထည့်ရန်"
-
 msgid "Show Target"
 msgstr "ဦိးတည်ပစ်မှတ် ပြမည်"
+
+msgid "Paste into Folder"
+msgstr "ဖိုဒါထဲသို့ ကူးထည့်ရန်"
 
 msgid "Close"
 msgstr "ပိတ်မည်"
@@ -1652,26 +1652,21 @@ msgstr "စက်ပစ္စည်းကို တပ်ဆင်၍မရပ�
 msgid "Mount"
 msgstr "တပ်ဆင်"
 
-msgid "Show"
-msgstr "ပြရန်"
+msgid "Edit…"
+msgstr "တည်းဖြတ်…"
 
 msgid "Hide"
 msgstr "Hဖွက်မည်"
 
-msgid "Edit…"
-msgstr "တည်းဖြတ်…"
-
-msgid "Hide Section"
-msgstr "အပိုင်းဖွက်ရန်"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "'%s'အပိုင်းဖွက်ရန်"
 
 msgid "Add Entry…"
 msgstr "စာရင်းမှတ်ချက်ထည့်မည်…"
 
 msgid "Configure Sections…"
 msgstr "အပိုင်းများ ပြင်ဆင်ရန်…"
-
-msgid "Hide Hidden Entries"
-msgstr "ဝှက်ထားသော ထည့်သွင်းချက်များကို ဝှက်ရန်"
 
 msgid "Show All Entries"
 msgstr "Sစာရင်းမှတ်ချက်များအားလုံးပြမည်"

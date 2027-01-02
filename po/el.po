@@ -707,9 +707,6 @@ msgstr "Άλλη εφαρμογή…"
 msgid "Open With"
 msgstr "Άνοιγμα με"
 
-msgid "Empty Trash"
-msgstr "Άδειασμα απορριμμάτων"
-
 msgid "Add Network Location…"
 msgstr "Προσθήκη τοποθεσίας δικτύου…"
 
@@ -721,6 +718,9 @@ msgstr "Ταξινόμηση κατά"
 
 msgid "View Mode"
 msgstr "Τύπος προβολής"
+
+msgid "Empty Trash"
+msgstr "Άδειασμα απορριμμάτων"
 
 msgid "Remember View for This Folder"
 msgstr "Απομνημόνευση της προβολής για αυτόν τον φάκελο"
@@ -752,11 +752,11 @@ msgstr "Άνοιγμα στο Beluga"
 msgid "Open Containing Folder"
 msgstr "Άνοιγμα περιέχοντος φακέλου"
 
-msgid "Paste into Folder"
-msgstr "Επικόλληση στον φάκελο"
-
 msgid "Show Target"
 msgstr "Εμφάνιση προορισμού"
+
+msgid "Paste into Folder"
+msgstr "Επικόλληση στον φάκελο"
 
 msgid "Close"
 msgstr "Κλείσιμο"
@@ -1674,26 +1674,21 @@ msgstr "Δεν ήταν δυνατή η προσάρτηση της συσκευ
 msgid "Mount"
 msgstr "Προσάρτηση"
 
-msgid "Show"
-msgstr "Προβολή"
+msgid "Edit…"
+msgstr "Επεξεργασία…"
 
 msgid "Hide"
 msgstr "Απόκρυψη"
 
-msgid "Edit…"
-msgstr "Επεξεργασία…"
-
-msgid "Hide Section"
-msgstr "Απόκρυψη τμήματος"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Απόκρυψη τμήματος '%s'"
 
 msgid "Add Entry…"
 msgstr "Προσθήκη καταχώρησης…"
 
 msgid "Configure Sections…"
 msgstr "Διαμόρφωση ενοτήτων…"
-
-msgid "Hide Hidden Entries"
-msgstr "Απόκρυψη κρυφών καταχωρίσεων"
 
 msgid "Show All Entries"
 msgstr "Εμφάνιση όλων των καταχωρήσεων"

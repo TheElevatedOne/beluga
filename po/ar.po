@@ -718,9 +718,6 @@ msgstr "تطبيق آخر…"
 msgid "Open With"
 msgstr "افتح في"
 
-msgid "Empty Trash"
-msgstr "أفرغ المهملات"
-
 msgid "Add Network Location…"
 msgstr "إضافة موقع شبكي…"
 
@@ -732,6 +729,9 @@ msgstr "افرز حسب"
 
 msgid "View Mode"
 msgstr "وضع العرض"
+
+msgid "Empty Trash"
+msgstr "أفرغ المهملات"
 
 msgid "Remember View for This Folder"
 msgstr "تذكّر العرض لهذا المجلد"
@@ -763,11 +763,11 @@ msgstr "افتح في Beluga"
 msgid "Open Containing Folder"
 msgstr "افتح المجلد الحاوي"
 
-msgid "Paste into Folder"
-msgstr "ألصق في المجلد"
-
 msgid "Show Target"
 msgstr "اظهر المقصد"
+
+msgid "Paste into Folder"
+msgstr "ألصق في المجلد"
 
 msgid "Close"
 msgstr "أغلق"
@@ -1701,26 +1701,21 @@ msgstr "تعذّر وصل الجهاز: %s"
 msgid "Mount"
 msgstr "صِل"
 
-msgid "Show"
-msgstr "اعرض"
+msgid "Edit…"
+msgstr "حرّر…"
 
 msgid "Hide"
 msgstr "أخفِ"
 
-msgid "Edit…"
-msgstr "حرّر…"
-
-msgid "Hide Section"
-msgstr "أخفِ القسم"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "أخفِ قسم '%s'"
 
 msgid "Add Entry…"
 msgstr "أضف مدخلة…"
 
 msgid "Configure Sections…"
 msgstr "اضبط الأقسام…"
-
-msgid "Hide Hidden Entries"
-msgstr "أخفِ المدخلات المخفية"
 
 msgid "Show All Entries"
 msgstr "اعرض كلّ المدخلات"

@@ -701,9 +701,6 @@ msgstr "Inšaja prahrama…"
 msgid "Open With"
 msgstr "Adkryć z dapamohaj"
 
-msgid "Empty Trash"
-msgstr "Ačyscić smietnicu"
-
 msgid "Add Network Location…"
 msgstr "Dadać sietkavaje miesca…"
 
@@ -715,6 +712,9 @@ msgstr "Sartavannie"
 
 msgid "View Mode"
 msgstr "Režym vyhliadu"
+
+msgid "Empty Trash"
+msgstr "Ačyscić smietnicu"
 
 msgid "Remember View for This Folder"
 msgstr "Zapomnić vyhlad dla hetaha kataloha"
@@ -746,11 +746,11 @@ msgstr "Adkryć u Beluga"
 msgid "Open Containing Folder"
 msgstr "Adkryć kataloh zmiesciva"
 
-msgid "Paste into Folder"
-msgstr "Ustavić u kataloh"
-
 msgid "Show Target"
 msgstr "Pakazać metu"
+
+msgid "Paste into Folder"
+msgstr "Ustavić u kataloh"
 
 msgid "Close"
 msgstr "Zakryć"
@@ -1676,26 +1676,21 @@ msgstr "Nie ŭdalosia prymantavać pryladu: %s"
 msgid "Mount"
 msgstr "Prymantavać"
 
-msgid "Show"
-msgstr "Pakazać"
+msgid "Edit…"
+msgstr "Redahavannie…"
 
 msgid "Hide"
 msgstr "Schavać"
 
-msgid "Edit…"
-msgstr "Redahavannie…"
-
-msgid "Hide Section"
-msgstr "Schavać razdziel"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Schavać razdziel '%s'"
 
 msgid "Add Entry…"
 msgstr "Dadać zapis…"
 
 msgid "Configure Sections…"
 msgstr "Naladzić razdziely…"
-
-msgid "Hide Hidden Entries"
-msgstr "Chavać schavanyja zapisy"
 
 msgid "Show All Entries"
 msgstr "Pakazać usie zapisy"

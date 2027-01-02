@@ -704,9 +704,6 @@ msgstr "Cita programma…"
 msgid "Open With"
 msgstr "Atvērt ar"
 
-msgid "Empty Trash"
-msgstr "Iztukšot atkritni"
-
 msgid "Add Network Location…"
 msgstr "Pievienot tīkla vietu…"
 
@@ -718,6 +715,9 @@ msgstr "Kārtot pēc"
 
 msgid "View Mode"
 msgstr "Skata režīms"
+
+msgid "Empty Trash"
+msgstr "Iztukšot atkritni"
 
 msgid "Remember View for This Folder"
 msgstr "Atcerēties šīs mapes skatu"
@@ -749,11 +749,11 @@ msgstr "Atvērt ar Beluga"
 msgid "Open Containing Folder"
 msgstr "Atvērt saturošo mapi"
 
-msgid "Paste into Folder"
-msgstr "Ielīmēt mapē"
-
 msgid "Show Target"
 msgstr "Rādīt mērķi"
+
+msgid "Paste into Folder"
+msgstr "Ielīmēt mapē"
 
 msgid "Close"
 msgstr "Aizvērt"
@@ -1675,26 +1675,21 @@ msgstr "Neizdevās montēt ierīci: %s"
 msgid "Mount"
 msgstr "Piemontēt"
 
-msgid "Show"
-msgstr "Rādīt"
+msgid "Edit…"
+msgstr "Rediģēt…"
 
 msgid "Hide"
 msgstr "Slēpt"
 
-msgid "Edit…"
-msgstr "Rediģēt…"
-
-msgid "Hide Section"
-msgstr "Slēpt sadaļu"
+#, c-format
+msgid "Hide Section '%s'"
+msgstr "Slēpt sadaļu „%s“"
 
 msgid "Add Entry…"
 msgstr "Pievienot ierakstu…"
 
 msgid "Configure Sections…"
 msgstr "Konfigurēt sadaļas…"
-
-msgid "Hide Hidden Entries"
-msgstr "Slēpt slēptos ierakstus"
 
 msgid "Show All Entries"
 msgstr "Parādīt visus ierakstus"
