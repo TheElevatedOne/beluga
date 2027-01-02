@@ -3,6 +3,7 @@
 // folder and, with --screenshots DIR, renders the main window in each view mode to PNG.
 // Everything runs in a throwaway profile (XDG dirs point into the temporary folder), so
 // the user's settings, places and trash are never touched.
+#include "customactions.hpp"
 #include "app.hpp"
 #include "archive.hpp"
 #include "batchrename.hpp"
@@ -1053,7 +1054,9 @@ void gui_tests(GtkApplication *app)
         }
         // Context menus fit a 1080p screen (with a bar) without scrolling: the longest ones, for a file and a folder.
         bool scrolls = false;
+        std::vector<std::string> menuTexts;   // the entries of the menu opened last
         auto menuHeight = [&](const char *name, const char *shot) {
+            menuTexts.clear();
             w->activeView()->selectUris({file_uri(F(name).get())});
             wait_ms(200);
             w->showContextMenu(w->activeContainer(), 0, 40, 40);
@@ -1064,6 +1067,12 @@ void gui_tests(GtkApplication *app)
                     gtk_widget_measure(c, GTK_ORIENTATION_VERTICAL, -1, nullptr, &nat, nullptr, nullptr);
                     // Rows that are cut off show as a scroll range larger than the visible page.
                     std::function<void(GtkWidget *)> walk = [&](GtkWidget *x) {
+                        if (!strcmp(G_OBJECT_TYPE_NAME(x), "GtkModelButton")) {
+                            char *text = nullptr;
+                            g_object_get(x, "text", &text, nullptr);
+                            if (text) menuTexts.push_back(text);
+                            g_free(text);
+                        }
                         if (GTK_IS_SCROLLED_WINDOW(x) && gtk_widget_get_mapped(x)) {
                             GtkAdjustment *a = gtk_scrolled_window_get_vadjustment(GTK_SCROLLED_WINDOW(x));
                             if (gtk_adjustment_get_upper(a) > gtk_adjustment_get_page_size(a) + 0.5) scrolls = true;
@@ -1080,6 +1089,25 @@ void gui_tests(GtkApplication *app)
         int fileMenu = menuHeight("picture.png", "13-menu-file"), folderMenu = menuHeight("Folder 1", "13-menu-folder");
         check(fileMenu > 0 && folderMenu > 0 && fileMenu <= 600 && folderMenu <= 600 && !scrolls,
               printf_str("context menus fit without scrolling (file %d px, folder %d px)", fileMenu, folderMenu));
+        {
+            // Entries can be taken out of the menu (Configure Beluga › Context Menu), and come back.
+            auto has = [&](const char *text) { return std::find(menuTexts.begin(), menuTexts.end(), text) != menuTexts.end(); };
+            bool before = has(_("Cut")) && has(_("Properties"));
+            settings().ctxHidden = {"cut", "properties"};
+            menuHeight("picture.png", "13-menu-file-hidden");
+            bool gone = !has(_("Cut")) && !has(_("Properties")) && has(_("Copy"));
+            settings().ctxHidden.clear();
+            check(before && gone, printf_str("context menu entries can be hidden (before %d, gone %d)", before, gone));
+            // An own action for the empty area of a folder gets the folder in place of the files.
+            CustomAction a;
+            a.name = "Here";
+            a.command = "script %F %u";
+            bool none = !action_applies(a, {});
+            a.forBackground = true;
+            std::string cmd = expand_action_command(a, {}, "/tmp/some dir");
+            check(none && action_applies(a, {}) && cmd == "script '/tmp/some dir' 'file:///tmp/some%20dir'",
+                  printf_str("own action on the empty area gets the folder (%s)", cmd.c_str()));
+        }
         w->activeView()->selectUris({file_uri(F("picture.png").get())});
         wait_ms(200);
         w->showContextMenu(w->activeContainer(), 0, 40, 40);

@@ -22,6 +22,7 @@ struct CustomAction {
     std::string mimeTypes;       // "image/*;application/pdf", empty: any type
     bool forFiles = true;
     bool forFolders = false;
+    bool forBackground = false;  // on the empty area of a folder; the command gets the folder
     bool multiple = true;        // also when several items are selected
     bool runInTerminal = false;
 };

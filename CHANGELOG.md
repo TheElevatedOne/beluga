@@ -10,6 +10,12 @@
   view (`.directory`).
 - Details view: the pointer turns into the column-resize arrow at a column's edge.
 - Configure Beluga: searching also hides the settings that don't match inside the pages, not only the pages.
+- Configure Beluga → Context Menu: the basic entries can be switched off too (**Create New**, **Open With**, **Cut**,
+  **Copy**, **Paste**, **Rename…**, **Move to Trash**, **Disk Usage**, **Show Hidden Files**,
+  **Remember View for This Folder**, **Properties**).
+- Your own context menu actions: the icon can be an image file or picked in the icon chooser, **Browse…** picks a
+  script as the command, an action can be shown on the empty area of a folder (it gets the folder), and the arrow
+  buttons change the order.
 - Folder previews: with previews on, a folder's icon shows up to four previews of the files inside it, drawn on
   the folder icon of your icon theme. It works for every local folder. Switch it off with **Folders** under
   **Configure Beluga › Previews**.

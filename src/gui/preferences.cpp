@@ -367,6 +367,33 @@ void edit_action(GtkWidget *parent, const CustomAction &init, std::function<void
     GtkWidget *name = entry(_("Name:"), init.name, nullptr);
     GtkWidget *icon = entry(_("Icon name:"), init.icon, "e.g. archive-extract");
     GtkWidget *cmd = entry(_("Command:"), init.command, "e.g. gimp %F");
+    // An icon of the icon theme or an image file, and a script in place of a typed command.
+    GtkWidget *iconB = gtk_button_new_from_icon_name("document-open-symbolic");
+    gtk_widget_set_tooltip_text(iconB, _("Choose an Icon"));
+    gtk_grid_attach(GTK_GRID(grid), iconB, 2, 1, 1, 1);
+    g_signal_connect(iconB, "clicked", CB([](GtkButton *b, gpointer e) {
+        Ref<GtkWidget> entry = Ref<GtkWidget>::share(GTK_WIDGET(e));
+        choose_icon(GTK_WIDGET(b), gtk_editable_get_text(GTK_EDITABLE(e)), [entry](const std::string &chosen) {
+            gtk_editable_set_text(GTK_EDITABLE(entry.get()), chosen.c_str());
+        });
+    }), icon);
+    GtkWidget *scriptB = gtk_button_new_with_mnemonic(_("Browse…"));
+    gtk_grid_attach(GTK_GRID(grid), scriptB, 2, 2, 1, 1);
+    g_signal_connect(scriptB, "clicked", CB([](GtkButton *b, gpointer e) {
+        GtkFileDialog *fd = gtk_file_dialog_new();
+        gtk_file_dialog_set_modal(fd, TRUE);
+        gtk_file_dialog_open(fd, window_of(GTK_WIDGET(b)), nullptr, [](GObject *src, GAsyncResult *res, gpointer e) {
+            GFile *f = gtk_file_dialog_open_finish(GTK_FILE_DIALOG(src), res, nullptr);
+            if (f) {
+                std::string path = take(g_file_get_path(f));
+                // The script gets the selected files, or the folder when nothing is selected.
+                if (!path.empty()) gtk_editable_set_text(GTK_EDITABLE(e), (shell_quote(path) + " %F").c_str());
+                g_object_unref(f);
+            }
+            g_object_unref(e);
+        }, g_object_ref(e));
+        g_object_unref(fd);
+    }), cmd);
     GtkWidget *pat = entry(_("File names:"), init.patterns, "*.jpg;*.png (empty: all)");
     GtkWidget *mime = entry(_("Types:"), init.mimeTypes, "image/*;application/pdf (empty: all)");
     gtk_box_append(GTK_BOX(box), grid);
@@ -384,6 +411,7 @@ void edit_action(GtkWidget *parent, const CustomAction &init, std::function<void
     GtkWidget *files = chk(_("Show for _files"), init.forFiles);
     GtkWidget *folders = chk(_("Show for f_olders"), init.forFolders);
     GtkWidget *multi = chk(_("Show when _several items are selected"), init.multiple);
+    GtkWidget *background = chk(_("Show on the _empty area of a folder"), init.forBackground);
     GtkWidget *term = chk(_("Run in a _terminal"), init.runInTerminal);
     GtkWidget *buttons = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
     gtk_widget_set_halign(buttons, GTK_ALIGN_END);
@@ -394,8 +422,11 @@ void edit_action(GtkWidget *parent, const CustomAction &init, std::function<void
     gtk_box_append(GTK_BOX(buttons), ok);
     gtk_box_append(GTK_BOX(box), buttons);
     g_signal_connect_swapped(cancel, "clicked", G_CALLBACK(gtk_window_destroy), win);
-    struct W { GtkWidget *win, *name, *icon, *cmd, *pat, *mime, *files, *folders, *multi, *term; std::function<void(const CustomAction &)> done; };
-    auto *w = new W{win, name, icon, cmd, pat, mime, files, folders, multi, term, std::move(done)};
+    struct W {
+        GtkWidget *win, *name, *icon, *cmd, *pat, *mime, *files, *folders, *multi, *background, *term;
+        std::function<void(const CustomAction &)> done;
+    };
+    auto *w = new W{win, name, icon, cmd, pat, mime, files, folders, multi, background, term, std::move(done)};
     g_object_set_data_full(G_OBJECT(win), "beluga-w", w, [](gpointer p) { delete static_cast<W *>(p); });
     g_signal_connect(ok, "clicked", CB([](GtkButton *, gpointer win) {
         auto *w = static_cast<W *>(g_object_get_data(G_OBJECT(win), "beluga-w"));
@@ -409,6 +440,7 @@ void edit_action(GtkWidget *parent, const CustomAction &init, std::function<void
         a.forFiles = gtk_check_button_get_active(GTK_CHECK_BUTTON(w->files));
         a.forFolders = gtk_check_button_get_active(GTK_CHECK_BUTTON(w->folders));
         a.multiple = gtk_check_button_get_active(GTK_CHECK_BUTTON(w->multi));
+        a.forBackground = gtk_check_button_get_active(GTK_CHECK_BUTTON(w->background));
         a.runInTerminal = gtk_check_button_get_active(GTK_CHECK_BUTTON(w->term));
         if (a.name.empty() || a.command.empty()) return;
         auto done = w->done;
@@ -428,7 +460,9 @@ void fill_actions(ActionsUi *ui)
     list_box_remove_rows(GTK_LIST_BOX(ui->list));
     for (auto &a : ui->actions) {
         GtkWidget *r = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
-        gtk_box_append(GTK_BOX(r), gtk_image_new_from_icon_name(a.icon.empty() ? "system-run" : a.icon.c_str()));
+        GIcon *gi = icon_from_string(a.icon.empty() ? std::string("system-run") : a.icon);   // a name or an image path
+        gtk_box_append(GTK_BOX(r), gi ? gtk_image_new_from_gicon(gi) : gtk_image_new_from_icon_name("system-run"));
+        if (gi) g_object_unref(gi);
         GtkWidget *texts = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
         GtkWidget *n = gtk_label_new(a.name.c_str());
         gtk_label_set_xalign(GTK_LABEL(n), 0);
@@ -460,10 +494,30 @@ void actions_section(Page &p)
     GtkWidget *addB = gtk_button_new_with_mnemonic(_("_Add…"));
     GtkWidget *editB = gtk_button_new_with_mnemonic(_("_Edit…"));
     GtkWidget *delB = gtk_button_new_with_mnemonic(_("_Remove"));
+    GtkWidget *upB = gtk_button_new_from_icon_name("go-up-symbolic");
+    GtkWidget *downB = gtk_button_new_from_icon_name("go-down-symbolic");
+    gtk_widget_set_tooltip_text(upB, _("Move Up"));
+    gtk_widget_set_tooltip_text(downB, _("Move Down"));
     gtk_box_append(GTK_BOX(buttons), addB);
     gtk_box_append(GTK_BOX(buttons), editB);
     gtk_box_append(GTK_BOX(buttons), delB);
+    gtk_box_append(GTK_BOX(buttons), upB);
+    gtk_box_append(GTK_BOX(buttons), downB);
     gtk_box_append(GTK_BOX(p.box), buttons);
+    // The menu shows the actions in the order of this list.
+    auto move = [](ActionsUi *ui, int by) {
+        GtkListBoxRow *row = gtk_list_box_get_selected_row(GTK_LIST_BOX(ui->list));
+        if (!row) return;
+        int i = gtk_list_box_row_get_index(row), j = i + by;
+        if (j < 0 || j >= (int)ui->actions.size()) return;
+        std::swap(ui->actions[i], ui->actions[j]);
+        save_custom_actions(ui->actions);
+        fill_actions(ui);
+        gtk_list_box_select_row(GTK_LIST_BOX(ui->list), gtk_list_box_get_row_at_index(GTK_LIST_BOX(ui->list), j));
+    };
+    static void (*moveFn)(ActionsUi *, int) = move;
+    g_signal_connect(upB, "clicked", CB([](GtkButton *, gpointer d) { moveFn(static_cast<ActionsUi *>(d), -1); }), ui);
+    g_signal_connect(downB, "clicked", CB([](GtkButton *, gpointer d) { moveFn(static_cast<ActionsUi *>(d), 1); }), ui);
     g_signal_connect(addB, "clicked", CB([](GtkButton *b, gpointer d) {
         auto *ui = static_cast<ActionsUi *>(d);
         CustomAction a;
@@ -633,6 +687,7 @@ void restore_defaults(const std::string &page)
         s.ctxCopyToOtherView = d.ctxCopyToOtherView;
         s.ctxMoveToOtherView = d.ctxMoveToOtherView;
         s.ctxDeletePermanently = d.ctxDeletePermanently;
+        s.ctxHidden = d.ctxHidden;
     } else if (page == "trash") {
         s.trashUseTimeLimit = d.trashUseTimeLimit;
         s.trashHomeOnly = d.trashHomeOnly;
@@ -1217,6 +1272,32 @@ GtkWidget *build(GtkWindow *parent, const std::string &startPage, int startTab)
         entry(_("Copy to Other View"), s.ctxCopyToOtherView);
         entry(_("Move to Other View"), s.ctxMoveToOtherView);
         entry(_("Delete (in addition to Move to Trash)"), s.ctxDeletePermanently);
+        // The other entries are shown unless their action is listed in ctxHidden.
+        auto shown = [&](const char *text, const char *id) {
+            GtkWidget *c = gtk_check_button_new_with_label(text);
+            const auto &h = s.ctxHidden;
+            gtk_check_button_set_active(GTK_CHECK_BUTTON(c), std::find(h.begin(), h.end(), id) == h.end());
+            g_signal_connect(c, "toggled", CB([](GtkCheckButton *b, gpointer id) {
+                auto &h = settings().ctxHidden;
+                std::string action = static_cast<const char *>(id);
+                h.erase(std::remove(h.begin(), h.end(), action), h.end());
+                if (!gtk_check_button_get_active(b)) h.push_back(action);
+                changed();
+            }), const_cast<char *>(id));
+            gtk_list_box_append(GTK_LIST_BOX(list), c);
+            w += std::string(" ") + text;
+        };
+        shown(_("Create New"), "create-new");
+        shown(_("Open With"), "open-with");
+        shown(_("Cut"), "cut");
+        shown(_("Copy"), "copy");
+        shown(_("Paste"), "paste");
+        shown(_("Rename…"), "rename");
+        shown(_("Move to Trash"), "move-to-trash");
+        shown(_("Disk Usage"), "disk-usage");
+        shown(_("Show Hidden Files"), "show-hidden");
+        shown(_("Remember View for This Folder"), "remember-view");
+        shown(_("Properties"), "properties");
         GtkWidget *frame = gtk_frame_new(nullptr);
         gtk_frame_set_child(GTK_FRAME(frame), list);
         gtk_box_append(GTK_BOX(m.box), frame);

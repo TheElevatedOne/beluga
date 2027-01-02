@@ -147,6 +147,7 @@ void transfer(IO &io, ST &st)
     io.b(M, "ShowCopyToOtherSplitView", st.ctxCopyToOtherView);
     io.b(M, "ShowMoveToOtherSplitView", st.ctxMoveToOtherView);
     io.b(M, "ShowDeletePermanently", st.ctxDeletePermanently);
+    io.l(M, "Hidden", st.ctxHidden);
 
     io.s("Terminal", "Command", st.terminalCommand);
 

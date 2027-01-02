@@ -185,7 +185,11 @@ MainWindow::MainWindow(GtkApplication *app)
         updateActions();
     };
     places_->onDrop = [this](GFile *d, GdkFileList *f, GdkModifierType m, GtkWidget *w, double x, double y) { handleDrop(d, f, m, w, x, y); };
-    places_->onProperties = [this](const std::string &u) { showProperties({Ref<GFile>(g_file_new_for_uri(u.c_str()))}); };
+    places_->onProperties = [this](const std::string &u) {
+        std::vector<Ref<GFile>> files;   // not a braced temporary: GCC 16 warns about freeing it (-Wfree-nonheap-object)
+        files.emplace_back(g_file_new_for_uri(u.c_str()));
+        showProperties(files);
+    };
     places_->onError = [this](const std::string &m) { show_error(win_, m); };
     folders_->onNavigate = [this](const std::string &u) { if (auto *c = activeContainer()) c->navigate(u); };
     folders_->onOpenInNewTab = [this](const std::string &u) { openInNewTab(u, false); };

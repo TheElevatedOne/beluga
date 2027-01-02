@@ -1009,9 +1009,12 @@ void MainWindow::addToPlaces(const std::string &uri)
 void MainWindow::runCustomAction(int index)
 {
     auto actions = load_custom_actions();
-    if (index < 0 || index >= (int)actions.size()) return;
+    // Below zero: from the menu of the empty area, for the folder itself.
+    bool background = index < 0;
+    if (background) index = -index - 1;
+    if (index >= (int)actions.size()) return;
     std::vector<ActionTarget> targets;
-    for (BelugaItem *it : selectedItems()) {
+    for (BelugaItem *it : background ? std::vector<BelugaItem *>() : selectedItems()) {
         const ItemData &d = item_data(it);
         targets.push_back({take(g_file_get_path(d.file.get())), d.uri, d.name, d.mime, d.isDir});
     }

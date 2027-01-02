@@ -5,6 +5,7 @@
 - [Vim mode](#vim-mode)
 - [Beluga as the file chooser](#beluga-as-the-file-chooser)
 - [Folder views](#folder-views)
+- [Context menu](#context-menu)
 - [Search and Disk Usage](#search-and-disk-usage)
 - [Network locations](#network-locations)
 - [Archives](#archives)
@@ -154,6 +155,28 @@ the folder, is empty or contains `/`. The steps are applied in this order, each 
 
 Extensions are kept (`.tar.gz` counts as one); only **Case** can change them. Names may be swapped (`a` ↔ `b`).
 The whole rename is one step for **Undo**.
+
+## Context menu
+
+**Configure Beluga → Context Menu** decides what the right-click menus show. Every entry in the list can be switched
+off, also the basic ones (**Create New**, **Open With**, **Cut**, **Copy**, **Paste**, **Rename…**,
+**Move to Trash**, **Properties**). The order of the built-in entries is fixed.
+
+Below the list are your own actions (`~/.config/beluga/actions.conf`). **Add** asks for:
+
+| Field | Meaning |
+| --- | --- |
+| Name | the text in the menu |
+| Icon | a name from the icon theme or the path of an image; the button beside it opens the icon chooser |
+| Command | what to run; **Browse…** picks a script and fills in its path with `%F` |
+| File names, Types | limit the action to names such as `*.jpg;*.png` or to MIME types |
+| Show for files / folders / several items | what has to be selected |
+| Show on the empty area of a folder | the action is also in the menu of the folder's background |
+| Run in a terminal | starts the command in your terminal program |
+
+In the command, `%f` is the first selected file, `%F` all of them, `%u` and `%U` the same as addresses, `%n` and `%N`
+the names, `%d` the current folder. From the empty area nothing is selected: `%f`, `%F`, `%u` and `%U` are then the
+folder itself. The arrow buttons move an action up or down; the menu uses the same order.
 
 ## Search and Disk Usage
 

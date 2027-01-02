@@ -90,6 +90,7 @@ struct Settings {
     bool ctxCopyToOtherView = true;
     bool ctxMoveToOtherView = true;
     bool ctxDeletePermanently = true;
+    std::vector<std::string> ctxHidden;   // other entries taken out of the menu, by action ("cut", "properties")
 
     // ---- Terminal (was KDE "Default Applications")
     std::string terminalCommand;         // empty: detect

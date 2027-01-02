@@ -57,6 +57,7 @@ std::vector<CustomAction> load_custom_actions()
         a.mimeTypes = take(g_key_file_get_string(kf, g, "MimeTypes", nullptr));
         a.forFiles = g_key_file_get_boolean(kf, g, "Files", nullptr);
         a.forFolders = g_key_file_get_boolean(kf, g, "Folders", nullptr);
+        a.forBackground = g_key_file_get_boolean(kf, g, "Background", nullptr);
         a.multiple = g_key_file_get_boolean(kf, g, "Multiple", nullptr);
         a.runInTerminal = g_key_file_get_boolean(kf, g, "Terminal", nullptr);
         if (!a.name.empty() && !a.command.empty()) v.push_back(a);
@@ -80,6 +81,7 @@ void save_custom_actions(const std::vector<CustomAction> &actions)
         g_key_file_set_string(kf, G, "MimeTypes", a.mimeTypes.c_str());
         g_key_file_set_boolean(kf, G, "Files", a.forFiles);
         g_key_file_set_boolean(kf, G, "Folders", a.forFolders);
+        g_key_file_set_boolean(kf, G, "Background", a.forBackground);
         g_key_file_set_boolean(kf, G, "Multiple", a.multiple);
         g_key_file_set_boolean(kf, G, "Terminal", a.runInTerminal);
     }
@@ -89,7 +91,7 @@ void save_custom_actions(const std::vector<CustomAction> &actions)
 
 bool action_applies(const CustomAction &a, const std::vector<ActionTarget> &targets)
 {
-    if (targets.empty()) return false;
+    if (targets.empty()) return a.forBackground;
     if (targets.size() > 1 && !a.multiple) return false;
     auto patterns = split(a.patterns, ';');
     auto mimes = split(a.mimeTypes, ';');
@@ -123,6 +125,13 @@ std::string expand_action_command(const CustomAction &a, const std::vector<Actio
         return join(v, " ");
     };
     auto path = [](const ActionTarget &t) { return t.path.empty() ? t.uri : t.path; };
+    // Nothing selected (the empty area of a folder): the folder stands in for the files.
+    std::string folderUri;
+    if (targets.empty()) {
+        GFile *f = g_file_new_for_path(folder.c_str());
+        folderUri = take(g_file_get_uri(f));
+        g_object_unref(f);
+    }
     std::string out;
     const std::string &c = a.command;
     for (size_t i = 0; i < c.size(); ++i) {
@@ -132,10 +141,10 @@ std::string expand_action_command(const CustomAction &a, const std::vector<Actio
         }
         char k = c[++i];
         switch (k) {
-        case 'f': out += targets.empty() ? "" : shell_quote(path(targets[0])); break;
-        case 'F': out += list(path); break;
-        case 'u': out += targets.empty() ? "" : shell_quote(targets[0].uri); break;
-        case 'U': out += list([](const ActionTarget &t) { return t.uri; }); break;
+        case 'f': out += targets.empty() ? shell_quote(folder) : shell_quote(path(targets[0])); break;
+        case 'F': out += targets.empty() ? shell_quote(folder) : list(path); break;
+        case 'u': out += targets.empty() ? shell_quote(folderUri) : shell_quote(targets[0].uri); break;
+        case 'U': out += targets.empty() ? shell_quote(folderUri) : list([](const ActionTarget &t) { return t.uri; }); break;
         case 'n': out += targets.empty() ? "" : shell_quote(targets[0].name); break;
         case 'N': out += list([](const ActionTarget &t) { return t.name; }); break;
         case 'd': out += shell_quote(folder); break;

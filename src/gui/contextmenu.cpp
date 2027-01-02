@@ -29,8 +29,19 @@ GMenu *sec(GMenu *parent)
     return s;
 }
 
+// Entries the user took out in Configure Beluga › Context Menu, by action name without "win.".
+bool hidden(const char *id)
+{
+    const auto &h = settings().ctxHidden;
+    return std::find(h.begin(), h.end(), id) != h.end();
+}
+
 void item(GMenu *m, const char *label, const char *action, const char *icon = nullptr)
 {
+    const char *id = starts_with(action, "win.") ? action + 4 : action;
+    if (!strcmp(id, "paste-into")) id = "paste";
+    else if (!strcmp(id, "folder-properties")) id = "properties";
+    if (hidden(id)) return;
     GMenuItem *mi = g_menu_item_new(label, action);
     if (icon) {
         GIcon *i = g_themed_icon_new(icon);
@@ -63,6 +74,7 @@ void item_target(GMenu *m, const std::string &label, const char *action, GVarian
 // Create New for the folder shown, or for the folder `dirUri` (the menu of a folder item, as in Dolphin).
 void add_create_new(GMenu *m, const std::string &dirUri = {})
 {
+    if (hidden("create-new")) return;
     GMenu *sub = g_menu_new();
     GMenu *s = sec(sub);
     auto in = [&](const char *label, const char *kind, const char *action, const char *icon, const std::string &tpl = {}) {
@@ -131,6 +143,10 @@ void add_copy_move(GMenu *m, MainWindow *w)
 
 void add_open_with(GMenu *m, const std::vector<BelugaItem *> &items)
 {
+    if (hidden("open-with")) {
+        item(m, _("Open"), "win.open-selected", "document-open");
+        return;
+    }
     std::string mime = item_data(items[0]).mime;
     for (BelugaItem *it : items)
         if (item_data(it).mime != mime) {
@@ -171,8 +187,9 @@ void add_custom_actions(GMenu *m, const std::vector<BelugaItem *> &items)
     for (size_t i = 0; i < actions.size(); ++i) {
         if (!action_applies(actions[i], targets)) continue;
         if (!s) s = sec(m);
-        GIcon *icon = actions[i].icon.empty() ? nullptr : g_themed_icon_new(actions[i].icon.c_str());
-        item_target(s, actions[i].name, "win.custom-action", g_variant_new_int32((int)i), icon);
+        // A name from the icon theme or the path of an image. Below zero: run on the folder, not on the selection.
+        GIcon *icon = icon_from_string(actions[i].icon.empty() ? std::string("system-run") : actions[i].icon);
+        item_target(s, actions[i].name, "win.custom-action", g_variant_new_int32(targets.empty() ? -(int)i - 1 : (int)i), icon);
         if (icon) g_object_unref(icon);
     }
 }
@@ -225,6 +242,7 @@ void MainWindow::showContextMenu(ViewContainer *c, int pos, double x, double y)
         if (!v->isVirtual()) item(s, _("Remember View for This Folder"), "win.remember-view", "document-save");
         if (!v->isVirtual() && !v->isNetwork()) {
             item(s, _("Disk Usage"), "win.disk-usage", "drive-harddisk");
+            if (folder) add_custom_actions(m, {});
             item(sec(m), _("Properties"), "win.folder-properties", "document-properties");
         }
     } else if (v->isTrash()) {
