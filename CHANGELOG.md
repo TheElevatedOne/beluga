@@ -10,6 +10,9 @@
   view (`.directory`).
 - Details view: the pointer turns into the column-resize arrow at a column's edge.
 - Configure Beluga: searching also hides the settings that don't match inside the pages, not only the pages.
+- Folder previews: with previews on, a folder's icon shows up to four previews of the files inside it, drawn on
+  the folder icon of your icon theme. It works for every local folder. Switch it off with **Folders** under
+  **Configure Beluga › Previews**.
 
 ## 1.5.0
 

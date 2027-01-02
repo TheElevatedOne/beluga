@@ -878,7 +878,7 @@ void ItemView::bindCell(Cell *c, int pos, gpointer obj, BelugaItem *item)
     if (previews_ && d.thumb) gtk_image_set_from_paintable(GTK_IMAGE(c->icon), d.thumb.get());
     else gtk_image_set_from_gicon(GTK_IMAGE(c->icon), d.icon.get());
     gtk_image_set_pixel_size(GTK_IMAGE(c->icon), iconSize_);
-    if (previews_ && !d.isDir && !d.thumbPending && !d.thumbFailed && d.thumbPixels < iconSize_ * scale && onNeedPreview)
+    if (previews_ && !d.thumbPending && !d.thumbFailed && d.thumbPixels < iconSize_ * scale && onNeedPreview)
         onNeedPreview(item);
     gtk_label_set_text(GTK_LABEL(c->name), d.name.c_str());
     for (size_t i = 0; i < c->extras.size() && i < roles_.size(); ++i) {

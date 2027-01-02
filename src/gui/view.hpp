@@ -133,6 +133,7 @@ private:
     void applyToItemView();
     void updatePlaceholder();
     void requestPreview(BelugaItem *item);
+    void requestFolderPreview(BelugaItem *item);
     void requestDirSize(BelugaItem *item);
     void requestUsage(BelugaItem *item);
     // Recounts what the shown items take up on disk (the Disk Usage bars) and re-sorts by it, at

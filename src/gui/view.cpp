@@ -848,8 +848,12 @@ void View::setSelectionMode(bool on)
 void View::requestPreview(BelugaItem *item)
 {
     ItemData &d = item_data(item);
-    if (d.isDir || archive::is_archive_uri(d.uri)) {
+    if (archive::is_archive_uri(d.uri)) {
         d.thumbFailed = true;
+        return;
+    }
+    if (d.isDir) {
+        requestFolderPreview(item);
         return;
     }
     thumbs::Request r;
@@ -876,6 +880,47 @@ void View::requestPreview(BelugaItem *item)
             dd.thumbFailed = true;
         } else {
             dd.thumbPixels = pixels;
+        }
+        item_emit_changed(keep.get());
+    });
+}
+
+// The folder's icon from the icon theme with previews of its files on it.
+void View::requestFolderPreview(BelugaItem *item)
+{
+    ItemData &d = item_data(item);
+    const auto &off = settings().disabledPreviewMime;
+    std::string path = take(g_file_get_path(d.file.get()));
+    std::string iconPath;
+    int scale = gtk_widget_get_scale_factor(ivWidget_);
+    if (!path.empty() && d.icon && std::find(off.begin(), off.end(), "inode/directory") == off.end()) {
+        GtkIconTheme *theme = gtk_icon_theme_get_for_display(gtk_widget_get_display(ivWidget_));
+        GtkIconPaintable *ip = gtk_icon_theme_lookup_by_gicon(theme, d.icon.get(), iv_->iconSize(), scale, GTK_TEXT_DIR_NONE,
+                                                              GtkIconLookupFlags(0));
+        if (ip) {
+            if (GFile *f = gtk_icon_paintable_get_file(ip)) {
+                iconPath = take(g_file_get_path(f));
+                g_object_unref(f);
+            }
+            g_object_unref(ip);
+        }
+    }
+    if (iconPath.empty()) {
+        d.thumbFailed = true;
+        return;
+    }
+    d.thumbPending = true;
+    Ref<BelugaItem> keep = Ref<BelugaItem>::share(item);
+    int pixels = iv_->iconSize() * scale;
+    thumbs::request_folder(thumbs::folder_request(path, iconPath, pixels), alive_, [keep, pixels](GdkPixbuf *p) {
+        ItemData &dd = item_data(keep.get());
+        dd.thumbPending = false;
+        if (p) {
+            dd.thumb = Ref<GdkPaintable>(GDK_PAINTABLE(texture_from_pixbuf(p)));
+            dd.thumbPixels = pixels;
+        } else {
+            dd.thumb.reset();
+            dd.thumbFailed = true;
         }
         item_emit_changed(keep.get());
     });

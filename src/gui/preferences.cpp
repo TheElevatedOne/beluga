@@ -1007,7 +1007,8 @@ GtkWidget *build(GtkWindow *parent, const std::string &startPage, int startTab)
         struct T { const char *label; const char *mime; };
         static const T types[] = {{N_("Images"), "image/*"}, {N_("Videos"), "video/*"}, {N_("Audio (cover art)"), "audio/*"},
                                   {N_("PDF documents"), "application/pdf"}, {N_("Text files"), "text/*"}, {N_("Fonts"), "font/*"},
-                                  {N_("Office documents"), "application/vnd.oasis.opendocument.text"}};
+                                  {N_("Office documents"), "application/vnd.oasis.opendocument.text"},
+                                  {N_("Folders"), "inode/directory"}};
         for (const T &t : types) {
             GtkWidget *c = gtk_check_button_new_with_label(_(t.label));
             bool disabled = std::find(s.disabledPreviewMime.begin(), s.disabledPreviewMime.end(), t.mime) != s.disabledPreviewMime.end();

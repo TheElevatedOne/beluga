@@ -9,6 +9,7 @@
 
 #include <glib/gstdio.h>
 
+#include <algorithm>
 #include <cstring>
 #include <map>
 #include <mutex>
@@ -375,6 +376,118 @@ bool allowed(const Request &r)
     }
     if (s.maxLocalPreviewMiB > 0 && r.size > (guint64)s.maxLocalPreviewMiB << 20) return false;
     return true;
+}
+
+namespace {
+
+bool mime_disabled(const std::vector<std::string> &disabled, const std::string &mime)
+{
+    for (auto &pattern : disabled)
+        if (pattern == mime || (ends_with(pattern, "/*") && starts_with(mime, pattern.substr(0, pattern.size() - 1)))) return true;
+    return false;
+}
+
+// Up to four previews of files in the folder, by name.
+std::vector<GdkPixbuf *> folder_tiles(const FolderRequest &r)
+{
+    struct Entry { std::string name, mime; gint64 mtime; guint64 size; };
+    std::vector<Entry> entries;
+    GFile *dir = g_file_new_for_path(r.path.c_str());
+    GFileEnumerator *en = g_file_enumerate_children(dir, "standard::name,standard::type,standard::is-hidden,"
+        "standard::fast-content-type,standard::size,time::modified", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+    if (en) {
+        // A folder of a million files is not read to its end for a picture.
+        for (int seen = 0; seen < 2000; ++seen) {
+            GFileInfo *info = g_file_enumerator_next_file(en, nullptr, nullptr);
+            if (!info) break;
+            const char *mime = g_file_info_get_attribute_string(info, G_FILE_ATTRIBUTE_STANDARD_FAST_CONTENT_TYPE);
+            if (g_file_info_get_file_type(info) == G_FILE_TYPE_REGULAR && !g_file_info_get_is_hidden(info) && mime
+                && !mime_disabled(r.disabledMime, mime) && supported(mime, true)) {
+                guint64 size = g_file_info_get_size(info);
+                if (r.maxLocalMiB <= 0 || size <= (guint64)r.maxLocalMiB << 20)
+                    entries.push_back({g_file_info_get_name(info), mime,
+                                       (gint64)g_file_info_get_attribute_uint64(info, G_FILE_ATTRIBUTE_TIME_MODIFIED), size});
+            }
+            g_object_unref(info);
+        }
+        g_object_unref(en);
+    }
+    std::sort(entries.begin(), entries.end(), [](const Entry &a, const Entry &b) { return a.name < b.name; });
+    std::vector<GdkPixbuf *> tiles;
+    int tried = 0;
+    for (const Entry &e : entries) {
+        if (tiles.size() >= 4 || tried++ >= 12) break;
+        GFile *child = g_file_get_child(dir, e.name.c_str());
+        Request fr;
+        fr.uri = take(g_file_get_uri(child));
+        fr.path = take(g_file_get_path(child));
+        fr.mime = e.mime;
+        fr.mtime = e.mtime;
+        fr.size = e.size;
+        fr.pixels = 128;
+        g_object_unref(child);
+        if (GdkPixbuf *p = generate(fr)) tiles.push_back(p);
+    }
+    g_object_unref(dir);
+    return tiles;
+}
+
+GdkPixbuf *folder_preview(const FolderRequest &r)
+{
+    GdkPixbuf *icon = gdk_pixbuf_new_from_file_at_size(r.iconPath.c_str(), r.pixels, r.pixels, nullptr);
+    if (!icon) return nullptr;
+    std::vector<GdkPixbuf *> tiles = folder_tiles(r);
+    if (tiles.empty()) {
+        g_object_unref(icon);
+        return nullptr;
+    }
+    GdkPixbuf *out = gdk_pixbuf_add_alpha(icon, FALSE, 0, 0, 0);
+    g_object_unref(icon);
+    int w = gdk_pixbuf_get_width(out), h = gdk_pixbuf_get_height(out);
+    // The front of a folder icon: below the tab, inside the edges.
+    int x0 = w * 18 / 100, x1 = w * 82 / 100, y0 = h * 36 / 100, y1 = h * 82 / 100;
+    int cols = tiles.size() == 1 ? 1 : 2, rows = tiles.size() <= 2 ? 1 : 2;
+    int gap = std::max(1, w / 64);
+    int cw = (x1 - x0 - gap * (cols - 1)) / cols, ch = (y1 - y0 - gap * (rows - 1)) / rows;
+    for (size_t i = 0; i < tiles.size(); ++i) {
+        GdkPixbuf *t = tiles[i];
+        int tw = gdk_pixbuf_get_width(t), th = gdk_pixbuf_get_height(t);
+        if (cw > 0 && ch > 0 && tw > 0 && th > 0) {
+            int dx = x0 + (int)(i % cols) * (cw + gap), dy = y0 + (int)(i / cols) * (ch + gap);
+            // Fill the cell and cut off what sticks out.
+            double scale = std::max((double)cw / tw, (double)ch / th);
+            gdk_pixbuf_composite(t, out, dx, dy, cw, ch, dx - (tw * scale - cw) / 2, dy - (th * scale - ch) / 2, scale, scale,
+                                 GDK_INTERP_BILINEAR, 255);
+        }
+        g_object_unref(t);
+    }
+    return out;
+}
+
+} // namespace
+
+FolderRequest folder_request(const std::string &path, const std::string &iconPath, int pixels)
+{
+    FolderRequest r;
+    r.path = path;
+    r.iconPath = iconPath;
+    r.pixels = pixels;
+    r.disabledMime = settings().disabledPreviewMime;
+    r.maxLocalMiB = settings().maxLocalPreviewMiB;
+    return r;
+}
+
+void request_folder(const FolderRequest &r, std::weak_ptr<void> owner, Callback cb)
+{
+    init();
+    queue().push([r, owner, cb] {
+        if (owner.expired()) return;
+        GdkPixbuf *p = folder_preview(r);
+        run_on_main([owner, cb, p] {
+            if (!owner.expired()) cb(p);
+            if (p) g_object_unref(p);
+        });
+    });
 }
 
 GdkPixbuf *cached(const Request &r)

@@ -9,6 +9,7 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace beluga::thumbs {
 
@@ -27,6 +28,18 @@ using Callback = std::function<void(GdkPixbuf *)>;
 bool supported(const std::string &mime, bool local);
 bool allowed(const Request &r);   // preview settings: type and size limits
 void request(const Request &r, std::weak_ptr<void> owner, Callback cb);
+// A folder's icon with previews of up to four of its files on it, like Dolphin's folder previews.
+struct FolderRequest {
+    std::string path;                     // the folder, local
+    std::string iconPath;                 // image file of the folder icon from the icon theme
+    int pixels = 128;                     // wanted edge length in device pixels
+    std::vector<std::string> disabledMime;   // the preview settings, copied on the main thread
+    int maxLocalMiB = 0;
+};
+FolderRequest folder_request(const std::string &path, const std::string &iconPath, int pixels);
+// nullptr when the folder has no file with a preview: the plain icon stays.
+void request_folder(const FolderRequest &r, std::weak_ptr<void> owner, Callback cb);
+
 // Synchronous lookup in the cache only.
 GdkPixbuf *cached(const Request &r);
 

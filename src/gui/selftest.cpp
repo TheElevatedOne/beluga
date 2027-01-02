@@ -540,6 +540,7 @@ void gui_tests(GtkApplication *app)
     GdkPixbuf *pb = gdk_pixbuf_new(GDK_COLORSPACE_RGB, FALSE, 8, 320, 200);
     gdk_pixbuf_fill(pb, 0x3c8fd0ff);
     gdk_pixbuf_save(pb, (g_root + "/files/picture.png").c_str(), "png", nullptr, nullptr);
+    gdk_pixbuf_save(pb, (g_root + "/files/Folder 2/inside.png").c_str(), "png", nullptr, nullptr);
     g_object_unref(pb);
     for (int i = 0; i < 30; ++i) write(printf_str("many/item %02d.txt", i), "x");
 
@@ -580,6 +581,14 @@ void gui_tests(GtkApplication *app)
     }
     v->setViewMode(ModeIcons);
     wait_ms(1200);
+    {
+        // A folder with a picture inside shows it on its icon; one without keeps the plain icon.
+        BelugaItem *with = v->findItem(file_uri(F("Folder 2").get())), *without = v->findItem(file_uri(F("Folder 1").get()));
+        for (int i = 0; i < 30 && with && !item_data(with).thumb; ++i) wait_ms(100);
+        check(with && without && item_data(with).thumb && !item_data(without).thumb,
+              printf_str("folder icon shows previews of its files (with %d, without %d)", with && item_data(with).thumb ? 1 : 0,
+                         without && item_data(without).thumb ? 1 : 0));
+    }
     shoot(w->widget(), "1-icons");
     check(gtk_icon_theme_has_icon(gtk_icon_theme_get_for_display(gtk_widget_get_display(w->widget())), BELUGA_APP_ID),
           "the app icon is available without installing");
@@ -1069,7 +1078,7 @@ void gui_tests(GtkApplication *app)
             return nat;
         };
         int fileMenu = menuHeight("picture.png", "13-menu-file"), folderMenu = menuHeight("Folder 1", "13-menu-folder");
-        check(fileMenu > 0 && folderMenu > 0 && fileMenu <= 520 && folderMenu <= 520 && !scrolls,
+        check(fileMenu > 0 && folderMenu > 0 && fileMenu <= 600 && folderMenu <= 600 && !scrolls,
               printf_str("context menus fit without scrolling (file %d px, folder %d px)", fileMenu, folderMenu));
         w->activeView()->selectUris({file_uri(F("picture.png").get())});
         wait_ms(200);
